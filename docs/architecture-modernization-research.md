@@ -1006,8 +1006,8 @@ Runtime Interaction Ownership Upgrade
 | A | 暂停推进 | loading / fetch baseline 已记录；loading 视觉统一不再作为当前硬目标，等待 B/C/D 后自然收敛 | 后续只在状态模型收口后再更新 loading 策略 |
 | B | 基本完成 | shell 第一轮收口已完成：package request、host/session、display settings/selects/toggles、setting navigation、playback controls 已迁出 | 人工验收通过后进入阶段 C |
 | C | 基本完成 | Zoom / sheet scale、Measure Numbers、Lyrics、Fingering Chart、Diagram Direction 已改成 runtime display command，不再 fetch package / remount container | 人工验收通过后进入阶段 D |
-| D | 进行中 | Layout / measure_layout、fingering_index、instrument、note_label_mode 已改成 runtime display command；仍需继续观察 show_note_range / practice_tool 这些脚本能力相关状态 | 完成后记录哪些设置仍会 remount |
-| E | 待做 | 播放 / 节拍器所有权迁移未完成 | 完成后记录 UI 归属和 fallback 行为 |
+| D | 基本完成 | Layout / measure_layout、fingering_index、instrument、note_label_mode 已改成 runtime display command；同页操作不再 fetch package / remount container。`show_note_range` 暂无公开主控入口，`practice_tool` 归入阶段 E | 后续只在发现公开入口或回归时补充 |
+| E | 进行中 | E0 审计完成：播放 / 节拍器仍通过 `public_feature` 切 full-template，UI 仍改造旧 runtime modal；下一步进入 E1 shell UI 所有权迁移 | 完成后记录 UI 归属和 fallback 行为 |
 | F | 待做 | 与 native / 新数据模型衔接未开始 | 完成后记录 adapter 接口与复用方式 |
 
 #### 9.5.1 阶段 A：加载与状态基线收口
@@ -1195,12 +1195,125 @@ PUBLIC_RUNTIME_DISPLAY_SETTING_MESSAGE
 - 首次 Listen 不以“重建 full-template runtime package”为唯一方案。
 - 保留旧 runtime 播放能力作为 fallback，直到自有 timeline/audio 稳定。
 
-建议拆成两步：
+建议拆成四步：
 
 | 子阶段 | 内容 |
 |--------|------|
+| E0 | 审计现状链路，明确哪些行为仍依赖 `full-template`、旧 modal、runtime DOM patch |
 | E1 | React shell 接管 UI，底层仍调用旧 runtime 播放/节拍器命令 |
-| E2 | 自有 playback timeline / metronome grid 接管底层，旧 runtime 播放只做 fallback |
+| E2 | 降低首次 Listen / Metronome 对 package remount 的依赖，能延迟加载的只延迟加载旧执行能力 |
+| E3 | 自有 playback timeline / metronome grid 接管底层，旧 runtime 播放只做 fallback |
+
+##### E0 审计记录：当前播放链路
+
+当前 Listen 不是普通按钮。它仍然需要旧 runtime 的 `MidiPlayer`、soundfont、旧播放面板和若干 DOM hook。
+
+```text
+用户点击 Listen
+  -> useRuntimePlaybackControls.handlePlaybackAction()
+  -> isPlaybackFeatureEnabled = true
+  -> useRuntimeDisplaySettings 把 public_feature=playback 加进 runtimeQueryString
+  -> useRuntimePackageRequest 重新 fetch /api/kuailepu-runtime/<slug>?public_feature=playback
+  -> API 因 public_feature=playback 选择 full-template
+  -> ContainerRuntimeHost 以新的 runtimeHostSessionKey 重挂 container
+  -> runtime bridge 收到 ready 后发 vtabs-runtime-playback-open
+  -> publicRuntimePlaybackBridge 改造旧 #play-modal 并触发旧 #play-li/#play-btn
+```
+
+对应代码边界：
+
+| 层 | 当前文件 | 当前职责 |
+|----|----------|----------|
+| React 状态 | `src/components/song/public-runtime-shell/usePublicRuntimePlayback.ts` | `isPlaybackFeatureEnabled`、播放状态、loading 进度、pending command |
+| React 控件 | `src/components/song/public-runtime-shell/useRuntimePlaybackControls.ts` | Listen/Stop action、向 runtime host 发送 open/stop/close command |
+| runtime package | `src/components/song/public-runtime-shell/useRuntimePackageRequest.ts` | `runtimeQueryString` 变化时重新取 runtime HTML package |
+| runtime query | `src/components/song/public-runtime-shell/useRuntimeDisplaySettings.ts` | `isPlaybackFeatureEnabled` 时追加 `public_feature=playback` |
+| API profile | `src/app/api/kuailepu-runtime/[id]/route.ts`、`src/lib/runtime-core/server/assets/publicRuntimeAssets.ts` | `public_feature=playback` 强制使用 `full-template` |
+| bridge | `src/lib/runtime-core/bridge/playback/publicRuntimePlaybackBridge.ts` | 本地化旧播放 UI、观察旧按钮状态、触发旧 modal/action、单播放器保护、清理 audio node |
+| host cleanup | `src/components/song/runtime-host/RuntimeScriptLoader.tsx`、`src/components/song/runtime-host/useRuntimeHostLifecycle.ts` | remount/dispose 时停止节拍器、关闭旧 playback/metronome modal、移除 overlay |
+
+当前痛点：
+
+| 症状 | 根因 | E 阶段处理方向 |
+|------|------|----------------|
+| 首次 Listen 会重新 loading 谱面 | `public_feature=playback` 改变 runtime package，从 `public-song` 切到 `full-template` | E1 先让 UI 归 shell；E2 再把旧执行能力延迟加载，避免谱面 container 重建 |
+| 播放面板显示在谱面 container 内 | bridge 仍复用旧 `#play-modal`，再把它约束到 container 中 | E1 做 React shell 面板，旧 modal 只作为隐藏执行层或 fallback |
+| 需要二重奏防护 | 旧 runtime 播放器、audio node、倒计时、重复触发都在旧 DOM/全局对象里 | E1 保留防护；E3 自有 timeline/audio 后逐步弱化 |
+| loading 语义混杂 | 外层 package loading、runtime script loading、soundfont loading、播放 activation guard 都混在 Listen 流程里 | E1 把面板 loading 归 React；E2 减少 package loading；最后统一 loading 文案和视觉 |
+
+##### E0 审计记录：当前节拍器链路
+
+当前 Metronome 由功能区开关驱动 URL/query，再让 runtime package 带上完整旧模板能力。
+
+```text
+用户打开 Metronome
+  -> Function Zone 导航到 ?practice_tool=metronome
+  -> useRuntimeDisplaySettings 把 public_feature=metronome 加进 runtimeQueryString
+  -> useRuntimePackageRequest 重新 fetch runtime package
+  -> API 因 public_feature=metronome 选择 full-template
+  -> publicRuntimeMetronomeBridge 找旧 #metronome-modal
+  -> 把旧 modal 插到 #sheet 前面，改造成公开节拍器面板
+  -> hook runtime Metronome.play / onstart / onstop / onbeat
+```
+
+对应代码边界：
+
+| 层 | 当前文件 | 当前职责 |
+|----|----------|----------|
+| React 控件 | `src/components/song/public-runtime-shell/useRuntimeDisplaySettings.ts` | `practiceTool=metronome` 生成 Metronome on/off URL |
+| API profile | `src/lib/runtime-core/server/assets/publicRuntimeAssets.ts` | `public_feature=metronome` 强制使用 `full-template` |
+| bridge | `src/lib/runtime-core/bridge/metronome/publicRuntimeMetronomeBridge.ts` | 改造旧 `#metronome-modal`、英文文案、interval guard、beat 显示 |
+| dispose | `src/components/song/runtime-host/RuntimeScriptLoader.tsx` | remount 前调用 `__VTABS_PUBLIC_RUNTIME_STOP_METRONOME__` 或清 interval |
+
+当前痛点：
+
+| 症状 | 根因 | E 阶段处理方向 |
+|------|------|----------------|
+| 打开/关闭节拍器仍可能重建 container | `practice_tool=metronome` 改变 runtime query，并强制 full-template | E1 做 React shell 节拍器 UI；E2 判断是否还需要 runtime Metronome |
+| 节拍器面板和功能区分离 | bridge 把旧 modal 移进谱面区域 | E1 改为 shell 自有面板，位置由页面布局控制 |
+| interval 清理复杂 | 旧 Metronome 用全局 interval，需要 bridge guard 和 dispose stop | E3 自有节拍器 tick 后，旧 interval guard 只保留 fallback |
+
+##### E1 建议实现边界
+
+E1 不直接重写音频和节拍器底层，先把用户能看到、能操作的 UI 迁出 runtime container。
+
+| 模块 | E1 做什么 | E1 不做什么 |
+|------|-----------|--------------|
+| Listen 面板 | 新建 React shell playback panel，显示 Start / Restart / Continue / Stop、Tempo、Count-in、Follow note 等现有公开选项的第一批必要项 | 不立即替换 `MidiPlayer`、soundfont、播放高亮 |
+| 旧 playback modal | 继续作为隐藏执行层 / fallback；bridge 只负责把 shell command 映射到旧 action | 不再把旧 modal 当主 UI 展示给用户 |
+| Metronome 面板 | 新建 React shell metronome panel，显示 BPM、拍号、Start/Stop、beat chip | 不立即保证完全脱离旧 Metronome 全局对象 |
+| URL 语义 | 暂时保留 `practice_tool=metronome` 可分享/可恢复 | 不新增大量不可控 query |
+| fallback | 旧 full-template 路径保留，用于播放/节拍器异常时回退 | 不删除旧 runtime optional assets |
+
+E1 后的理想结构：
+
+```text
+React shell controls
+  +-- playback panel state
+  +-- metronome panel state
+  +-- display settings state
+          |
+          v
+PublicRuntimeHostController commands
+          |
+          +-- old runtime execution fallback
+          +-- future native timeline/audio
+
+Runtime container
+  +-- score SVG render
+  +-- legacy playback/metronome execution only when required
+```
+
+##### E1 验收项
+
+| 验收项 | 标准 |
+|--------|------|
+| Listen 面板位置 | 点击 Listen 后，用户看到的主面板属于 React shell，不再显示在 `#sheet` / runtime container 内 |
+| Stop / Continue | 多次 Listen、Stop、Continue 不出现二重奏 |
+| 首次 Listen | 如仍需 full-template，必须记录为旧执行层加载，不把它误认为谱面显示设置刷新 |
+| Metronome 面板位置 | 打开 Metronome 后，主面板属于 React shell，不再依赖旧 modal 被插到谱面 container |
+| Container 稳定 | 打开/关闭 shell 面板不应让谱面闪白；需要 full-template 时只加载执行层，不改变已完成的显示设置 command 路线 |
+| Console | 无 `Metronome.update tick undefined`、无重复 audio node 明显报错 |
 
 验收：
 
