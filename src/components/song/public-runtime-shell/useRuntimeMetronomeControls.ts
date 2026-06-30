@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getBrowserWindow } from '@/lib/runtime-core/client/browserEnvironment'
 
 type UseRuntimeMetronomeControlsInput = {
+  defaultBpm?: string | number | null
+  defaultTimeSignature?: string | null
   isEnabled: boolean
 }
 
@@ -12,21 +14,30 @@ type BrowserWindowWithAudio = Window & {
   webkitAudioContext?: typeof AudioContext
 }
 
-const METRONOME_BPM_OPTIONS = [
-  { value: '40', label: '40 Grave' },
-  { value: '46', label: '46 Largo' },
-  { value: '56', label: '56 Adagio' },
-  { value: '60', label: '60 Larghetto' },
-  { value: '66', label: '66 Andante' },
-  { value: '69', label: '69 Andantino' },
-  { value: '72', label: '72 Andante' },
-  { value: '88', label: '88 Moderato' },
-  { value: '108', label: '108 Allegretto' },
-  { value: '132', label: '132 Allegro' },
-  { value: '160', label: '160 Vivace' },
-  { value: '184', label: '184 Presto' },
-  { value: '208', label: '208 Prestissimo' }
-] as const
+const METRONOME_BPM_LABELS: Record<number, string> = {
+  40: 'Grave',
+  46: 'Largo',
+  56: 'Adagio',
+  60: 'Larghetto',
+  66: 'Andante',
+  69: 'Andantino',
+  72: 'Andante',
+  88: 'Moderato',
+  108: 'Allegretto',
+  132: 'Allegro',
+  160: 'Vivace',
+  184: 'Presto',
+  208: 'Prestissimo'
+}
+
+const METRONOME_BPM_OPTIONS = Array.from({ length: 281 }, (_, index) => {
+  const bpm = index + 20
+  const tempoLabel = METRONOME_BPM_LABELS[bpm]
+  return {
+    value: String(bpm),
+    label: tempoLabel ? `${bpm} ${tempoLabel}` : String(bpm)
+  }
+})
 
 const METRONOME_TIME_SIGNATURE_OPTIONS = [
   { value: '2/4', label: '2/4' },
@@ -36,10 +47,14 @@ const METRONOME_TIME_SIGNATURE_OPTIONS = [
 ] as const
 
 export function useRuntimeMetronomeControls({
+  defaultBpm,
+  defaultTimeSignature,
   isEnabled
 }: UseRuntimeMetronomeControlsInput) {
-  const [bpm, setBpm] = useState('72')
-  const [timeSignature, setTimeSignature] = useState('4/4')
+  const normalizedDefaultBpm = normalizeBpm(defaultBpm)
+  const normalizedDefaultTimeSignature = normalizeTimeSignature(defaultTimeSignature)
+  const [bpm, setBpm] = useState<string>(normalizedDefaultBpm)
+  const [timeSignature, setTimeSignature] = useState<string>(normalizedDefaultTimeSignature)
   const [isRunning, setIsRunning] = useState(false)
   const [beat, setBeat] = useState<string | null>(null)
   const audioContextRef = useRef<AudioContext | null>(null)
@@ -55,6 +70,13 @@ export function useRuntimeMetronomeControls({
   useEffect(() => {
     timeSignatureRef.current = timeSignature
   }, [timeSignature])
+
+  useEffect(() => {
+    setBpm(normalizedDefaultBpm)
+    setTimeSignature(normalizedDefaultTimeSignature)
+    beatRef.current = 0
+    setBeat(null)
+  }, [normalizedDefaultBpm, normalizedDefaultTimeSignature])
 
   const clearMetronomeInterval = useCallback(() => {
     const runtimeWindow = getBrowserWindow()
@@ -99,18 +121,19 @@ export function useRuntimeMetronomeControls({
       return
     }
 
-    const oscillator = audioContext.createOscillator()
-    const gain = audioContext.createGain()
     const now = audioContext.currentTime
-    oscillator.type = 'square'
-    oscillator.frequency.setValueAtTime(isAccent ? 1320 : 880, now)
-    gain.gain.setValueAtTime(0.0001, now)
-    gain.gain.exponentialRampToValueAtTime(isAccent ? 0.22 : 0.14, now + 0.004)
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065)
-    oscillator.connect(gain)
+    const gain = audioContext.createGain()
+    const source = audioContext.createBufferSource()
+
+    source.buffer = buildMetronomeClickBuffer({
+      audioContext,
+      frequency: isAccent ? 880 : 440,
+      toneGain: isAccent ? 0.9 : 0.7
+    })
+    gain.gain.value = isAccent ? 0.42 : 0.34
+    source.connect(gain)
     gain.connect(audioContext.destination)
-    oscillator.start(now)
-    oscillator.stop(now + 0.07)
+    source.start(now)
   }, [])
 
   const tick = useCallback(() => {
@@ -193,4 +216,56 @@ function parseBpm(value: string) {
 function parseBeatsPerMeasure(value: string) {
   const parsed = Number(value.split('/')[0])
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 4
+}
+
+function normalizeBpm(value: string | number | null | undefined) {
+  const parsed = Number(value)
+  return Number.isFinite(parsed) && parsed > 0 ? String(Math.round(parsed)) : '72'
+}
+
+function normalizeTimeSignature(value: string | null | undefined) {
+  const candidate = value?.trim()
+  if (!candidate) {
+    return '4/4'
+  }
+
+  const exactMatch = METRONOME_TIME_SIGNATURE_OPTIONS.find(option => option.value === candidate)
+  if (exactMatch) {
+    return exactMatch.value
+  }
+
+  const numerator = candidate.match(/^\d+/)?.[0]
+  const inferred = METRONOME_TIME_SIGNATURE_OPTIONS.find(option => option.value.startsWith(`${numerator}/`))
+  return inferred?.value ?? '4/4'
+}
+
+function buildMetronomeClickBuffer({
+  audioContext,
+  frequency,
+  toneGain
+}: {
+  audioContext: AudioContext
+  frequency: number
+  toneGain: number
+}) {
+  const sampleRate = audioContext.sampleRate
+  const frameCount = Math.round(sampleRate * 0.1)
+  const buffer = audioContext.createBuffer(1, frameCount, sampleRate)
+  const output = buffer.getChannelData(0)
+  const angularStep = 2 * Math.PI * frequency / sampleRate
+  const shortDecay = 100 / sampleRate
+  const mediumDecay = 200 / sampleRate
+  const longDecay = 500 / sampleRate
+
+  for (let frame = 0; frame < frameCount; frame += 1) {
+    output[frame] =
+      toneGain *
+      (
+        0.09 * Math.exp(-frame * shortDecay) * Math.sin(angularStep * frame) +
+        0.34 * Math.exp(-frame * mediumDecay) * Math.sin(2 * angularStep * frame) +
+        0.57 * Math.exp(-frame * longDecay) * Math.sin(6 * angularStep * frame)
+      )
+  }
+
+  return buffer
 }

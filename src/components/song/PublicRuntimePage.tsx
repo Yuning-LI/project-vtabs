@@ -25,6 +25,8 @@ type PublicRuntimePageProps = {
   runtimeDefaultInstrumentId: string | null
   runtimeDefaultFingeringIndex: string | number | null
   runtimeDefaultShowGraph: string | null
+  runtimeDefaultMetronomeBpm?: string | number | null
+  runtimeDefaultMetronomeTimeSignature?: string | null
   hasLyricToggle: boolean
   runtimeHostMode?: PublicRuntimeHostMode
   runtimeHostModeSource?: PublicRuntimeHostModeSource
@@ -49,6 +51,8 @@ export default function PublicRuntimePage({
   runtimeDefaultInstrumentId,
   runtimeDefaultFingeringIndex,
   runtimeDefaultShowGraph,
+  runtimeDefaultMetronomeBpm,
+  runtimeDefaultMetronomeTimeSignature,
   hasLyricToggle,
   runtimeHostMode,
   runtimeHostModeSource,
@@ -82,6 +86,8 @@ export default function PublicRuntimePage({
           runtimeDefaultInstrumentId={runtimeDefaultInstrumentId}
           runtimeDefaultFingeringIndex={runtimeDefaultFingeringIndex}
           runtimeDefaultShowGraph={runtimeDefaultShowGraph}
+          runtimeDefaultMetronomeBpm={runtimeDefaultMetronomeBpm}
+          runtimeDefaultMetronomeTimeSignature={runtimeDefaultMetronomeTimeSignature}
           hasLyricToggle={hasLyricToggle}
           runtimeHostMode={runtimeHostMode}
           runtimeHostModeSource={runtimeHostModeSource}

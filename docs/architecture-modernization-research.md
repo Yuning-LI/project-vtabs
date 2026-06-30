@@ -1325,7 +1325,8 @@ Runtime container
 |----|----------|
 | 可见 UI | `PublicRuntimeMetronomePanel` 由 React shell 渲染在 runtime container 外 |
 | 状态控制 | `useRuntimeMetronomeControls` 维护 BPM、拍号、running、beat |
-| 自有 tick/audio | `useRuntimeMetronomeControls` 使用 React state、`setInterval` 和 WebAudio click 声接管 |
+| 歌曲默认值 | React shell 从 runtime payload 读取 `rhythm` / `bpm` / `mpn.bpm` / `mpn.tracks[].nodes[].timeSignature`，打开节拍器时默认对齐歌曲拍号和速度 |
+| 自有 tick/audio | `useRuntimeMetronomeControls` 使用 React state、`setInterval` 和 WebAudio click 声接管；声音复用旧 `MidiContext.tick` 的短促衰减合成思路，首拍 880Hz、普通拍 440Hz，保留首拍重音 |
 | runtime command | `vtabs-runtime-metronome-control` / `vtabs-runtime-metronome-status` 已保留为旧 runtime fallback 边界，但公开 Metronome 默认不再依赖 |
 | 旧 modal | `#metronome-modal[data-vtabs-shell-managed]` 保留为隐藏 fallback，不再可见 |
 | full-template | 已解除；`practice_tool=metronome` 不再追加 `public_feature=metronome`，打开/关闭 Metronome 不应重新取 runtime package |
@@ -1338,6 +1339,8 @@ Runtime container
 |--------|------|
 | Listen 面板位置 | 不再进入谱面 container |
 | 节拍器位置 | 不再依赖 runtime modal |
+| 节拍器默认值 | 如 Happy Birthday，打开 `/song/happy-birthday-to-you?practice_tool=metronome` 默认显示 `80 BPM` 和 `3/4` |
+| 节拍器请求 | Start / Stop 不新增 `/api/kuailepu-runtime` 请求，不出现 loading card / container flash |
 | 二重奏风险 | 多次刷新/Listen/Stop/Continue 不出现重复播放 |
 | 资产 profile | 默认读谱长期保持 `public-song`，只有 fallback 才进 `full-template` |
 

@@ -320,6 +320,8 @@ export default function SongPage({
         runtimeDefaultInstrumentId={runtimePayload.instrument ?? null}
         runtimeDefaultFingeringIndex={runtimePayload.fingering_index ?? null}
         runtimeDefaultShowGraph={runtimePayload.show_graph ?? null}
+        runtimeDefaultMetronomeBpm={resolveRuntimeMetronomeBpm(runtimePayload)}
+        runtimeDefaultMetronomeTimeSignature={resolveRuntimeMetronomeTimeSignature(runtimePayload)}
         hasLyricToggle={hasPublicLyricToggle}
         runtimeHostMode={runtimeHostResolution.mode}
         runtimeHostModeSource={runtimeHostResolution.source}
@@ -338,4 +340,66 @@ export default function SongPage({
       />
     </>
   )
+}
+
+function resolveRuntimeMetronomeBpm(runtimePayload: Record<string, unknown>) {
+  const payloadBpm = runtimePayload.bpm
+  if (typeof payloadBpm === 'number' || typeof payloadBpm === 'string') {
+    return payloadBpm
+  }
+
+  const mpn = runtimePayload.mpn
+  if (mpn && typeof mpn === 'object' && 'bpm' in mpn) {
+    const mpnBpm = (mpn as { bpm?: unknown }).bpm
+    if (typeof mpnBpm === 'number' || typeof mpnBpm === 'string') {
+      return mpnBpm
+    }
+  }
+
+  return null
+}
+
+function resolveRuntimeMetronomeTimeSignature(runtimePayload: Record<string, unknown>) {
+  const rhythm = runtimePayload.rhythm
+  if (typeof rhythm === 'string' && rhythm.trim()) {
+    return rhythm
+  }
+
+  const timeSignature = runtimePayload.time_signature ?? runtimePayload.timeSignature
+  if (typeof timeSignature === 'string' && timeSignature.trim()) {
+    return timeSignature
+  }
+
+  const mpn = runtimePayload.mpn
+  if (!mpn || typeof mpn !== 'object') {
+    return null
+  }
+
+  const tracks = (mpn as { tracks?: unknown }).tracks
+  if (!Array.isArray(tracks)) {
+    return null
+  }
+
+  for (const track of tracks) {
+    if (!track || typeof track !== 'object') {
+      continue
+    }
+
+    const nodes = (track as { nodes?: unknown }).nodes
+    if (!Array.isArray(nodes)) {
+      continue
+    }
+
+    const nodeWithTimeSignature = nodes.find(
+      node =>
+        Boolean(node) &&
+        typeof node === 'object' &&
+        typeof (node as { timeSignature?: unknown }).timeSignature === 'string'
+    ) as { timeSignature?: string } | undefined
+    if (nodeWithTimeSignature?.timeSignature) {
+      return nodeWithTimeSignature.timeSignature
+    }
+  }
+
+  return null
 }

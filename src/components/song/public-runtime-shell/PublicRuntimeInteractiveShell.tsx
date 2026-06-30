@@ -106,6 +106,8 @@ type PublicRuntimeInteractiveShellProps = {
   runtimeDefaultInstrumentId: string | null
   runtimeDefaultFingeringIndex: string | number | null
   runtimeDefaultShowGraph: string | null
+  runtimeDefaultMetronomeBpm?: string | number | null
+  runtimeDefaultMetronomeTimeSignature?: string | null
   hasLyricToggle: boolean
   runtimeHostMode?: PublicRuntimeHostMode
   runtimeHostModeSource?: PublicRuntimeHostModeSource
@@ -129,6 +131,8 @@ export default function PublicRuntimeInteractiveShell({
   runtimeDefaultInstrumentId,
   runtimeDefaultFingeringIndex,
   runtimeDefaultShowGraph,
+  runtimeDefaultMetronomeBpm,
+  runtimeDefaultMetronomeTimeSignature,
   hasLyricToggle,
   runtimeHostMode = LEGACY_RUNTIME_IFRAME_SIGNAL,
   runtimeHostModeSource = 'default',
@@ -309,6 +313,8 @@ export default function PublicRuntimeInteractiveShell({
     runtimeHostControllerRef
   })
   const metronome = useRuntimeMetronomeControls({
+    defaultBpm: runtimeDefaultMetronomeBpm,
+    defaultTimeSignature: runtimeDefaultMetronomeTimeSignature,
     isEnabled: isMetronomeEnabled
   })
 
