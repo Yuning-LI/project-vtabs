@@ -184,9 +184,6 @@ export function useRuntimeDisplaySettings({
     if (normalizedQueryState.showNoteRange) {
       next.set('show_note_range', normalizedQueryState.showNoteRange)
     }
-    if (normalizedQueryState.practiceTool === 'metronome') {
-      next.append('public_feature', 'metronome')
-    }
     if (shouldEnablePlaybackRuntimeFeature) {
       next.append('public_feature', 'playback')
     }

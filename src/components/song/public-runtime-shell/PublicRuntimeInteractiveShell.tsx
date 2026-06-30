@@ -309,10 +309,7 @@ export default function PublicRuntimeInteractiveShell({
     runtimeHostControllerRef
   })
   const metronome = useRuntimeMetronomeControls({
-    songId,
-    isEnabled: isMetronomeEnabled,
-    shouldUseContainerRuntimeHost,
-    runtimeHostControllerRef
+    isEnabled: isMetronomeEnabled
   })
 
   useEffect(() => {

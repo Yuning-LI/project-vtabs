@@ -1,22 +1,15 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import {
-  PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE,
-  PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE
-} from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getBrowserWindow } from '@/lib/runtime-core/client/browserEnvironment'
-import { dispatchContainerRuntimeCommand } from '../runtime-host/containerRuntimeTransport'
-import {
-  subscribeToPublicRuntimeHostMessages,
-  type PublicRuntimeHostController
-} from '../PublicRuntimeHostController'
 
 type UseRuntimeMetronomeControlsInput = {
-  songId: string
   isEnabled: boolean
-  shouldUseContainerRuntimeHost: boolean
-  runtimeHostControllerRef: React.MutableRefObject<PublicRuntimeHostController | null>
+}
+
+type BrowserWindowWithAudio = Window & {
+  AudioContext?: typeof AudioContext
+  webkitAudioContext?: typeof AudioContext
 }
 
 const METRONOME_BPM_OPTIONS = [
@@ -26,6 +19,7 @@ const METRONOME_BPM_OPTIONS = [
   { value: '60', label: '60 Larghetto' },
   { value: '66', label: '66 Andante' },
   { value: '69', label: '69 Andantino' },
+  { value: '72', label: '72 Andante' },
   { value: '88', label: '88 Moderato' },
   { value: '108', label: '108 Allegretto' },
   { value: '132', label: '132 Allegro' },
@@ -42,107 +36,138 @@ const METRONOME_TIME_SIGNATURE_OPTIONS = [
 ] as const
 
 export function useRuntimeMetronomeControls({
-  songId,
-  isEnabled,
-  shouldUseContainerRuntimeHost,
-  runtimeHostControllerRef
+  isEnabled
 }: UseRuntimeMetronomeControlsInput) {
   const [bpm, setBpm] = useState('72')
   const [timeSignature, setTimeSignature] = useState('4/4')
   const [isRunning, setIsRunning] = useState(false)
   const [beat, setBeat] = useState<string | null>(null)
-
-  const postMetronomeCommand = useCallback(
-    (action: 'start' | 'stop' | 'toggle' | 'sync', next?: {
-      bpm?: string
-      timeSignature?: string
-    }) => {
-      if (!getBrowserWindow()) {
-        return false
-      }
-
-      const message = {
-        type: PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE,
-        songId,
-        action,
-        bpm: next?.bpm ?? bpm,
-        timeSignature: next?.timeSignature ?? timeSignature
-      }
-      const runtimeHost = runtimeHostControllerRef.current
-      if (runtimeHost?.dispatchCommand(message)) {
-        return true
-      }
-
-      if (shouldUseContainerRuntimeHost) {
-        return dispatchContainerRuntimeCommand(message)
-      }
-
-      return false
-    },
-    [
-      bpm,
-      runtimeHostControllerRef,
-      shouldUseContainerRuntimeHost,
-      songId,
-      timeSignature
-    ]
-  )
-
-  useEffect(
-    () =>
-      subscribeToPublicRuntimeHostMessages(songId, data => {
-        if (data.type !== PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE) {
-          return
-        }
-
-        setIsRunning(data.isRunning)
-        setBeat(data.beat)
-        if (data.bpm) {
-          setBpm(data.bpm)
-        }
-        if (data.timeSignature) {
-          setTimeSignature(data.timeSignature)
-        }
-      }),
-    [songId]
-  )
+  const audioContextRef = useRef<AudioContext | null>(null)
+  const intervalRef = useRef<number | null>(null)
+  const beatRef = useRef(0)
+  const bpmRef = useRef(bpm)
+  const timeSignatureRef = useRef(timeSignature)
 
   useEffect(() => {
-    if (!isEnabled) {
-      setIsRunning(false)
+    bpmRef.current = bpm
+  }, [bpm])
+
+  useEffect(() => {
+    timeSignatureRef.current = timeSignature
+  }, [timeSignature])
+
+  const clearMetronomeInterval = useCallback(() => {
+    const runtimeWindow = getBrowserWindow()
+    if (runtimeWindow && intervalRef.current !== null) {
+      runtimeWindow.clearInterval(intervalRef.current)
+      intervalRef.current = null
+    }
+  }, [])
+
+  const ensureAudioContext = useCallback(() => {
+    const runtimeWindow = getBrowserWindow() as BrowserWindowWithAudio | null
+    if (!runtimeWindow) {
+      return null
+    }
+
+    if (!audioContextRef.current) {
+      const AudioContextConstructor =
+        runtimeWindow.AudioContext ?? runtimeWindow.webkitAudioContext
+      if (!AudioContextConstructor) {
+        return null
+      }
+      audioContextRef.current = new AudioContextConstructor()
+    }
+
+    const audioContext = audioContextRef.current
+    if (!audioContext) {
+      return null
+    }
+
+    if (audioContext.state === 'suspended') {
+      audioContext.resume().catch(() => {
+        // Keep the visual metronome usable even if a browser blocks audio resume.
+      })
+    }
+
+    return audioContext
+  }, [])
+
+  const playClick = useCallback((isAccent: boolean) => {
+    const audioContext = audioContextRef.current
+    if (!audioContext) {
+      return
+    }
+
+    const oscillator = audioContext.createOscillator()
+    const gain = audioContext.createGain()
+    const now = audioContext.currentTime
+    oscillator.type = 'square'
+    oscillator.frequency.setValueAtTime(isAccent ? 1320 : 880, now)
+    gain.gain.setValueAtTime(0.0001, now)
+    gain.gain.exponentialRampToValueAtTime(isAccent ? 0.22 : 0.14, now + 0.004)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065)
+    oscillator.connect(gain)
+    gain.connect(audioContext.destination)
+    oscillator.start(now)
+    oscillator.stop(now + 0.07)
+  }, [])
+
+  const tick = useCallback(() => {
+    const beatsPerMeasure = parseBeatsPerMeasure(timeSignatureRef.current)
+    const nextBeat = (beatRef.current % beatsPerMeasure) + 1
+    beatRef.current = nextBeat
+    setBeat(String(nextBeat))
+    playClick(nextBeat === 1)
+  }, [playClick])
+
+  useEffect(() => {
+    clearMetronomeInterval()
+
+    if (!isEnabled || !isRunning) {
+      beatRef.current = 0
       setBeat(null)
       return
     }
 
-    postMetronomeCommand('sync')
-  }, [isEnabled, postMetronomeCommand])
+    const runtimeWindow = getBrowserWindow()
+    if (!runtimeWindow) {
+      return
+    }
 
-  const handleBpmChange = useCallback(
-    (nextBpm: string) => {
-      setBpm(nextBpm)
-      if (isEnabled) {
-        postMetronomeCommand('sync', { bpm: nextBpm })
-      }
-    },
-    [isEnabled, postMetronomeCommand]
-  )
+    tick()
+    const intervalMs = Math.max(120, Math.round(60000 / parseBpm(bpmRef.current)))
+    intervalRef.current = runtimeWindow.setInterval(tick, intervalMs)
 
-  const handleTimeSignatureChange = useCallback(
-    (nextTimeSignature: string) => {
-      setTimeSignature(nextTimeSignature)
-      if (isEnabled) {
-        postMetronomeCommand('sync', { timeSignature: nextTimeSignature })
-      }
+    return () => {
+      clearMetronomeInterval()
+    }
+  }, [clearMetronomeInterval, isEnabled, isRunning, bpm, timeSignature, tick])
+
+  useEffect(() => {
+    if (!isEnabled) {
+      setIsRunning(false)
+    }
+  }, [isEnabled])
+
+  useEffect(
+    () => () => {
+      clearMetronomeInterval()
+      audioContextRef.current?.close().catch(() => {
+        // Best effort cleanup.
+      })
+      audioContextRef.current = null
     },
-    [isEnabled, postMetronomeCommand]
+    [clearMetronomeInterval]
   )
 
   const toggleMetronome = useCallback(() => {
     if (!isEnabled) {
       return
     }
-    postMetronomeCommand(isRunning ? 'stop' : 'start')
-  }, [isEnabled, isRunning, postMetronomeCommand])
+    ensureAudioContext()
+    setIsRunning(current => !current)
+  }, [ensureAudioContext, isEnabled])
 
   return useMemo(
     () => ({
@@ -152,18 +177,20 @@ export function useRuntimeMetronomeControls({
       timeSignatureOptions: METRONOME_TIME_SIGNATURE_OPTIONS,
       isRunning,
       beat,
-      setBpm: handleBpmChange,
-      setTimeSignature: handleTimeSignatureChange,
+      setBpm,
+      setTimeSignature,
       toggleMetronome
     }),
-    [
-      beat,
-      bpm,
-      handleBpmChange,
-      handleTimeSignatureChange,
-      isRunning,
-      timeSignature,
-      toggleMetronome
-    ]
+    [beat, bpm, isRunning, timeSignature, toggleMetronome]
   )
+}
+
+function parseBpm(value: string) {
+  const parsed = Number(value)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 72
+}
+
+function parseBeatsPerMeasure(value: string) {
+  const parsed = Number(value.split('/')[0])
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 4
 }
