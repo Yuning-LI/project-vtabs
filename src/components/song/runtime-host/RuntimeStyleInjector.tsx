@@ -172,6 +172,25 @@ ${rootSelector} [data-public-runtime-dom-mount] #sheet .sheet-svg {
 }
 
 /* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
+${rootSelector}[${PUBLIC_RUNTIME_METRONOME_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #metronome-modal[data-vtabs-shell-managed] {
+  position: absolute !important;
+  left: -10000px !important;
+  top: -10000px !important;
+  display: block !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+/* KEEP: legacy fallback before the React shell metronome panel is available. */
 ${rootSelector}[${PUBLIC_RUNTIME_METRONOME_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #metronome-modal {
   position: relative !important;
   display: block !important;

@@ -1,3 +1,8 @@
+import {
+  PUBLIC_RUNTIME_HOST_MESSAGE_EVENT,
+  PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE
+} from '../publicRuntimeMessageTypes.ts'
+
 const PUBLIC_RUNTIME_METRONOME_BRIDGE_CONFIG = {
   ids: {
     beat: 'metronome-beat',
@@ -16,6 +21,7 @@ const PUBLIC_RUNTIME_METRONOME_BRIDGE_CONFIG = {
   },
   attributes: {
     docked: 'data-vtabs-public-docked',
+    shellManaged: 'data-vtabs-shell-managed',
     publicMetronome: 'data-vtabs-public-metronome'
   },
   classes: {
@@ -46,6 +52,7 @@ export function buildPublicRuntimeMetronomeBridgeScript() {
   return `
   var publicMetronomeBridgeConfig = ${JSON.stringify(PUBLIC_RUNTIME_METRONOME_BRIDGE_CONFIG)};
   var publicMetronomeBpmLabels = ${JSON.stringify(PUBLIC_RUNTIME_METRONOME_BPM_LABELS)};
+  var publicMetronomeLastBeat = '';
 
   function syncPublicMetronomeButtonLabel() {
     var playButton = document.getElementById(publicMetronomeBridgeConfig.ids.playButton);
@@ -63,12 +70,55 @@ export function buildPublicRuntimeMetronomeBridgeScript() {
   }
 
   function setPublicMetronomeBeat(value) {
+    publicMetronomeLastBeat = value ? String(value) : '';
     var beat = document.getElementById(publicMetronomeBridgeConfig.ids.beat);
     if (!beat) {
+      postPublicMetronomeStatus();
       return;
     }
 
-    beat.textContent = value ? String(value) : '';
+    beat.textContent = publicMetronomeLastBeat;
+    postPublicMetronomeStatus();
+  }
+
+  function getPublicMetronomeSelectValue(id) {
+    var control = document.getElementById(id);
+    return control && control.value ? String(control.value) : null;
+  }
+
+  function setPublicMetronomeSelectValue(id, value) {
+    var control = document.getElementById(id);
+    if (!control || value === null || value === undefined || value === '') {
+      return;
+    }
+
+    var normalizedValue = String(value);
+    if (control.querySelector && !control.querySelector('option[value="' + normalizedValue + '"]')) {
+      return;
+    }
+
+    control.value = normalizedValue;
+    control.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function isPublicRuntimeMetronomeRunning() {
+    var runtimeMetronome = getPublicRuntimeMetronome();
+    return Boolean(runtimeMetronome && Number(runtimeMetronome.tick) >= 0);
+  }
+
+  function postPublicMetronomeStatus() {
+    window.dispatchEvent(
+      new CustomEvent(${JSON.stringify(PUBLIC_RUNTIME_HOST_MESSAGE_EVENT)}, {
+        detail: {
+          type: ${JSON.stringify(PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE)},
+          songId: songId,
+          isRunning: isPublicRuntimeMetronomeRunning(),
+          beat: publicMetronomeLastBeat || null,
+          bpm: getPublicMetronomeSelectValue(publicMetronomeBridgeConfig.ids.bpm),
+          timeSignature: getPublicMetronomeSelectValue(publicMetronomeBridgeConfig.ids.timeSignature)
+        }
+      })
+    );
   }
 
   function stopPublicRuntimeMetronomeIntervals() {
@@ -93,6 +143,8 @@ export function buildPublicRuntimeMetronomeBridgeScript() {
       });
       runtimeMetronome.__vtabsPublicIntervalIds.length = 0;
     }
+    setPublicMetronomeBeat('');
+    postPublicMetronomeStatus();
   }
 
   function installPublicMetronomeIntervalGuard(runtimeMetronome) {
@@ -164,6 +216,22 @@ export function buildPublicRuntimeMetronomeBridgeScript() {
     modal.removeAttribute('aria-hidden');
   }
 
+  function preparePublicMetronomeExecutionLayer(modal) {
+    if (!modal) {
+      return;
+    }
+
+    modal.setAttribute(publicMetronomeBridgeConfig.attributes.shellManaged, '1');
+    modal.style.display = 'block';
+    modal.style.visibility = 'hidden';
+    modal.style.opacity = '0';
+    modal.style.pointerEvents = 'none';
+    modal.style.position = 'absolute';
+    modal.style.left = '-10000px';
+    modal.style.top = '-10000px';
+    modal.removeAttribute('aria-hidden');
+  }
+
   function mountPublicMetronomePanel() {
     if (!hasPublicMetronome) {
       return;
@@ -175,11 +243,10 @@ export function buildPublicRuntimeMetronomeBridgeScript() {
       return;
     }
 
-    showPublicMetronomeModal(modal);
+    preparePublicMetronomeExecutionLayer(modal);
 
     if (!modal.getAttribute(publicMetronomeBridgeConfig.attributes.docked)) {
       modal.setAttribute(publicMetronomeBridgeConfig.attributes.docked, '1');
-      sheet.parentNode.insertBefore(modal, sheet);
 
       var content = modal.querySelector(publicMetronomeBridgeConfig.selectors.content);
       if (content) {
@@ -253,16 +320,68 @@ export function buildPublicRuntimeMetronomeBridgeScript() {
       installPublicMetronomeIntervalGuard(runtimeMetronome);
       runtimeMetronome.onstart = function () {
         syncPublicMetronomeButtonLabel();
+        postPublicMetronomeStatus();
       };
       runtimeMetronome.onstop = function () {
         setPublicMetronomeBeat('');
         syncPublicMetronomeButtonLabel();
+        postPublicMetronomeStatus();
       };
       runtimeMetronome.onbeat = function (value) {
         setPublicMetronomeBeat(value);
       };
       syncPublicMetronomeButtonLabel();
     }
+    postPublicMetronomeStatus();
+  }
+
+  function handlePublicMetronomeControl(data) {
+    if (!hasPublicMetronome) {
+      return;
+    }
+
+    mountPublicMetronomePanel();
+    setPublicMetronomeSelectValue(publicMetronomeBridgeConfig.ids.timeSignature, data && data.timeSignature);
+    setPublicMetronomeSelectValue(publicMetronomeBridgeConfig.ids.bpm, data && data.bpm);
+
+    var playButton = document.getElementById(publicMetronomeBridgeConfig.ids.playButton);
+    var action = data && data.action ? data.action : 'sync';
+    var isRunning = isPublicRuntimeMetronomeRunning();
+
+    if (action === 'start' && !isRunning && playButton) {
+      playButton.dispatchEvent(new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        view: window
+      }));
+      window.setTimeout(postPublicMetronomeStatus, 40);
+      window.setTimeout(postPublicMetronomeStatus, 180);
+      return;
+    }
+
+    if (action === 'stop' && isRunning && playButton) {
+      playButton.dispatchEvent(new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        view: window
+      }));
+      window.setTimeout(postPublicMetronomeStatus, 40);
+      window.setTimeout(postPublicMetronomeStatus, 180);
+      return;
+    }
+
+    if (action === 'toggle' && playButton) {
+      playButton.dispatchEvent(new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        view: window
+      }));
+      window.setTimeout(postPublicMetronomeStatus, 40);
+      window.setTimeout(postPublicMetronomeStatus, 180);
+      return;
+    }
+
+    postPublicMetronomeStatus();
   }
 
   window.__VTABS_PUBLIC_RUNTIME_STOP_METRONOME__ = stopPublicRuntimeMetronomeIntervals;

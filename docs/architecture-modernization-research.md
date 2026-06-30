@@ -1007,7 +1007,7 @@ Runtime Interaction Ownership Upgrade
 | B | 基本完成 | shell 第一轮收口已完成：package request、host/session、display settings/selects/toggles、setting navigation、playback controls 已迁出 | 人工验收通过后进入阶段 C |
 | C | 基本完成 | Zoom / sheet scale、Measure Numbers、Lyrics、Fingering Chart、Diagram Direction 已改成 runtime display command，不再 fetch package / remount container | 人工验收通过后进入阶段 D |
 | D | 基本完成 | Layout / measure_layout、fingering_index、instrument、note_label_mode 已改成 runtime display command；同页操作不再 fetch package / remount container。`show_note_range` 暂无公开主控入口，`practice_tool` 归入阶段 E | 后续只在发现公开入口或回归时补充 |
-| E | 进行中 | E0 审计完成：播放 / 节拍器仍通过 `public_feature` 切 full-template，UI 仍改造旧 runtime modal；下一步进入 E1 shell UI 所有权迁移 | 完成后记录 UI 归属和 fallback 行为 |
+| E | 进行中 | E0 审计完成；E1 的 Metronome shell UI 已开始落地：可见面板归 React shell，旧 `#metronome-modal` 暂作为隐藏执行层 | 继续做 E1 Listen shell UI，再进入 E2 减少 full-template/package remount |
 | F | 待做 | 与 native / 新数据模型衔接未开始 | 完成后记录 adapter 接口与复用方式 |
 
 #### 9.5.1 阶段 A：加载与状态基线收口
@@ -1314,6 +1314,23 @@ Runtime container
 | Metronome 面板位置 | 打开 Metronome 后，主面板属于 React shell，不再依赖旧 modal 被插到谱面 container |
 | Container 稳定 | 打开/关闭 shell 面板不应让谱面闪白；需要 full-template 时只加载执行层，不改变已完成的显示设置 command 路线 |
 | Console | 无 `Metronome.update tick undefined`、无重复 audio node 明显报错 |
+
+##### E1 执行记录：Metronome shell UI
+
+已完成第一步：公开歌曲页打开 Metronome 后，可见面板由 React shell 渲染，旧 runtime 的 `#metronome-modal` 不再作为主 UI 插入谱面 container。
+
+当前实现边界：
+
+| 项 | 当前状态 |
+|----|----------|
+| 可见 UI | `PublicRuntimeMetronomePanel` 由 React shell 渲染在 runtime container 外 |
+| 状态控制 | `useRuntimeMetronomeControls` 维护 BPM、拍号、running、beat |
+| runtime command | 新增 `vtabs-runtime-metronome-control`，shell 可发 `sync/start/stop/toggle` |
+| 状态回传 | 新增 `vtabs-runtime-metronome-status`，runtime bridge 回传 running、beat、BPM、拍号 |
+| 旧 modal | `#metronome-modal[data-vtabs-shell-managed]` 保留为隐藏执行层，不再可见 |
+| full-template | 仍然需要；`practice_tool=metronome` 仍会触发 `public_feature=metronome` 和 runtime package 切换 |
+
+这一步解决的是“UI 所有权”和“面板位置”，还没有解决首次打开 Metronome 仍切 full-template 的成本问题。那个属于 E2。
 
 验收：
 

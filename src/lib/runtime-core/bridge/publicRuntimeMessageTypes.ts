@@ -3,6 +3,8 @@ export const PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE = 'vtabs-runtime-playback-stop
 export const PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE = 'vtabs-runtime-playback-close-panel'
 export const PUBLIC_RUNTIME_PLAYBACK_STATUS_MESSAGE = 'vtabs-runtime-playback-status'
 export const PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE = 'vtabs-runtime-playback-panel-status'
+export const PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE = 'vtabs-runtime-metronome-control'
+export const PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE = 'vtabs-runtime-metronome-status'
 export const PUBLIC_RUNTIME_SIZE_MESSAGE = 'vtabs-runtime-size'
 export const PUBLIC_RUNTIME_READY_MESSAGE = 'vtabs-runtime-ready'
 export const PUBLIC_RUNTIME_REDRAW_MESSAGE = 'vtabs-runtime-redraw'
@@ -15,6 +17,7 @@ export const PUBLIC_RUNTIME_HOST_COMMAND_MESSAGES = [
   PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE,
+  PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE,
   PUBLIC_RUNTIME_REDRAW_MESSAGE,
   PUBLIC_RUNTIME_DISPLAY_SETTING_MESSAGE
 ] as const
@@ -23,7 +26,8 @@ export const PUBLIC_RUNTIME_HOST_EVENT_MESSAGES = [
   PUBLIC_RUNTIME_READY_MESSAGE,
   PUBLIC_RUNTIME_SIZE_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_STATUS_MESSAGE,
-  PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE
+  PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE,
+  PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE
 ] as const
 
 export type PublicRuntimePlaybackStatus = 'idle' | 'loading' | 'playing'
@@ -52,14 +56,26 @@ export type PublicRuntimeDisplaySettingMessage = {
   }
 }
 
+export type PublicRuntimeMetronomeControlMessage = {
+  type: typeof PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE
+  songId: string
+  action: 'start' | 'stop' | 'toggle' | 'sync'
+  bpm?: string | number | null
+  timeSignature?: string | null
+}
+
 export type PublicRuntimeSimpleHostCommandMessage = {
-  type: Exclude<PublicRuntimeHostCommandType, typeof PUBLIC_RUNTIME_DISPLAY_SETTING_MESSAGE>
+  type: Exclude<
+    PublicRuntimeHostCommandType,
+    typeof PUBLIC_RUNTIME_DISPLAY_SETTING_MESSAGE | typeof PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE
+  >
   songId: string
 }
 
 export type PublicRuntimeHostCommandMessage =
   | PublicRuntimeSimpleHostCommandMessage
   | PublicRuntimeDisplaySettingMessage
+  | PublicRuntimeMetronomeControlMessage
 
 export type PublicRuntimeReadyMessage = {
   type: typeof PUBLIC_RUNTIME_READY_MESSAGE
@@ -84,11 +100,21 @@ export type PublicRuntimePlaybackPanelStatusMessage = {
   isOpen: boolean
 }
 
+export type PublicRuntimeMetronomeStatusMessage = {
+  type: typeof PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE
+  songId: string
+  isRunning: boolean
+  beat: string | null
+  bpm: string | null
+  timeSignature: string | null
+}
+
 export type PublicRuntimeHostEventMessage =
   | PublicRuntimeReadyMessage
   | PublicRuntimeSizeMessage
   | PublicRuntimePlaybackStatusMessage
   | PublicRuntimePlaybackPanelStatusMessage
+  | PublicRuntimeMetronomeStatusMessage
 
 export type PublicRuntimeHostMessage =
   | PublicRuntimeHostCommandMessage

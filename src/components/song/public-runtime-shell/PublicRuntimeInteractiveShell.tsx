@@ -36,6 +36,8 @@ import { useRuntimeDisplaySettings } from './useRuntimeDisplaySettings'
 import { useRuntimeSettingNavigation } from './useRuntimeSettingNavigation'
 import { useRuntimePlaybackControls } from './useRuntimePlaybackControls'
 import { useRuntimeDisplaySettingCommands } from './useRuntimeDisplaySettingCommands'
+import { useRuntimeMetronomeControls } from './useRuntimeMetronomeControls'
+import { PublicRuntimeMetronomePanel } from './PublicRuntimeMetronomePanel'
 
 declare global {
   interface Window {
@@ -278,6 +280,7 @@ export default function PublicRuntimeInteractiveShell({
     recordRuntimePackageFetchEvent
   })
   const loadingId = `public-runtime-${songId}-loading`
+  const isMetronomeEnabled = normalizedQueryState.practiceTool === 'metronome'
   const shouldMonitorRuntimeGlobalErrors =
     runtimeHostQueryFlag ||
     Boolean(runtimeHostDiagnostics?.rolloutEnabled) ||
@@ -303,6 +306,12 @@ export default function PublicRuntimeInteractiveShell({
     showLyric: hasLyricToggle ? normalizedQueryState.showLyric ?? 'on' : null,
     showMeasureNum: normalizedQueryState.showMeasureNum ?? 'off',
     enabled: Boolean(activeContainerRuntimePackage),
+    runtimeHostControllerRef
+  })
+  const metronome = useRuntimeMetronomeControls({
+    songId,
+    isEnabled: isMetronomeEnabled,
+    shouldUseContainerRuntimeHost,
     runtimeHostControllerRef
   })
 
@@ -509,6 +518,18 @@ export default function PublicRuntimeInteractiveShell({
       />
 
       <div className="mt-1 md:mt-0" data-public-runtime-host-mode={activeRuntimeHostMode}>
+        <PublicRuntimeMetronomePanel
+          isVisible={isMetronomeEnabled}
+          bpm={metronome.bpm}
+          bpmOptions={metronome.bpmOptions}
+          timeSignature={metronome.timeSignature}
+          timeSignatureOptions={metronome.timeSignatureOptions}
+          isRunning={metronome.isRunning}
+          beat={metronome.beat}
+          onBpmChange={metronome.setBpm}
+          onTimeSignatureChange={metronome.setTimeSignature}
+          onToggle={metronome.toggleMetronome}
+        />
         {activeContainerRuntimePackage ? (
           <ContainerRuntimeHost
             key={runtimeHostSessionKey}
