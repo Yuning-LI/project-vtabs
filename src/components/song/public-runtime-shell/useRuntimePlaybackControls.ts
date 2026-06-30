@@ -3,6 +3,7 @@
 import { useCallback, useEffect } from 'react'
 import { sendGaEvent } from '@/lib/analytics/ga'
 import {
+  PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE,
@@ -21,6 +22,7 @@ import {
 import type { SongPageFunctionZoneActionControl } from '../SongPageFunctionZone'
 
 type PlaybackUiStatus = 'idle' | 'loading' | 'playing'
+export type RuntimePlaybackShellAction = 'start' | 'restart' | 'resume' | 'from-note'
 
 type UseRuntimePlaybackControlsInput = {
   songId: string
@@ -105,7 +107,7 @@ export function useRuntimePlaybackControls({
   )
 
   const postPlaybackCommandMessage = useCallback(
-    (action: 'open' | 'stop' | 'close') => {
+    (action: 'open' | 'stop' | 'close' | RuntimePlaybackShellAction) => {
       if (!getBrowserWindow()) {
         return false
       }
@@ -116,8 +118,13 @@ export function useRuntimePlaybackControls({
             ? PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE
             : action === 'close'
               ? PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE
-              : PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE,
-        songId
+              : action === 'open'
+                ? PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE
+                : PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
+        songId,
+        ...(action !== 'open' && action !== 'stop' && action !== 'close'
+          ? { action }
+          : {})
       }
       const runtimeHost = runtimeHostControllerRef.current
       if (runtimeHost?.dispatchCommand(message)) {
@@ -132,6 +139,29 @@ export function useRuntimePlaybackControls({
     },
     [runtimeHostControllerRef, shouldUseContainerRuntimeHost, songId]
   )
+
+  const handlePlaybackPanelAction = useCallback(
+    (action: RuntimePlaybackShellAction) => {
+      pendingPlaybackOpenRef.current = false
+      startPlaybackActivationGuard()
+      setPlaybackStatus('loading')
+      if (postPlaybackCommandMessage(action)) {
+        setIsPlaybackPanelOpen(false)
+      }
+    },
+    [
+      pendingPlaybackOpenRef,
+      postPlaybackCommandMessage,
+      setIsPlaybackPanelOpen,
+      setPlaybackStatus,
+      startPlaybackActivationGuard
+    ]
+  )
+
+  const handlePlaybackPanelClose = useCallback(() => {
+    postPlaybackCommandMessage('close')
+    setIsPlaybackPanelOpen(false)
+  }, [postPlaybackCommandMessage, setIsPlaybackPanelOpen])
 
   const handleRuntimeReadyPlaybackCommand = useCallback(() => {
     const runtimeWindow = getBrowserWindow()
@@ -319,6 +349,8 @@ export function useRuntimePlaybackControls({
 
   return {
     actions,
+    handlePlaybackPanelAction,
+    handlePlaybackPanelClose,
     handleRuntimeReadyPlaybackCommand
   }
 }

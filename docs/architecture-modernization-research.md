@@ -1279,7 +1279,7 @@ E1 不直接重写音频和节拍器底层，先把用户能看到、能操作�
 
 | 模块 | E1 做什么 | E1 不做什么 |
 |------|-----------|--------------|
-| Listen 面板 | 新建 React shell playback panel，显示 Start / Restart / Continue / Stop、Tempo、Count-in、Follow note 等现有公开选项的第一批必要项 | 不立即替换 `MidiPlayer`、soundfont、播放高亮 |
+| Listen 面板 | 新建 React shell playback panel，先显示 Start / Restart / Continue / Stop 核心动作和 loading/playing 状态 | 不立即替换 `MidiPlayer`、soundfont、播放高亮；Tempo、Count-in、Follow note 等设置项暂留旧执行层，后续分步迁移 |
 | 旧 playback modal | 继续作为隐藏执行层 / fallback；bridge 只负责把 shell command 映射到旧 action | 不再把旧 modal 当主 UI 展示给用户 |
 | Metronome 面板 | 新建 React shell metronome panel，显示 BPM、拍号、Start/Stop、beat chip | 不立即保证完全脱离旧 Metronome 全局对象 |
 | URL 语义 | 暂时保留 `practice_tool=metronome` 可分享/可恢复 | 不新增大量不可控 query |
@@ -1343,6 +1343,28 @@ Runtime container
 | 节拍器请求 | Start / Stop 不新增 `/api/kuailepu-runtime` 请求，不出现 loading card / container flash |
 | 二重奏风险 | 多次刷新/Listen/Stop/Continue 不出现重复播放 |
 | 资产 profile | 默认读谱长期保持 `public-song`，只有 fallback 才进 `full-template` |
+
+##### E1a 执行记录：Listen shell 核心动作面板
+
+已完成 Listen 的第一层 UI 所有权迁移：公开歌曲页点击 Listen 后，用户看到的主播放面板由 React shell 渲染在 runtime container 外；旧 `#play-modal` 会被标记为 `data-vtabs-shell-managed` 并隐藏到屏幕外，继续作为旧 `MidiPlayer` / soundfont / 高亮执行层。
+
+当前实现边界：
+
+| 项 | 当前状态 |
+|----|----------|
+| 可见 UI | `PublicRuntimePlaybackPanel` 渲染 Playback、Ready/Loading/Playing、Start、Restart、Continue、Stop、Close |
+| command | 新增 `vtabs-runtime-playback-action`，把 React 面板动作映射到旧 `.op-replay` / `.op-resume` / `.op-play` |
+| 旧 modal | `#play-modal[data-vtabs-shell-managed]` 默认不可见；fallback 样式仍保留给未 shell-managed 的旧面板 |
+| full-template | 仍保留；首次 Listen 目前仍会加载 `public_feature=playback` 对应执行能力，E2 再处理“避免首次 Listen 重取 runtime package” |
+
+验收：
+
+| 验收项 | 标准 |
+|--------|------|
+| 面板位置 | 点击 Listen 后可见 Playback 面板在谱面 container 外，旧 `#play-modal` 不可见 |
+| Start/Stop | Shell 面板 Start 后进入 Playing，Stop 后停止并关闭面板 |
+| 移动端 | 390px 宽度无横向溢出，旧 modal 不显示 |
+| 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
 
 #### 9.5.6 阶段 F：与 native / 新数据模型衔接
 

@@ -38,6 +38,7 @@ import { useRuntimePlaybackControls } from './useRuntimePlaybackControls'
 import { useRuntimeDisplaySettingCommands } from './useRuntimeDisplaySettingCommands'
 import { useRuntimeMetronomeControls } from './useRuntimeMetronomeControls'
 import { PublicRuntimeMetronomePanel } from './PublicRuntimeMetronomePanel'
+import { PublicRuntimePlaybackPanel } from './PublicRuntimePlaybackPanel'
 
 declare global {
   interface Window {
@@ -427,6 +428,8 @@ export default function PublicRuntimeInteractiveShell({
 
   const {
     actions,
+    handlePlaybackPanelAction,
+    handlePlaybackPanelClose,
     handleRuntimeReadyPlaybackCommand
   } = useRuntimePlaybackControls({
     songId,
@@ -532,6 +535,14 @@ export default function PublicRuntimeInteractiveShell({
           onBpmChange={metronome.setBpm}
           onTimeSignatureChange={metronome.setTimeSignature}
           onToggle={metronome.toggleMetronome}
+        />
+        <PublicRuntimePlaybackPanel
+          isVisible={isPlaybackPanelOpen || playbackStatus !== 'idle'}
+          status={playbackStatus}
+          loadingProgress={playbackLoadingProgress}
+          onAction={handlePlaybackPanelAction}
+          onStop={actions[0]?.onClick ?? (() => undefined)}
+          onClose={handlePlaybackPanelClose}
         />
         {activeContainerRuntimePackage ? (
           <ContainerRuntimeHost

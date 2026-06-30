@@ -293,7 +293,26 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
 }
 
 /* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal[data-vtabs-shell-managed] {
+  position: absolute !important;
+  left: -10000px !important;
+  top: -10000px !important;
+  display: block !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+/* KEEP: legacy fallback before the React shell playback panel is available. */
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) {
   position: absolute !important;
   left: auto !important;
   right: 14px !important;
@@ -315,7 +334,7 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   z-index: 1002 !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-content {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-content {
   position: relative !important;
   height: auto !important;
   max-height: calc(min(78vh, 520px) - 64px) !important;
@@ -324,7 +343,7 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   overflow-y: auto !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-content::before {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-content::before {
   content: 'Playback';
   display: block;
   margin: 0 0 12px;
@@ -333,20 +352,20 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   letter-spacing: 0.02em;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .row {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .row {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 9px !important;
   margin: 0 !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .input-field {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .input-field {
   width: auto !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .input-field label {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .input-field label {
   position: static !important;
   display: block !important;
   transform: none !important;
@@ -357,8 +376,8 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   text-transform: uppercase !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal select.browser-default,
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal select.browser-select {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) select.browser-default,
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) select.browser-select {
   display: block !important;
   width: 100% !important;
   height: 36px !important;
@@ -373,13 +392,13 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   outline: none !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal select.browser-default:focus,
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal select.browser-select:focus {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) select.browser-default:focus,
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) select.browser-select:focus {
   border-color: rgba(178, 106, 36, 0.68) !important;
   box-shadow: 0 0 0 3px rgba(226, 158, 62, 0.18) !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-footer {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-footer {
   position: relative !important;
   display: flex !important;
   flex-wrap: wrap !important;
@@ -393,8 +412,8 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   background: rgba(255, 248, 238, 0.72) !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-footer .btn-flat,
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-footer a {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-footer .btn-flat,
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-footer a {
   float: none !important;
   height: 36px !important;
   margin: 0 !important;
@@ -406,15 +425,15 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   text-transform: none !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .op-replay,
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .op-resume,
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .op-play {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .op-replay,
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .op-resume,
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .op-play {
   background: linear-gradient(135deg, #f4b54f 0%, #e37d3f 100%) !important;
   color: #fffdf7 !important;
   box-shadow: 0 8px 18px rgba(171, 85, 31, 0.22) !important;
 }
 
-${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal ${PUBLIC_RUNTIME_PLAYBACK_CLOSE_SELECTOR} {
+${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) ${PUBLIC_RUNTIME_PLAYBACK_CLOSE_SELECTOR} {
   background: rgba(255, 255, 255, 0.72) !important;
   border: 1px solid rgba(78, 52, 28, 0.13) !important;
   box-shadow: none !important;
@@ -540,7 +559,7 @@ ${rootSelector} [data-public-runtime-dom-mount] .modal[data-public-runtime-conta
 }
 
 @media (max-width: 520px) {
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) {
     left: 10px !important;
     right: 10px !important;
     top: 10px !important;
@@ -549,34 +568,34 @@ ${rootSelector} [data-public-runtime-dom-mount] .modal[data-public-runtime-conta
     border-radius: 18px !important;
   }
 
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-content {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-content {
     max-height: calc(100vh - 92px) !important;
     padding: 10px 10px 6px !important;
     overflow: visible !important;
   }
 
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-content::before {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-content::before {
     content: none !important;
   }
 
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .row {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .row {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 6px !important;
   }
 
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .input-field {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .input-field {
     min-height: 0 !important;
   }
 
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .input-field label {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .input-field label {
     margin-bottom: 3px !important;
     font-size: 9px !important;
     line-height: 1.05 !important;
     letter-spacing: 0.04em !important;
   }
 
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal select.browser-default,
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal select.browser-select {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) select.browser-default,
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) select.browser-select {
     height: 30px !important;
     padding: 0 18px 0 7px !important;
     border-radius: 8px !important;
@@ -584,13 +603,13 @@ ${rootSelector} [data-public-runtime-dom-mount] .modal[data-public-runtime-conta
     line-height: 1.1 !important;
   }
 
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-footer {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-footer {
     gap: 5px !important;
     padding: 7px 10px 9px !important;
   }
 
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-footer .btn-flat,
-  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal .modal-footer a {
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-footer .btn-flat,
+  ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) .modal-footer a {
     height: 30px !important;
     padding: 0 9px !important;
     font-size: 10.5px !important;

@@ -45,6 +45,7 @@ const PUBLIC_RUNTIME_PLAYBACK_BRIDGE_CONFIG = {
     countInHooked: 'data-vtabs-play-count-in-hooked',
     playbackHooked: 'data-vtabs-playback-hooked',
     publicPlayback: 'data-vtabs-public-playback',
+    shellManaged: 'data-vtabs-shell-managed',
     transposeHooked: 'data-vtabs-play-transpose-hooked'
   },
   classes: {
@@ -175,6 +176,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   var publicPlaybackResumeAvailable = false;
   var publicPlaybackStatusLockUntil = 0;
   var publicPlaybackPanelRequestId = 0;
+  var publicPlaybackShellPanelOpen = false;
   var publicPlaybackActiveMidiPlayer = null;
   var publicPlaybackActiveAudioNodes = [];
   var publicPlaybackPageLifecycleCleanupInstalled = false;
@@ -710,7 +712,60 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     dispatchPublicRuntimePlaybackHostMessage({
       type: ${JSON.stringify(PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE)},
       songId: songId,
-      isOpen: isPublicPlaybackPanelOpen()
+      isOpen: publicPlaybackShellPanelOpen || isPublicPlaybackPanelOpen()
+    });
+  }
+
+  function clickPublicPlaybackActionSelector(selector) {
+    var action = selector ? document.querySelector(selector) : null;
+    if (!action) {
+      return false;
+    }
+
+    action.dispatchEvent(new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      view: window
+    }));
+    return true;
+  }
+
+  function handlePublicPlaybackAction(action) {
+    if (!hasPublicPlayback) {
+      return;
+    }
+
+    localizePublicPlayback();
+    resumePublicPlaybackAudioContextFromGesture();
+    disablePublicPlaybackAutoScroll();
+
+    var selector = '';
+    switch (action) {
+      case 'restart':
+        selector = publicPlaybackBridgeConfig.selectors.restartAction;
+        break;
+      case 'resume':
+        selector = publicPlaybackBridgeConfig.selectors.resumeAction;
+        break;
+      case 'from-note':
+        selector = publicPlaybackBridgeConfig.selectors.playFromNoteAction;
+        break;
+      default:
+        selector = publicPlaybackBridgeConfig.selectors.startAction;
+        break;
+    }
+
+    if (!clickPublicPlaybackActionSelector(selector) && action !== 'start') {
+      clickPublicPlaybackActionSelector(publicPlaybackBridgeConfig.selectors.startAction);
+    }
+
+    [40, 160, 500, 1200].forEach(function (delay) {
+      window.setTimeout(function () {
+        publicPlaybackShellPanelOpen = false;
+        closePublicContainerPlaybackPanel(document.getElementById(publicPlaybackBridgeConfig.ids.playModal));
+        postPublicPlaybackStatus();
+        postPublicPlaybackPanelStatus();
+      }, delay);
     });
   }
 
@@ -1252,6 +1307,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     }
 
     document.documentElement.setAttribute(publicPlaybackBridgeConfig.attributes.publicPlayback, '1');
+    playModal.setAttribute(publicPlaybackBridgeConfig.attributes.shellManaged, '1');
     playModal.setAttribute('role', 'dialog');
     playModal.setAttribute('aria-label', 'Playback controls');
 
@@ -1340,6 +1396,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     }
 
     publicPlaybackPanelRequestId += 1;
+    publicPlaybackShellPanelOpen = false;
     var playModal = document.getElementById(publicPlaybackBridgeConfig.ids.playModal);
     if (!playModal) {
       postPublicPlaybackPanelStatus();
@@ -1376,11 +1433,13 @@ export function buildPublicRuntimePlaybackBridgeScript() {
 
     var playbackPanelOpenRequestId = publicPlaybackPanelRequestId + 1;
     publicPlaybackPanelRequestId = playbackPanelOpenRequestId;
+    publicPlaybackShellPanelOpen = true;
     localizePublicPlayback();
 
     var playButton = document.getElementById(publicPlaybackBridgeConfig.ids.playButton);
     var playModal = document.getElementById(publicPlaybackBridgeConfig.ids.playModal);
     if (!playButton || !playModal) {
+      postPublicPlaybackPanelStatus();
       return;
     }
 
@@ -1396,6 +1455,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
         if (playbackPanelOpenRequestId !== publicPlaybackPanelRequestId) {
           return;
         }
+        publicPlaybackShellPanelOpen = true;
         if (!isPublicPlaybackPanelOpen()) {
           openPublicPlaybackPanelFallback(playModal);
         }
@@ -1411,6 +1471,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     }
 
     if (playButton.classList && playButton.classList.contains(publicPlaybackBridgeConfig.classes.spinner)) {
+      postPublicPlaybackPanelStatus();
       window.setTimeout(localizePublicPlayback, 300);
       return;
     }
@@ -1428,6 +1489,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
         if (playbackPanelOpenRequestId !== publicPlaybackPanelRequestId) {
           return;
         }
+        publicPlaybackShellPanelOpen = true;
         localizePublicPlayback();
         if (isPublicPlaybackLoading()) {
           postPublicPlaybackStatus();
