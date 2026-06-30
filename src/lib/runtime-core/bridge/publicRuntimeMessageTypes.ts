@@ -92,6 +92,9 @@ export type PublicRuntimePlaybackSettingMessage = {
     countIn?: 'on' | 'off'
     followNote?: 'on' | 'off'
     highlightNote?: 'on' | 'off'
+    loop?: 'on' | 'off'
+    melody?: 'on' | 'off'
+    playbackMetronome?: 'on' | 'off'
     tempo?: string | number | null
   }
 }

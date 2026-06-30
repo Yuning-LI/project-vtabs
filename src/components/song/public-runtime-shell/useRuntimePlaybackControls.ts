@@ -29,6 +29,9 @@ export type RuntimePlaybackShellSettings = {
   countIn: 'on' | 'off'
   followNote: 'on' | 'off'
   highlightNote: 'on' | 'off'
+  loop: 'on' | 'off'
+  melody: 'on' | 'off'
+  playbackMetronome: 'on' | 'off'
   tempo: string
 }
 
@@ -44,6 +47,9 @@ const DEFAULT_PLAYBACK_SETTINGS: RuntimePlaybackShellSettings = {
   countIn: 'off',
   followNote: 'on',
   highlightNote: 'on',
+  loop: 'off',
+  melody: 'on',
+  playbackMetronome: 'on',
   tempo: '72'
 }
 

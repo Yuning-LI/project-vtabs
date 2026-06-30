@@ -1392,6 +1392,31 @@ Runtime container
 | 移动端 | 390px 宽度设置区两列排列，无横向溢出 |
 | 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
 
+##### E1c 执行记录：Listen 常用播放开关归 React shell
+
+已完成 Listen 第三层 UI 所有权迁移：`Loop`、`Melody`、`Beat sound` 三个常用播放开关由 React shell 渲染并维护状态。旧 runtime 的 `play_loop`、`play_note`、`play_metronome` 仍作为播放器执行层输入，不再作为用户可见主面板。
+
+当前实现边界：
+
+| 项 | 当前状态 |
+|----|----------|
+| 可见 UI | `PublicRuntimePlaybackPanel` 增加 Loop、Melody、Beat sound |
+| 默认值 | 对齐旧 runtime 默认：Loop off、Melody on、Beat sound on |
+| command | 继续复用 `vtabs-runtime-playback-setting`，把 React shell 设置同步给旧播放 select |
+| 执行层 | 旧 `MidiPlayer` 在 Start / Restart / Continue 时读取这些 select 值决定是否循环、是否播放主旋律、是否播放播放内置节拍声 |
+| 避免刷新 | 三个开关均静默同步 DOM 值和 storage，不触发额外 package 请求或谱面重绘 |
+| 仍未迁移 | Transpose、Chords、Drums、Play from note 等旧播放高级项暂未进入 React shell |
+
+验收：
+
+| 验收项 | 标准 |
+|--------|------|
+| 面板设置 | 点击 Listen 后可见 Loop、Melody、Beat sound |
+| 设置同步 | 修改三个开关后 Start，旧播放器读取当前值 |
+| 避免刷新 | 切换三个开关不应出现 loading card、不新增 `/api/kuailepu-runtime` 请求 |
+| 移动端 | 390px 宽度设置区保持两列，无横向溢出 |
+| 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
+
 #### 9.5.6 阶段 F：与 native / 新数据模型衔接
 
 这不是本轮立即实现的代码，而是本轮完成后的接口衔接。

@@ -9,6 +9,9 @@ const PUBLIC_RUNTIME_PLAYBACK_BRIDGE_CONFIG = {
     countIn: 'song_play_count_in',
     highlightNote: 'song_highlight_note',
     locateNote: 'song_locate_note',
+    loop: 'song_play_loop',
+    melody: 'song_play_note',
+    playbackMetronome: 'song_play_metronome',
     transpose: 'song_play_transpose'
   },
   ids: {
@@ -338,7 +341,10 @@ export function buildPublicRuntimePlaybackBridgeScript() {
       tempo: settings.tempo,
       countIn: settings.countIn,
       followNote: settings.followNote,
-      highlightNote: settings.highlightNote
+      highlightNote: settings.highlightNote,
+      loop: settings.loop,
+      melody: settings.melody,
+      playbackMetronome: settings.playbackMetronome
     };
 
     if (settings.tempo !== null && settings.tempo !== undefined) {
@@ -347,6 +353,19 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     if (settings.countIn === 'on' || settings.countIn === 'off') {
       setStoredPlaybackCountIn(settings.countIn);
       setPublicPlaybackSelectValue(publicPlaybackBridgeConfig.ids.countInControl, settings.countIn, { dispatchChange: false });
+    }
+    if (settings.loop === 'on' || settings.loop === 'off') {
+      setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.loop, settings.loop);
+      setPublicPlaybackSelectValue('play_loop', settings.loop, { dispatchChange: false });
+    }
+    if (settings.melody === 'on' || settings.melody === 'off') {
+      var melodyValue = settings.melody === 'on' ? 'acoustic_grand_piano' : 'off';
+      setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.melody, melodyValue);
+      setPublicPlaybackSelectValue('play_note', melodyValue, { dispatchChange: false });
+    }
+    if (settings.playbackMetronome === 'on' || settings.playbackMetronome === 'off') {
+      setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.playbackMetronome, settings.playbackMetronome);
+      setPublicPlaybackSelectValue('play_metronome', settings.playbackMetronome, { dispatchChange: false });
     }
     if (settings.followNote === 'on' || settings.followNote === 'off') {
       setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.locateNote, settings.followNote);

@@ -107,6 +107,47 @@ export function PublicRuntimePlaybackPanel({
         </label>
 
         <label className="public-runtime-playback-field">
+          <span>Loop</span>
+          <select
+            value={settings.loop}
+            onChange={event =>
+              onSettingsChange({ loop: event.target.value === 'on' ? 'on' : 'off' })
+            }
+          >
+            <option value="off">Off</option>
+            <option value="on">On</option>
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
+          <span>Melody</span>
+          <select
+            value={settings.melody}
+            onChange={event =>
+              onSettingsChange({ melody: event.target.value === 'on' ? 'on' : 'off' })
+            }
+          >
+            <option value="on">On</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
+          <span>Beat sound</span>
+          <select
+            value={settings.playbackMetronome}
+            onChange={event =>
+              onSettingsChange({
+                playbackMetronome: event.target.value === 'on' ? 'on' : 'off'
+              })
+            }
+          >
+            <option value="on">On</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
           <span>Follow note</span>
           <select
             value={settings.followNote}
