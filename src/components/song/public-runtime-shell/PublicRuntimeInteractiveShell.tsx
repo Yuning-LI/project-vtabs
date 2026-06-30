@@ -430,12 +430,16 @@ export default function PublicRuntimeInteractiveShell({
     actions,
     handlePlaybackPanelAction,
     handlePlaybackPanelClose,
-    handleRuntimeReadyPlaybackCommand
+    handleRuntimeReadyPlaybackCommand,
+    playbackSettings,
+    playbackTempoOptions,
+    updatePlaybackSettings
   } = useRuntimePlaybackControls({
     songId,
     activeInstrumentId: activeInstrument.id,
     noteLabelMode,
     shouldUseContainerRuntimeHost,
+    defaultBpm: runtimeDefaultMetronomeBpm,
     isPlaybackFeatureEnabled,
     setIsPlaybackFeatureEnabled,
     playbackStatus,
@@ -540,6 +544,9 @@ export default function PublicRuntimeInteractiveShell({
           isVisible={isPlaybackPanelOpen || playbackStatus !== 'idle'}
           status={playbackStatus}
           loadingProgress={playbackLoadingProgress}
+          settings={playbackSettings}
+          tempoOptions={playbackTempoOptions}
+          onSettingsChange={updatePlaybackSettings}
           onAction={handlePlaybackPanelAction}
           onStop={actions[0]?.onClick ?? (() => undefined)}
           onClose={handlePlaybackPanelClose}

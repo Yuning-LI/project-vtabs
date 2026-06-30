@@ -2,6 +2,7 @@ export const PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE = 'vtabs-runtime-playback-open
 export const PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE = 'vtabs-runtime-playback-stop'
 export const PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE = 'vtabs-runtime-playback-close-panel'
 export const PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE = 'vtabs-runtime-playback-action'
+export const PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE = 'vtabs-runtime-playback-setting'
 export const PUBLIC_RUNTIME_PLAYBACK_STATUS_MESSAGE = 'vtabs-runtime-playback-status'
 export const PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE = 'vtabs-runtime-playback-panel-status'
 export const PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE = 'vtabs-runtime-metronome-control'
@@ -19,6 +20,7 @@ export const PUBLIC_RUNTIME_HOST_COMMAND_MESSAGES = [
   PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
+  PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE,
   PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE,
   PUBLIC_RUNTIME_REDRAW_MESSAGE,
   PUBLIC_RUNTIME_DISPLAY_SETTING_MESSAGE
@@ -72,6 +74,7 @@ export type PublicRuntimeSimpleHostCommandMessage = {
     | typeof PUBLIC_RUNTIME_DISPLAY_SETTING_MESSAGE
     | typeof PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE
     | typeof PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE
+    | typeof PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE
   >
   songId: string
 }
@@ -82,11 +85,23 @@ export type PublicRuntimePlaybackActionMessage = {
   action: 'start' | 'restart' | 'resume' | 'from-note'
 }
 
+export type PublicRuntimePlaybackSettingMessage = {
+  type: typeof PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE
+  songId: string
+  settings: {
+    countIn?: 'on' | 'off'
+    followNote?: 'on' | 'off'
+    highlightNote?: 'on' | 'off'
+    tempo?: string | number | null
+  }
+}
+
 export type PublicRuntimeHostCommandMessage =
   | PublicRuntimeSimpleHostCommandMessage
   | PublicRuntimeDisplaySettingMessage
   | PublicRuntimeMetronomeControlMessage
   | PublicRuntimePlaybackActionMessage
+  | PublicRuntimePlaybackSettingMessage
 
 export type PublicRuntimeReadyMessage = {
   type: typeof PUBLIC_RUNTIME_READY_MESSAGE

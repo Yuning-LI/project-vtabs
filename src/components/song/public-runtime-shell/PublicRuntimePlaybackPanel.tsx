@@ -2,12 +2,21 @@
 
 import { Pause, Play, RotateCcw, StepForward, X } from 'lucide-react'
 import type { PlaybackUiStatus } from './usePublicRuntimePlayback'
-import type { RuntimePlaybackShellAction } from './useRuntimePlaybackControls'
+import type {
+  RuntimePlaybackShellAction,
+  RuntimePlaybackShellSettings
+} from './useRuntimePlaybackControls'
 
 type PublicRuntimePlaybackPanelProps = {
   isVisible: boolean
   status: PlaybackUiStatus
   loadingProgress: number
+  settings: RuntimePlaybackShellSettings
+  tempoOptions: ReadonlyArray<{
+    value: string
+    label: string
+  }>
+  onSettingsChange: (settings: Partial<RuntimePlaybackShellSettings>) => void
   onAction: (action: RuntimePlaybackShellAction) => void
   onStop: () => void
   onClose: () => void
@@ -17,6 +26,9 @@ export function PublicRuntimePlaybackPanel({
   isVisible,
   status,
   loadingProgress,
+  settings,
+  tempoOptions,
+  onSettingsChange,
   onAction,
   onStop,
   onClose
@@ -65,6 +77,61 @@ export function PublicRuntimePlaybackPanel({
           <span style={{ width: `${loadingPercent}%` }} />
         </div>
       ) : null}
+
+      <div className="public-runtime-playback-settings">
+        <label className="public-runtime-playback-field">
+          <span>Tempo</span>
+          <select
+            value={settings.tempo}
+            onChange={event => onSettingsChange({ tempo: event.target.value })}
+          >
+            {tempoOptions.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
+          <span>Count-in</span>
+          <select
+            value={settings.countIn}
+            onChange={event =>
+              onSettingsChange({ countIn: event.target.value === 'on' ? 'on' : 'off' })
+            }
+          >
+            <option value="off">Off</option>
+            <option value="on">On</option>
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
+          <span>Follow note</span>
+          <select
+            value={settings.followNote}
+            onChange={event =>
+              onSettingsChange({ followNote: event.target.value === 'on' ? 'on' : 'off' })
+            }
+          >
+            <option value="on">On</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
+          <span>Highlight</span>
+          <select
+            value={settings.highlightNote}
+            onChange={event =>
+              onSettingsChange({ highlightNote: event.target.value === 'on' ? 'on' : 'off' })
+            }
+          >
+            <option value="on">On</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+      </div>
 
       <div className="public-runtime-playback-actions">
         <button

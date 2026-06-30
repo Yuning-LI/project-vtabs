@@ -1,15 +1,17 @@
 'use client'
 
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { sendGaEvent } from '@/lib/analytics/ga'
 import {
   PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE,
+  PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_STATUS_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE
 } from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
+import type { PublicRuntimeHostCommandMessage } from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
 import {
   getBrowserDocument,
   getBrowserWindow
@@ -23,12 +25,34 @@ import type { SongPageFunctionZoneActionControl } from '../SongPageFunctionZone'
 
 type PlaybackUiStatus = 'idle' | 'loading' | 'playing'
 export type RuntimePlaybackShellAction = 'start' | 'restart' | 'resume' | 'from-note'
+export type RuntimePlaybackShellSettings = {
+  countIn: 'on' | 'off'
+  followNote: 'on' | 'off'
+  highlightNote: 'on' | 'off'
+  tempo: string
+}
+
+export const PLAYBACK_TEMPO_OPTIONS = Array.from({ length: 281 }, (_, index) => {
+  const bpm = index + 20
+  return {
+    value: String(bpm),
+    label: String(bpm)
+  }
+})
+
+const DEFAULT_PLAYBACK_SETTINGS: RuntimePlaybackShellSettings = {
+  countIn: 'off',
+  followNote: 'on',
+  highlightNote: 'on',
+  tempo: '72'
+}
 
 type UseRuntimePlaybackControlsInput = {
   songId: string
   activeInstrumentId: string
   noteLabelMode: string
   shouldUseContainerRuntimeHost: boolean
+  defaultBpm?: string | number | null
   isPlaybackFeatureEnabled: boolean
   setIsPlaybackFeatureEnabled: (enabled: boolean) => void
   playbackStatus: PlaybackUiStatus
@@ -53,6 +77,7 @@ export function useRuntimePlaybackControls({
   activeInstrumentId,
   noteLabelMode,
   shouldUseContainerRuntimeHost,
+  defaultBpm,
   isPlaybackFeatureEnabled,
   setIsPlaybackFeatureEnabled,
   playbackStatus,
@@ -68,6 +93,21 @@ export function useRuntimePlaybackControls({
   startPlaybackActivationGuard,
   recordRuntimeHostMonitorEvent
 }: UseRuntimePlaybackControlsInput) {
+  const normalizedDefaultBpm = normalizePlaybackBpm(defaultBpm)
+  const [playbackSettings, setPlaybackSettings] = useState<RuntimePlaybackShellSettings>(
+    {
+      ...DEFAULT_PLAYBACK_SETTINGS,
+      tempo: normalizedDefaultBpm
+    }
+  )
+
+  useEffect(() => {
+    setPlaybackSettings(currentSettings => ({
+      ...currentSettings,
+      tempo: normalizedDefaultBpm
+    }))
+  }, [normalizedDefaultBpm])
+
   useEffect(
     () =>
       subscribeToPublicRuntimeHostMessages(songId, data => {
@@ -107,24 +147,39 @@ export function useRuntimePlaybackControls({
   )
 
   const postPlaybackCommandMessage = useCallback(
-    (action: 'open' | 'stop' | 'close' | RuntimePlaybackShellAction) => {
+    (
+      action: 'open' | 'stop' | 'close' | 'settings' | RuntimePlaybackShellAction,
+      settings?: RuntimePlaybackShellSettings
+    ) => {
       if (!getBrowserWindow()) {
         return false
       }
 
-      const message = {
-        type:
-          action === 'stop'
-            ? PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE
-            : action === 'close'
-              ? PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE
-              : action === 'open'
-                ? PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE
-                : PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
-        songId,
-        ...(action !== 'open' && action !== 'stop' && action !== 'close'
-          ? { action }
-          : {})
+      let message: PublicRuntimeHostCommandMessage
+      if (action === 'settings') {
+        if (!settings) {
+          return false
+        }
+        message = {
+          type: PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE,
+          songId,
+          settings
+        }
+      } else {
+        message = {
+          type:
+            action === 'stop'
+              ? PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE
+              : action === 'close'
+                ? PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE
+                : action === 'open'
+                  ? PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE
+                  : PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
+          songId,
+          ...(action !== 'open' && action !== 'stop' && action !== 'close'
+            ? { action }
+            : {})
+        } as PublicRuntimeHostCommandMessage
       }
       const runtimeHost = runtimeHostControllerRef.current
       if (runtimeHost?.dispatchCommand(message)) {
@@ -140,11 +195,31 @@ export function useRuntimePlaybackControls({
     [runtimeHostControllerRef, shouldUseContainerRuntimeHost, songId]
   )
 
+  const syncPlaybackSettings = useCallback(
+    (settings: RuntimePlaybackShellSettings) => postPlaybackCommandMessage('settings', settings),
+    [postPlaybackCommandMessage]
+  )
+
+  const updatePlaybackSettings = useCallback(
+    (nextSettings: Partial<RuntimePlaybackShellSettings>) => {
+      setPlaybackSettings(currentSettings => {
+        const mergedSettings = {
+          ...currentSettings,
+          ...nextSettings
+        }
+        syncPlaybackSettings(mergedSettings)
+        return mergedSettings
+      })
+    },
+    [syncPlaybackSettings]
+  )
+
   const handlePlaybackPanelAction = useCallback(
     (action: RuntimePlaybackShellAction) => {
       pendingPlaybackOpenRef.current = false
       startPlaybackActivationGuard()
       setPlaybackStatus('loading')
+      syncPlaybackSettings(playbackSettings)
       if (postPlaybackCommandMessage(action)) {
         setIsPlaybackPanelOpen(false)
       }
@@ -152,8 +227,10 @@ export function useRuntimePlaybackControls({
     [
       pendingPlaybackOpenRef,
       postPlaybackCommandMessage,
+      playbackSettings,
       setIsPlaybackPanelOpen,
       setPlaybackStatus,
+      syncPlaybackSettings,
       startPlaybackActivationGuard
     ]
   )
@@ -179,6 +256,7 @@ export function useRuntimePlaybackControls({
 
     pendingPlaybackCommandTimeoutRef.current = runtimeWindow.setTimeout(() => {
       pendingPlaybackCommandTimeoutRef.current = null
+      syncPlaybackSettings(playbackSettings)
       if (postPlaybackCommandMessage('open')) {
         pendingPlaybackOpenRef.current = false
       }
@@ -187,7 +265,9 @@ export function useRuntimePlaybackControls({
     isPlaybackFeatureEnabled,
     pendingPlaybackCommandTimeoutRef,
     pendingPlaybackOpenRef,
-    postPlaybackCommandMessage
+    playbackSettings,
+    postPlaybackCommandMessage,
+    syncPlaybackSettings
   ])
 
   useEffect(() => {
@@ -294,10 +374,12 @@ export function useRuntimePlaybackControls({
     })
 
     if (!isPlaybackFeatureEnabled) {
+      syncPlaybackSettings(playbackSettings)
       setIsPlaybackFeatureEnabled(true)
       return
     }
 
+    syncPlaybackSettings(playbackSettings)
     if (postPlaybackCommandMessage('open')) {
       pendingPlaybackOpenRef.current = false
     }
@@ -305,6 +387,7 @@ export function useRuntimePlaybackControls({
     activeInstrumentId,
     isPlaybackFeatureEnabled,
     noteLabelMode,
+    playbackSettings,
     playbackStatus,
     pendingPlaybackOpenRef,
     postPlaybackCommandMessage,
@@ -313,6 +396,7 @@ export function useRuntimePlaybackControls({
     setIsPlaybackFeatureEnabled,
     setPlaybackStatus,
     songId,
+    syncPlaybackSettings,
     startPlaybackActivationGuard
   ])
 
@@ -351,6 +435,18 @@ export function useRuntimePlaybackControls({
     actions,
     handlePlaybackPanelAction,
     handlePlaybackPanelClose,
-    handleRuntimeReadyPlaybackCommand
+    handleRuntimeReadyPlaybackCommand,
+    playbackSettings,
+    playbackTempoOptions: PLAYBACK_TEMPO_OPTIONS,
+    updatePlaybackSettings
   }
+}
+
+function normalizePlaybackBpm(value: string | number | null | undefined) {
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    return DEFAULT_PLAYBACK_SETTINGS.tempo
+  }
+  const rounded = Math.max(20, Math.min(300, Math.round(parsed)))
+  return String(rounded)
 }

@@ -1366,6 +1366,32 @@ Runtime container
 | 移动端 | 390px 宽度无横向溢出，旧 modal 不显示 |
 | 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
 
+##### E1b 执行记录：Listen 播放设置面板归 React shell
+
+已完成 Listen 的第二层 UI 所有权迁移：`Tempo`、`Count-in`、`Follow note`、`Highlight` 四个常用播放设置由 React shell 渲染并维护状态。旧 runtime 的对应 select 仍作为播放执行层输入，但不再作为用户可见主面板。
+
+当前实现边界：
+
+| 项 | 当前状态 |
+|----|----------|
+| 可见 UI | `PublicRuntimePlaybackPanel` 显示 Tempo、Count-in、Follow note、Highlight 和播放动作 |
+| 状态控制 | `useRuntimePlaybackControls` 维护播放设置状态；Tempo 默认复用歌曲 BPM |
+| command | 新增 `vtabs-runtime-playback-setting`，把 React shell 设置同步给旧 `#play-modal` 内的 select |
+| 避免重绘 | `Follow note` / `Highlight` 同步时静默设置 DOM 值和 storage，不触发旧 change 监听里的 `Song.deferDraw()` |
+| 执行层 | Start / Restart / Continue 仍走旧 `MidiPlayer` 和 soundfont 执行层；本阶段不改播放内核 |
+| 仍未迁移 | Melody、playback metronome、loop、transpose、chord、drums 等旧播放高级项暂未进入 React shell |
+
+验收：
+
+| 验收项 | 标准 |
+|--------|------|
+| 面板设置 | 点击 Listen 后可见 Tempo、Count-in、Follow note、Highlight |
+| 设置同步 | 修改设置后 Start，旧播放器按当前设置读取；面板设置不触发 runtime package 重取 |
+| 避免刷新 | 切换 Follow note / Highlight 不应让谱面 container 闪白或出现 loading card |
+| 旧 modal | `#play-modal[data-vtabs-shell-managed]` 保持不可见 |
+| 移动端 | 390px 宽度设置区两列排列，无横向溢出 |
+| 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
+
 #### 9.5.6 阶段 F：与 native / 新数据模型衔接
 
 这不是本轮立即实现的代码，而是本轮完成后的接口衔接。

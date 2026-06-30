@@ -7,6 +7,8 @@ import {
 const PUBLIC_RUNTIME_PLAYBACK_BRIDGE_CONFIG = {
   storageKeys: {
     countIn: 'song_play_count_in',
+    highlightNote: 'song_highlight_note',
+    locateNote: 'song_locate_note',
     transpose: 'song_play_transpose'
   },
   ids: {
@@ -177,6 +179,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   var publicPlaybackStatusLockUntil = 0;
   var publicPlaybackPanelRequestId = 0;
   var publicPlaybackShellPanelOpen = false;
+  var publicPlaybackPendingSettings = null;
   var publicPlaybackActiveMidiPlayer = null;
   var publicPlaybackActiveAudioNodes = [];
   var publicPlaybackPageLifecycleCleanupInstalled = false;
@@ -275,6 +278,89 @@ export function buildPublicRuntimePlaybackBridgeScript() {
       );
     } catch (error) {
       // Keep playback usable even if storage is unavailable.
+    }
+  }
+
+  function setStoredPlaybackValue(key, value) {
+    try {
+      var runtimeKit = getPublicRuntimeKit();
+      if (!runtimeKit || !runtimeKit.storage || typeof runtimeKit.storage.writeToStorage !== 'function') {
+        return;
+      }
+
+      runtimeKit.storage.writeToStorage(key, String(value));
+    } catch (error) {
+      // Keep playback usable even if storage is unavailable.
+    }
+  }
+
+  function setPublicPlaybackSelectValue(id, value, options) {
+    var control = document.getElementById(id);
+    if (!control || value === null || value === undefined || value === '') {
+      return false;
+    }
+
+    var normalizedValue = String(value);
+    if (control.querySelector && !control.querySelector('option[value="' + normalizedValue + '"]')) {
+      return false;
+    }
+
+    control.value = normalizedValue;
+    if (!options || options.dispatchChange !== false) {
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    return true;
+  }
+
+  function setPublicPlaybackTempoValue(value) {
+    var control = document.getElementById('play_speed');
+    if (!control || value === null || value === undefined || value === '') {
+      return false;
+    }
+
+    var normalizedValue = String(value);
+    if (control.querySelector && !control.querySelector('option[value="' + normalizedValue + '"]')) {
+      var option = document.createElement('option');
+      option.value = normalizedValue;
+      option.textContent = normalizedValue;
+      control.appendChild(option);
+    }
+
+    return setPublicPlaybackSelectValue('play_speed', normalizedValue, { dispatchChange: false });
+  }
+
+  function applyPublicPlaybackSettings(settings) {
+    if (!settings || typeof settings !== 'object') {
+      return;
+    }
+
+    publicPlaybackPendingSettings = {
+      tempo: settings.tempo,
+      countIn: settings.countIn,
+      followNote: settings.followNote,
+      highlightNote: settings.highlightNote
+    };
+
+    if (settings.tempo !== null && settings.tempo !== undefined) {
+      setPublicPlaybackTempoValue(settings.tempo);
+    }
+    if (settings.countIn === 'on' || settings.countIn === 'off') {
+      setStoredPlaybackCountIn(settings.countIn);
+      setPublicPlaybackSelectValue(publicPlaybackBridgeConfig.ids.countInControl, settings.countIn, { dispatchChange: false });
+    }
+    if (settings.followNote === 'on' || settings.followNote === 'off') {
+      setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.locateNote, settings.followNote);
+      setPublicPlaybackSelectValue('locate_note', settings.followNote, { dispatchChange: false });
+    }
+    if (settings.highlightNote === 'on' || settings.highlightNote === 'off') {
+      setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.highlightNote, settings.highlightNote);
+      setPublicPlaybackSelectValue('highlight_note', settings.highlightNote, { dispatchChange: false });
+    }
+  }
+
+  function replayPublicPlaybackPendingSettings() {
+    if (publicPlaybackPendingSettings) {
+      applyPublicPlaybackSettings(publicPlaybackPendingSettings);
     }
   }
 
@@ -1388,6 +1474,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackCountInOverride();
     installPublicPlaybackSinglePlayerGuard();
     installPublicPlaybackPageLifecycleCleanup();
+    replayPublicPlaybackPendingSettings();
   }
 
   function closePublicPlaybackPanel() {

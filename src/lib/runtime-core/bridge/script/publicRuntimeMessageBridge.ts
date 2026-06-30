@@ -5,6 +5,7 @@ import {
   PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE,
+  PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE,
   PUBLIC_RUNTIME_REDRAW_MESSAGE
 } from '../publicRuntimeMessageTypes.ts'
@@ -26,6 +27,9 @@ export function buildPublicRuntimeMessageBridgeScript() {
     }
     if (data.type === ${JSON.stringify(PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE)}) {
       handlePublicPlaybackAction(data.action);
+    }
+    if (data.type === ${JSON.stringify(PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE)}) {
+      applyPublicPlaybackSettings(data.settings || {});
     }
     if (data.type === ${JSON.stringify(PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE)}) {
       handlePublicMetronomeControl(data);

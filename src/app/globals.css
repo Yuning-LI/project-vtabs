@@ -1037,6 +1037,52 @@
   transition: width 180ms ease;
 }
 
+.public-runtime-playback-settings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.public-runtime-playback-field {
+  display: grid;
+  gap: 0.34rem;
+  min-width: 0;
+}
+
+.public-runtime-playback-field span {
+  color: #6b5440;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.public-runtime-playback-field select {
+  width: 100%;
+  min-height: 2.45rem;
+  appearance: none;
+  border: 1px solid rgba(154, 126, 91, 0.24);
+  border-radius: 0.8rem;
+  background:
+    linear-gradient(45deg, transparent 50%, #70543b 50%),
+    linear-gradient(135deg, #70543b 50%, transparent 50%),
+    rgba(255, 255, 255, 0.86);
+  background-position:
+    calc(100% - 1rem) calc(50% - 1px),
+    calc(100% - 0.72rem) calc(50% - 1px),
+    0 0;
+  background-repeat: no-repeat;
+  background-size:
+    0.34rem 0.34rem,
+    0.34rem 0.34rem,
+    100% 100%;
+  color: #2f261f;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.62rem 2rem 0.62rem 0.78rem;
+}
+
 .public-runtime-playback-actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1141,6 +1187,10 @@
   }
 
   .public-runtime-playback-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .public-runtime-playback-settings {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
