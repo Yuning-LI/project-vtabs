@@ -414,9 +414,7 @@ export function useRuntimePlaybackControls({
     })
 
     if (!isPlaybackFeatureEnabled) {
-      syncPlaybackSettings(playbackSettings)
       setIsPlaybackFeatureEnabled(true)
-      return
     }
 
     syncPlaybackSettings(playbackSettings)

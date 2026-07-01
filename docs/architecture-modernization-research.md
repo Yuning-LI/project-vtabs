@@ -1007,7 +1007,7 @@ Runtime Interaction Ownership Upgrade
 | B | 基本完成 | shell 第一轮收口已完成：package request、host/session、display settings/selects/toggles、setting navigation、playback controls 已迁出 | 人工验收通过后进入阶段 C |
 | C | 基本完成 | Zoom / sheet scale、Measure Numbers、Lyrics、Fingering Chart、Diagram Direction 已改成 runtime display command，不再 fetch package / remount container | 人工验收通过后进入阶段 D |
 | D | 基本完成 | Layout / measure_layout、fingering_index、instrument、note_label_mode 已改成 runtime display command；同页操作不再 fetch package / remount container。`show_note_range` 暂无公开主控入口，`practice_tool` 归入阶段 E | 后续只在发现公开入口或回归时补充 |
-| E | 进行中 | E0 审计完成；Metronome 已完成 shell UI 与自有计时/声音收口，打开/关闭不再触发 runtime package remount；Listen shell UI 待做 | 继续做 E1 Listen shell UI，再进入 Listen 的 E2 降低 full-template/package remount |
+| E | 基本完成 | E0 审计完成；Metronome 已完成 shell UI 与自有计时/声音收口；Listen 面板、播放设置、Play from note 已迁到 React shell；首次 Listen 不再追加 `public_feature=playback`，不再触发 runtime package remount | 人工验收 E2 后可作为阶段性上线点；E3 自有 playback timeline/audio 进入后续专项 |
 | F | 待做 | 与 native / 新数据模型衔接未开始 | 完成后记录 adapter 接口与复用方式 |
 
 #### 9.5.1 阶段 A：加载与状态基线收口
@@ -1479,6 +1479,65 @@ Runtime container
 | 从音符播放 | 点击 `Play from note` 后进入 Playing，旧播放器调用 `playFromLineColumn` 对应选中 line/column |
 | 稳定性 | `#sheet` 和 SVG 保持单一实例，无 progress bar 抖动，console 无红错 |
 | 移动端 | 390px 宽度可看到按钮且无横向溢出 |
+
+##### E2 执行记录：Listen 不再重建 runtime package
+
+已完成 Listen 的 package/remount 收口：公开歌曲页首次点击 Listen 后，不再把 `public_feature=playback` 加入 `runtimeQueryString`，因此不会从 `public-song` 切到 `full-template`，也不会重取 `/api/kuailepu-runtime/...` 或重挂 `ContainerRuntimeHost`。
+
+关键判断：
+
+| 项 | 当前结论 |
+|----|----------|
+| 默认 `public-song` 能否支持播放底层 | 可以。默认脚本清单已包含 `web-audio-scheduler`、`metronome`、`midi_context`、`midi_number`、`midi_soundfont`、`midi_player`、`countdown`、`song_builder`、`song` 等播放执行所需脚本 |
+| 为什么之前还切 `full-template` | 旧逻辑把“启用播放 UI/bridge”和“加载完整快乐谱模板脚本链”绑在 `public_feature=playback` 上 |
+| 本次怎么拆开 | API 保留 `publicFeatures` 决定 asset profile，同时新增 `bridgeFeatures` 决定 bridge 能力；默认公开 runtime 包仍是 `public-song`，但 bridge 开启 playback command 处理 |
+| 旧模板 fallback | 显式请求 `public_feature=playback` 或 `runtime_asset_profile=full-template` 仍保留恢复路径 |
+
+当前实现边界：
+
+| 项 | 当前状态 |
+|----|----------|
+| React query | `shouldEnablePlaybackRuntimeFeature` 固定不再驱动 runtime query；`isPlaybackFeatureEnabled` 只作为 shell 播放状态和 soundfont preload 开关 |
+| API profile | `public_feature` 仍会影响 `resolvePublicRuntimeAssetProfile()`，但普通公开歌曲页不会因 Listen 动态追加该参数 |
+| bridge 能力 | 非 compare 模式默认 `bridgeFeatures` 包含 `playback`，让 runtime bridge 可以响应 React shell 的 open / stop / action / setting command |
+| 可见 UI | 仍是 React shell 的 `PublicRuntimePlaybackPanel`；旧 `#play-modal` 仅作为隐藏执行层，位置在屏外 |
+| Vercel 压力 | 点击 Listen / Start / Play from note 不再产生第二次 runtime HTML API 请求，减少 origin transfer、函数执行和客户端脚本重载 |
+
+验收：
+
+| 验收项 | 标准 |
+|--------|------|
+| Listen 请求 | 打开页面后点击 Listen，不新增 `/api/kuailepu-runtime` 请求 |
+| Listen loading | 点击 Listen 不出现 `Loading sheet...`、runtime package loading card 或 container flash |
+| Start 请求 | 点击 Start 后不新增 `/api/kuailepu-runtime` 请求 |
+| Play from note | 选择音符并点击 Play from note 后进入 Playing，不新增 runtime API 请求 |
+| Container 稳定 | `#sheet` 和 SVG 保持单一实例 |
+| 旧弹窗 | 旧 `#play-modal` 不可见，旧 `#menu-modal` 不弹出，overlay 数量为 0 |
+| 移动端 | 390px 宽度无横向溢出 |
+| Console | 无红错、无 playback / metronome 旧 interval 报错 |
+
+E2 后，E 阶段的用户可见 UI 所有权基本已从 runtime container 迁到 React shell；底层播放内核仍使用旧 `MidiPlayer` / soundfont / 高亮执行层。E3 不建议和 E2 同一轮强行做，除非后续出现旧 `MidiPlayer` 无法支撑的明确问题。
+
+##### E3 后续判断：自有 playback timeline / audio
+
+E3 的目标不是再换一层 UI，而是把“什么时候播放哪个音、怎么高亮、怎么发声”从旧 `MidiPlayer` 里迁到我们自己的 timeline/audio 层。
+
+必要性：
+
+| 价值 | 说明 |
+|------|------|
+| 为 native renderer 铺路 | 五线谱、幻灯片式大指法图、未来多轨显示都需要统一 timeline 驱动高亮 |
+| 减少旧全局副作用 | 旧 `MidiPlayer` 依赖全局 DOM、storage、旧 modal、soundfont loader 和若干 hook；E3 后这些可逐步退为 fallback |
+| 支持新数据模型 | `OriginalScore / InstrumentEdition / RenderView` 需要从结构化事件生成播放序列，不适合长期反向依赖旧 DOM |
+| 解决更复杂乐器 | 黑管/长笛/萨克斯的逐音大图、吉他和弦/六线谱都需要可控的播放当前位置 |
+
+建议时机：
+
+| 选择 | 判断 |
+|------|------|
+| 现在立刻做 | 不建议作为 E2 后的连续小步。风险较高，会触碰播放 timing、soundfont、highlight、反复/跳转等核心行为 |
+| 下一阶段铺垫 | 建议。先做 E2 后上线验证，随后进入“播放 timeline 审计 / SongIR 播放序列对齐 / soundfont 策略”设计 |
+| 必要时开发 | 当 native renderer 或新乐器需要统一高亮/大指法图时，E3 就变成主线任务 |
 
 #### 9.5.6 阶段 F：与 native / 新数据模型衔接
 

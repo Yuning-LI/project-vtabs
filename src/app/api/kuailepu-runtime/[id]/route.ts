@@ -52,13 +52,18 @@ export async function GET(
         feature === 'metronome' || feature === 'playback'
     )
   /**
-   * 只读谱面可走最小 profile；playback/metronome 必须回到完整授权模板脚本链。
-   * 这保持和 369dd0b 线上稳定路径一致，也避免 feature runtime HTML 被 CDN 复用。
+   * 只读谱面可走最小 profile；显式 feature 请求仍保留完整模板恢复路径。
+   * 公开歌曲页的 React shell 已接管 playback/metronome UI，默认 runtime 包只需要保留
+   * 底层 bridge 能力，不再通过切 full-template 触发二次谱面重挂。
    */
   const publicRuntimeAssetProfile = resolvePublicRuntimeAssetProfile({
     requestedProfile: searchParams.get('runtime_asset_profile'),
     publicFeatures
   })
+  const bridgeFeatures = new Set(publicFeatures)
+  if (!publicRuntimeCompareMode) {
+    bridgeFeatures.add('playback')
+  }
   const shouldCdnCacheRuntimeHtml = isRuntimeHtmlCdnCacheable({
     runtimeAssetProfile: publicRuntimeAssetProfile,
     runtimeCompareMode: publicRuntimeCompareMode
@@ -159,6 +164,7 @@ export async function GET(
     textMode: publicRuntimeTextMode,
     assetProfile: publicRuntimeAssetProfile,
     publicFeatures: [...publicFeatures],
+    bridgeFeatures: [...bridgeFeatures],
     preferredEnglishTitle:
       publicRuntimeTextMode === 'english' ? presentation?.title ?? song?.title ?? null : null,
     preferredEnglishSubtitle: null,

@@ -50,6 +50,7 @@ export function buildPublicRuntimeHtml(input: {
   textMode?: PublicRuntimeTextMode | null
   assetProfile?: PublicRuntimeAssetProfileName | null
   publicFeatures?: PublicRuntimePublicFeature[] | null
+  bridgeFeatures?: PublicRuntimePublicFeature[] | null
   preferredEnglishTitle?: string | null
   preferredEnglishSubtitle?: string | null
   compareMode?: boolean | null
@@ -67,6 +68,7 @@ export function buildPublicRuntimePackageData(input: {
   textMode?: PublicRuntimeTextMode | null
   assetProfile?: PublicRuntimeAssetProfileName | null
   publicFeatures?: PublicRuntimePublicFeature[] | null
+  bridgeFeatures?: PublicRuntimePublicFeature[] | null
   preferredEnglishTitle?: string | null
   preferredEnglishSubtitle?: string | null
   compareMode?: boolean | null

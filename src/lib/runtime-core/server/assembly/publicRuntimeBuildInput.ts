@@ -42,6 +42,7 @@ export type PublicRuntimeBuildInput = {
   textMode?: PublicRuntimeTextMode | null
   assetProfile?: PublicRuntimeAssetProfileName | null
   publicFeatures?: PublicRuntimePublicFeature[] | null
+  bridgeFeatures?: PublicRuntimePublicFeature[] | null
   preferredEnglishTitle?: string | null
   preferredEnglishSubtitle?: string | null
   compareMode?: boolean | null
@@ -101,6 +102,7 @@ export function buildPublicRuntimePackageData(input: PublicRuntimeBuildInput): P
   const letterTrack = input.letterTrack ?? null
   const assetProfile = input.assetProfile ?? 'public-song'
   const publicFeatures = new Set(input.publicFeatures ?? [])
+  const bridgeFeatures = new Set(input.bridgeFeatures ?? input.publicFeatures ?? [])
   const compareMode = Boolean(input.compareMode)
   const visualTheme = resolvePublicRuntimeVisualTheme({
     compareMode,
@@ -115,7 +117,7 @@ export function buildPublicRuntimePackageData(input: PublicRuntimeBuildInput): P
     songId,
     letterTrack,
     input.textMode ?? 'source',
-    publicFeatures,
+    bridgeFeatures,
     visualTheme
   )
 

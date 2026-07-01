@@ -32,6 +32,7 @@ export function buildPublicRuntimeContainerPackage(input: {
   preferredEnglishSubtitle?: string | null
   textMode?: PublicRuntimeTextMode
   publicFeatures?: PublicRuntimePublicFeature[]
+  bridgeFeatures?: PublicRuntimePublicFeature[]
   visualThemeName?: PublicRuntimeVisualThemeName | null
 }): PublicRuntimeContainerPackageData {
   const runtimeNotationSong = loadPublicRuntimeNotationSong(input.songId)
@@ -56,6 +57,7 @@ export function buildPublicRuntimeContainerPackage(input: {
       publicFeatures: input.publicFeatures ?? []
     }),
     publicFeatures: input.publicFeatures ?? [],
+    bridgeFeatures: input.bridgeFeatures ?? input.publicFeatures ?? [],
     preferredEnglishTitle: input.preferredEnglishTitle,
     preferredEnglishSubtitle: input.preferredEnglishSubtitle ?? null,
     visualThemeName: input.visualThemeName ?? 'classic'

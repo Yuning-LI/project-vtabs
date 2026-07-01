@@ -186,7 +186,7 @@ export default function PublicRuntimeInteractiveShell({
   const activeRuntimeHostMode: PublicRuntimeHostMode = shouldUseContainerRuntimeHost
     ? PUBLIC_RUNTIME_CONTAINER_HOST_SIGNAL
     : runtimeHostMode
-  const shouldEnablePlaybackRuntimeFeature = isPlaybackFeatureEnabled
+  const shouldEnablePlaybackRuntimeFeature = false
   const recordRuntimeHostMonitorEvent = useCallback(
     (
       type: PublicRuntimeHostMonitorEvent['type'],
@@ -327,13 +327,13 @@ export default function PublicRuntimeInteractiveShell({
 
   useEffect(() => {
     const controller = scheduleRuntimeSoundfontIdlePreload({
-      enabled: shouldEnablePlaybackRuntimeFeature
+      enabled: isPlaybackFeatureEnabled
     })
 
     return () => {
       controller.cancel()
     }
-  }, [shouldEnablePlaybackRuntimeFeature, runtimeHostSessionKey])
+  }, [isPlaybackFeatureEnabled, runtimeHostSessionKey])
 
   useEffect(() => {
     const runtimeWindow = getBrowserWindow()
