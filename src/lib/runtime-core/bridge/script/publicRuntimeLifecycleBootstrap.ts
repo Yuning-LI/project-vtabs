@@ -43,7 +43,7 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(function () {
       try {
-        preservePausedPlaybackBeforeRuntimeRedraw();
+        preparePlaybackBeforeRuntimeRedraw();
         // 授权 runtime 很多布局值是在 Song.draw() 里一次性计算并写入 DOM 的。
         // 外层尺寸变化后，最稳妥的办法就是重新走一次原始 draw。
         var runtimeSong = getPublicRuntimeSong();
@@ -59,6 +59,14 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
         syncRuntimeSheetLayout();
       }, publicRuntimeLifecycleConfig.timings.postDrawSyncDelayMs);
     }, publicRuntimeLifecycleConfig.timings.redrawDelayMs);
+  }
+
+  function preparePlaybackBeforeRuntimeRedraw() {
+    if (typeof preparePublicPlaybackForRuntimeRedraw === 'function') {
+      preparePublicPlaybackForRuntimeRedraw();
+      return;
+    }
+    preservePausedPlaybackBeforeRuntimeRedraw();
   }
 
   function preservePausedPlaybackBeforeRuntimeRedraw() {

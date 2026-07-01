@@ -668,6 +668,40 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     postPublicPlaybackStatusValue('idle');
   }
 
+  function preparePublicPlaybackForRuntimeRedraw() {
+    if (!hasPublicPlayback) {
+      return;
+    }
+    if (publicPlaybackPaused) {
+      preservePublicPlaybackPausedState();
+      return;
+    }
+    if (getPublicPlaybackStatus() !== 'playing') {
+      return;
+    }
+
+    var runtimeSong = getPublicRuntimeSong();
+    var midiPlayer = runtimeSong && runtimeSong.midiPlayer;
+    var engine = midiPlayer && midiPlayer.engine;
+    if (engine) {
+      if (engine.timeScheduler && typeof engine.timeScheduler.stop === 'function') {
+        try {
+          engine.timeScheduler.stop(true);
+        } catch (error) {
+          // Redraw can continue; tracked audio cleanup below is the important part.
+        }
+      }
+      if (typeof engine.pause === 'function') {
+        try {
+          engine.pause();
+        } catch (error) {
+          // Keep redraw usable even if the legacy scheduler is already stopped.
+        }
+      }
+    }
+    stopTrackedPublicPlaybackAudioNodes();
+  }
+
   function isPublicPlaybackLoading() {
     var playButton = document.getElementById(publicPlaybackBridgeConfig.ids.playButton);
     return Boolean(
