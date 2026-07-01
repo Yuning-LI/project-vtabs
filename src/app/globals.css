@@ -856,6 +856,14 @@
   padding: 0.85rem;
 }
 
+.public-runtime-metronome-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
 .public-runtime-metronome-title {
   display: flex;
   align-items: center;
@@ -884,6 +892,31 @@
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.2;
+}
+
+.public-runtime-metronome-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: 0 0 auto;
+  border: 1px solid rgba(154, 126, 91, 0.26);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #5a4635;
+  cursor: pointer;
+  padding: 0;
+}
+
+.public-runtime-metronome-close:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: #2f261f;
+}
+
+.public-runtime-metronome-close svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 .public-runtime-metronome-field {

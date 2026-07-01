@@ -192,6 +192,13 @@ export function useRuntimeMetronomeControls({
     setIsRunning(current => !current)
   }, [ensureAudioContext, isEnabled])
 
+  const stopMetronome = useCallback(() => {
+    clearMetronomeInterval()
+    beatRef.current = 0
+    setBeat(null)
+    setIsRunning(false)
+  }, [clearMetronomeInterval])
+
   return useMemo(
     () => ({
       bpm,
@@ -202,9 +209,10 @@ export function useRuntimeMetronomeControls({
       beat,
       setBpm,
       setTimeSignature,
+      stopMetronome,
       toggleMetronome
     }),
-    [beat, bpm, isRunning, timeSignature, toggleMetronome]
+    [beat, bpm, isRunning, stopMetronome, timeSignature, toggleMetronome]
   )
 }
 

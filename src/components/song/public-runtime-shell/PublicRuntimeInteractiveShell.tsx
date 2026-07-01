@@ -248,6 +248,7 @@ export default function PublicRuntimeInteractiveShell({
     noteLabelMode,
     runtimeQueryString,
     runtimeHostSessionKey,
+    pageHref,
     selects,
     toggles
   } = display
@@ -320,6 +321,26 @@ export default function PublicRuntimeInteractiveShell({
     defaultTimeSignature: runtimeDefaultMetronomeTimeSignature,
     isEnabled: isMetronomeEnabled
   })
+  const handleMetronomeClose = useCallback(() => {
+    metronome.stopMetronome()
+    navigateWithinSongPage(
+      pageHref({
+        songId,
+        ...normalizedQueryState,
+        instrumentId: activeInstrument.id,
+        noteLabelMode,
+        practiceTool: null
+      })
+    )
+  }, [
+    activeInstrument.id,
+    metronome,
+    navigateWithinSongPage,
+    normalizedQueryState,
+    noteLabelMode,
+    pageHref,
+    songId
+  ])
 
   useEffect(() => {
     setIsPlaybackPanelOpen(false)
@@ -544,6 +565,7 @@ export default function PublicRuntimeInteractiveShell({
           onBpmChange={metronome.setBpm}
           onTimeSignatureChange={metronome.setTimeSignature}
           onToggle={metronome.toggleMetronome}
+          onClose={handleMetronomeClose}
         />
         <PublicRuntimePlaybackPanel
           isVisible={isPlaybackPanelOpen}

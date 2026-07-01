@@ -179,15 +179,14 @@ export function PublicRuntimePlaybackPanel({
         <label className="public-runtime-playback-field">
           <span>Chords</span>
           <select
-            value={settings.chords}
+            value={settings.chords === 'on' ? 'on' : 'off'}
             onChange={event => {
               const value = event.target.value
               onSettingsChange({
-                chords: value === 'on' || value === 'off' ? value : 'auto'
+                chords: value === 'on' ? 'on' : 'off'
               })
             }}
           >
-            <option value="auto">Auto</option>
             <option value="on">On</option>
             <option value="off">Off</option>
           </select>

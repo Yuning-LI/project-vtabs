@@ -1,6 +1,6 @@
 'use client'
 
-import { Activity, Pause, Play } from 'lucide-react'
+import { Activity, Pause, Play, X } from 'lucide-react'
 
 type PublicRuntimeMetronomePanelProps = {
   isVisible: boolean
@@ -19,6 +19,7 @@ type PublicRuntimeMetronomePanelProps = {
   onBpmChange: (value: string) => void
   onTimeSignatureChange: (value: string) => void
   onToggle: () => void
+  onClose: () => void
 }
 
 export function PublicRuntimeMetronomePanel({
@@ -31,7 +32,8 @@ export function PublicRuntimeMetronomePanel({
   beat,
   onBpmChange,
   onTimeSignatureChange,
-  onToggle
+  onToggle,
+  onClose
 }: PublicRuntimeMetronomePanelProps) {
   if (!isVisible) {
     return null
@@ -43,14 +45,24 @@ export function PublicRuntimeMetronomePanel({
       aria-label="Metronome"
       data-public-runtime-shell-metronome="true"
     >
-      <div className="public-runtime-metronome-title">
-        <Activity className="public-runtime-metronome-title-icon" aria-hidden="true" />
-        <div>
-          <h2>Metronome</h2>
-          <p aria-live="polite">
-            {isRunning ? `Beat ${beat ?? '-'}` : 'Ready'}
-          </p>
+      <div className="public-runtime-metronome-header">
+        <div className="public-runtime-metronome-title">
+          <Activity className="public-runtime-metronome-title-icon" aria-hidden="true" />
+          <div>
+            <h2>Metronome</h2>
+            <p aria-live="polite">
+              {isRunning ? `Beat ${beat ?? '-'}` : 'Ready'}
+            </p>
+          </div>
         </div>
+        <button
+          type="button"
+          className="public-runtime-metronome-close"
+          aria-label="Close metronome"
+          onClick={onClose}
+        >
+          <X aria-hidden="true" />
+        </button>
       </div>
 
       <label className="public-runtime-metronome-field">
