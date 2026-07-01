@@ -16,6 +16,10 @@ type PublicRuntimePlaybackPanelProps = {
     value: string
     label: string
   }>
+  transposeOptions: ReadonlyArray<{
+    value: string
+    label: string
+  }>
   onSettingsChange: (settings: Partial<RuntimePlaybackShellSettings>) => void
   onAction: (action: RuntimePlaybackShellAction) => void
   onStop: () => void
@@ -28,6 +32,7 @@ export function PublicRuntimePlaybackPanel({
   loadingProgress,
   settings,
   tempoOptions,
+  transposeOptions,
   onSettingsChange,
   onAction,
   onStop,
@@ -94,6 +99,20 @@ export function PublicRuntimePlaybackPanel({
         </label>
 
         <label className="public-runtime-playback-field">
+          <span>Transpose</span>
+          <select
+            value={settings.transpose}
+            onChange={event => onSettingsChange({ transpose: event.target.value })}
+          >
+            {transposeOptions.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
           <span>Count-in</span>
           <select
             value={settings.countIn}
@@ -129,6 +148,35 @@ export function PublicRuntimePlaybackPanel({
           >
             <option value="on">On</option>
             <option value="off">Off</option>
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
+          <span>Chords</span>
+          <select
+            value={settings.chords}
+            onChange={event => {
+              const value = event.target.value
+              onSettingsChange({
+                chords: value === 'on' || value === 'off' ? value : 'auto'
+              })
+            }}
+          >
+            <option value="auto">Auto</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+
+        <label className="public-runtime-playback-field">
+          <span>Drums</span>
+          <select
+            value={settings.drums}
+            onChange={event =>
+              onSettingsChange({ drums: event.target.value === 'on' ? 'on' : 'off' })
+            }
+          >
+            <option value="off">Off</option>
+            <option value="on">On</option>
           </select>
         </label>
 

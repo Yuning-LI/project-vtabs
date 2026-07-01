@@ -6,7 +6,9 @@ import {
 
 const PUBLIC_RUNTIME_PLAYBACK_BRIDGE_CONFIG = {
   storageKeys: {
+    chords: 'song_play_chord',
     countIn: 'song_play_count_in',
+    drums: 'song_play_drum',
     highlightNote: 'song_highlight_note',
     locateNote: 'song_locate_note',
     loop: 'song_play_loop',
@@ -339,7 +341,10 @@ export function buildPublicRuntimePlaybackBridgeScript() {
 
     publicPlaybackPendingSettings = {
       tempo: settings.tempo,
+      transpose: settings.transpose,
       countIn: settings.countIn,
+      chords: settings.chords,
+      drums: settings.drums,
       followNote: settings.followNote,
       highlightNote: settings.highlightNote,
       loop: settings.loop,
@@ -350,9 +355,22 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     if (settings.tempo !== null && settings.tempo !== undefined) {
       setPublicPlaybackTempoValue(settings.tempo);
     }
+    if (settings.transpose !== null && settings.transpose !== undefined) {
+      setStoredPlaybackTranspose(settings.transpose);
+      setPublicPlaybackSelectValue(publicPlaybackBridgeConfig.ids.transposeControl, settings.transpose, { dispatchChange: false });
+    }
     if (settings.countIn === 'on' || settings.countIn === 'off') {
       setStoredPlaybackCountIn(settings.countIn);
       setPublicPlaybackSelectValue(publicPlaybackBridgeConfig.ids.countInControl, settings.countIn, { dispatchChange: false });
+    }
+    if (settings.chords === 'auto' || settings.chords === 'on' || settings.chords === 'off') {
+      var chordValue = settings.chords === 'auto' ? 'default' : settings.chords;
+      setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.chords, chordValue);
+      setPublicPlaybackSelectValue('play_chord', chordValue, { dispatchChange: false });
+    }
+    if (settings.drums === 'on' || settings.drums === 'off') {
+      setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.drums, settings.drums);
+      setPublicPlaybackSelectValue('play_drum', settings.drums, { dispatchChange: false });
     }
     if (settings.loop === 'on' || settings.loop === 'off') {
       setStoredPlaybackValue(publicPlaybackBridgeConfig.storageKeys.loop, settings.loop);

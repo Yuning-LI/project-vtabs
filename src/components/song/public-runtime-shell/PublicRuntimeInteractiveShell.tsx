@@ -433,6 +433,7 @@ export default function PublicRuntimeInteractiveShell({
     handleRuntimeReadyPlaybackCommand,
     playbackSettings,
     playbackTempoOptions,
+    playbackTransposeOptions,
     updatePlaybackSettings
   } = useRuntimePlaybackControls({
     songId,
@@ -546,6 +547,7 @@ export default function PublicRuntimeInteractiveShell({
           loadingProgress={playbackLoadingProgress}
           settings={playbackSettings}
           tempoOptions={playbackTempoOptions}
+          transposeOptions={playbackTransposeOptions}
           onSettingsChange={updatePlaybackSettings}
           onAction={handlePlaybackPanelAction}
           onStop={actions[0]?.onClick ?? (() => undefined)}

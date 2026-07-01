@@ -1417,6 +1417,32 @@ Runtime container
 | 移动端 | 390px 宽度设置区保持两列，无横向溢出 |
 | 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
 
+##### E1d 执行记录：Listen 高级播放设置归 React shell
+
+已完成 Listen 第四层 UI 所有权迁移：`Transpose`、`Chords`、`Drums` 三个高级播放设置由 React shell 渲染并维护状态。旧 runtime 的 `play_transpose`、`play_chord`、`play_drum` 继续作为播放器执行层输入。
+
+当前实现边界：
+
+| 项 | 当前状态 |
+|----|----------|
+| 可见 UI | `PublicRuntimePlaybackPanel` 增加 Transpose、Chords、Drums |
+| 默认值 | Transpose Off、Chords Off、Drums Off；Chords 强制 On 暂不公开 |
+| command | 继续复用 `vtabs-runtime-playback-setting`，把 React shell 设置同步给旧播放 select |
+| 执行层 | 旧 `MidiPlayer` 在 Start / Restart / Continue 时读取播放移调、和弦伴奏、鼓声开关 |
+| 避免刷新 | 三个设置均静默同步 DOM 值和 storage，不触发额外 package 请求或谱面重绘 |
+| Chords 限制 | 当前 public soundfont 只带部分 bass 单音，强制 `Chords On` 会触发缺失音色红错；先公开 Auto / Off，完整 On 依赖后续补齐并验证 bass soundfont |
+| 仍未迁移 | Play from note 需要 runtime -> shell 的“已点选音符”状态，单独作为后续功能节点 |
+
+验收：
+
+| 验收项 | 标准 |
+|--------|------|
+| 面板设置 | 点击 Listen 后可见 Transpose、Chords、Drums |
+| 设置同步 | 修改三项后 Start，旧播放器读取当前值 |
+| 避免刷新 | 切换三项不应出现 loading card、不新增 `/api/kuailepu-runtime` 请求 |
+| 移动端 | 390px 宽度设置区保持两列，无横向溢出 |
+| 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
+
 #### 9.5.6 阶段 F：与 native / 新数据模型衔接
 
 这不是本轮立即实现的代码，而是本轮完成后的接口衔接。

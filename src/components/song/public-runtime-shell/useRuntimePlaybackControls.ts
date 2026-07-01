@@ -26,13 +26,16 @@ import type { SongPageFunctionZoneActionControl } from '../SongPageFunctionZone'
 type PlaybackUiStatus = 'idle' | 'loading' | 'playing'
 export type RuntimePlaybackShellAction = 'start' | 'restart' | 'resume' | 'from-note'
 export type RuntimePlaybackShellSettings = {
+  chords: 'auto' | 'on' | 'off'
   countIn: 'on' | 'off'
+  drums: 'on' | 'off'
   followNote: 'on' | 'off'
   highlightNote: 'on' | 'off'
   loop: 'on' | 'off'
   melody: 'on' | 'off'
   playbackMetronome: 'on' | 'off'
   tempo: string
+  transpose: string
 }
 
 export const PLAYBACK_TEMPO_OPTIONS = Array.from({ length: 281 }, (_, index) => {
@@ -43,14 +46,28 @@ export const PLAYBACK_TEMPO_OPTIONS = Array.from({ length: 281 }, (_, index) => 
   }
 })
 
+export const PLAYBACK_TRANSPOSE_OPTIONS = Array.from({ length: 25 }, (_, index) => {
+  const semitones = 12 - index
+  return {
+    value: String(semitones),
+    label:
+      semitones === 0
+        ? 'Off'
+        : `${semitones > 0 ? '+' : ''}${semitones} semitone${Math.abs(semitones) === 1 ? '' : 's'}`
+  }
+})
+
 const DEFAULT_PLAYBACK_SETTINGS: RuntimePlaybackShellSettings = {
+  chords: 'off',
   countIn: 'off',
+  drums: 'off',
   followNote: 'on',
   highlightNote: 'on',
   loop: 'off',
   melody: 'on',
   playbackMetronome: 'on',
-  tempo: '72'
+  tempo: '72',
+  transpose: '0'
 }
 
 type UseRuntimePlaybackControlsInput = {
@@ -444,6 +461,7 @@ export function useRuntimePlaybackControls({
     handleRuntimeReadyPlaybackCommand,
     playbackSettings,
     playbackTempoOptions: PLAYBACK_TEMPO_OPTIONS,
+    playbackTransposeOptions: PLAYBACK_TRANSPOSE_OPTIONS,
     updatePlaybackSettings
   }
 }

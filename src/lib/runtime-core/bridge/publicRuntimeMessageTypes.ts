@@ -89,13 +89,16 @@ export type PublicRuntimePlaybackSettingMessage = {
   type: typeof PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE
   songId: string
   settings: {
+    chords?: 'auto' | 'on' | 'off'
     countIn?: 'on' | 'off'
+    drums?: 'on' | 'off'
     followNote?: 'on' | 'off'
     highlightNote?: 'on' | 'off'
     loop?: 'on' | 'off'
     melody?: 'on' | 'off'
     playbackMetronome?: 'on' | 'off'
     tempo?: string | number | null
+    transpose?: string | number | null
   }
 }
 
