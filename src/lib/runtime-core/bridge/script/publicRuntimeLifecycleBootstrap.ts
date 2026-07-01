@@ -1,3 +1,8 @@
+import {
+  PUBLIC_RUNTIME_HOST_MESSAGE_EVENT,
+  PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE
+} from '../publicRuntimeMessageTypes.ts'
+
 const PUBLIC_RUNTIME_LIFECYCLE_BOOTSTRAP_CONFIG = {
   attributes: {
     sheetMenuGuard: 'data-vtabs-container-sheet-menu-guard'
@@ -363,12 +368,89 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
         }
         var note = target.closest(publicRuntimeLifecycleConfig.selectors.note);
         if (note) {
+          var runtimeKit = getPublicRuntimeKit();
+          var runtimeContext = runtimeKit &&
+            runtimeKit.context &&
+            typeof runtimeKit.context.getContext === 'function'
+            ? runtimeKit.context.getContext()
+            : null;
+          var selectedNote = getRuntimeClickedNoteFromSheetNote(note, runtimeContext);
+          if (runtimeContext && selectedNote) {
+            runtimeContext.clickedNote = selectedNote;
+            dispatchRuntimeNoteSelectionStatus(selectedNote);
+          }
+          event.stopImmediatePropagation();
           return;
         }
         event.stopImmediatePropagation();
       },
       true
     );
+  }
+
+  function dispatchRuntimeNoteSelectionStatus(selectedNote) {
+    window.dispatchEvent(
+      new CustomEvent(${JSON.stringify(PUBLIC_RUNTIME_HOST_MESSAGE_EVENT)}, {
+        detail: {
+          type: ${JSON.stringify(PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE)},
+          songId: songId,
+          canPlayFromNote: Boolean(selectedNote),
+          selectedNote: selectedNote || null
+        }
+      })
+    );
+  }
+
+  function getRuntimeClickedNoteFromSheetNote(note, runtimeContext) {
+    var noteLine = Number(note.getAttribute('lastLine'));
+    var noteColumn = Number(note.getAttribute('lastColumn'));
+    if (
+      Number.isFinite(noteLine) &&
+      Number.isFinite(noteColumn) &&
+      noteLine > 0 &&
+      noteColumn > 0
+    ) {
+      return {
+        line: noteLine,
+        column: noteColumn
+      };
+    }
+
+    var noteId = note.getAttribute('id');
+    var tracks = runtimeContext && runtimeContext.mpn && runtimeContext.mpn.tracks;
+    if (!noteId || !Array.isArray(tracks)) {
+      return null;
+    }
+
+    for (var trackIndex = 0; trackIndex < tracks.length; trackIndex += 1) {
+      var nodes = tracks[trackIndex] && tracks[trackIndex].nodes;
+      if (!Array.isArray(nodes)) {
+        continue;
+      }
+
+      for (var nodeIndex = 0; nodeIndex < nodes.length; nodeIndex += 1) {
+        var node = nodes[nodeIndex];
+        if (!node || node.id !== noteId) {
+          continue;
+        }
+
+        noteLine = Number(node.lastLine);
+        noteColumn = Number(node.lastColumn);
+        if (
+          Number.isFinite(noteLine) &&
+          Number.isFinite(noteColumn) &&
+          noteLine > 0 &&
+          noteColumn > 0
+        ) {
+          return {
+            line: noteLine,
+            column: noteColumn
+          };
+        }
+      }
+    }
+
+    return null;
   }
 
   var patchTimer = window.setInterval(function () {

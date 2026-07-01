@@ -1466,6 +1466,7 @@ Runtime container
 | 选择状态 | 点击谱面音符后，React shell 收到选中位置并启用按钮 |
 | 执行层 | 仍走旧 `MidiPlayerEngine.playFromLineColumn(line, column)`，不重写播放 timeline |
 | 面板所有权 | 旧 `#play-modal` 的 false/open 状态不再关闭 React 播放面板，避免点击谱面音符时面板被旧 modal 状态误关 |
+| 旧菜单收口 | container lifecycle guard 会拦截谱面音符点击，自行写入 `clickedNote` 并发送选中状态，避免旧 `Song.toggleMenu()` 弹出快乐谱原生菜单 |
 | 避免刷新 | 选择音符和 Play from note 不应触发谱面 container remount |
 
 验收：
@@ -1474,6 +1475,7 @@ Runtime container
 |--------|------|
 | 初始按钮 | 打开 Listen 后，未点音符时 `Play from note` disabled |
 | 选中音符 | 点击谱面音符后，`Play from note` 变为可用，面板不关闭 |
+| 旧菜单 | 点击谱面音符不应弹出快乐谱原生菜单或 overlay |
 | 从音符播放 | 点击 `Play from note` 后进入 Playing，旧播放器调用 `playFromLineColumn` 对应选中 line/column |
 | 稳定性 | `#sheet` 和 SVG 保持单一实例，无 progress bar 抖动，console 无红错 |
 | 移动端 | 390px 宽度可看到按钮且无横向溢出 |
