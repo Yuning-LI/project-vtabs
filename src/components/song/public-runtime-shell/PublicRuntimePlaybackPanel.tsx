@@ -11,6 +11,7 @@ type PublicRuntimePlaybackPanelProps = {
   isVisible: boolean
   status: PlaybackUiStatus
   loadingProgress: number
+  showLoadingProgress: boolean
   settings: RuntimePlaybackShellSettings
   tempoOptions: ReadonlyArray<{
     value: string
@@ -30,6 +31,7 @@ export function PublicRuntimePlaybackPanel({
   isVisible,
   status,
   loadingProgress,
+  showLoadingProgress,
   settings,
   tempoOptions,
   transposeOptions,
@@ -74,7 +76,7 @@ export function PublicRuntimePlaybackPanel({
         </button>
       </div>
 
-      {status === 'loading' ? (
+      {showLoadingProgress ? (
         <div
           className="public-runtime-playback-progress"
           aria-label={`Playback loading ${loadingPercent} percent`}

@@ -545,6 +545,7 @@ export default function PublicRuntimeInteractiveShell({
           isVisible={isPlaybackPanelOpen || playbackStatus !== 'idle'}
           status={playbackStatus}
           loadingProgress={playbackLoadingProgress}
+          showLoadingProgress={playbackStatus === 'loading' && pendingPlaybackOpenRef.current}
           settings={playbackSettings}
           tempoOptions={playbackTempoOptions}
           transposeOptions={playbackTransposeOptions}
