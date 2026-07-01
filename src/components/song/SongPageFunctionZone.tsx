@@ -628,12 +628,17 @@ function SwitchToggleGroup({
   const offOption = control.options.find(option => option.label === 'Off') ?? control.options[1]
   const isActive = Boolean(onOption?.isActive)
   const nextOption = isActive ? offOption : onOption
+  const activateNextOption = () => {
+    if (nextOption) {
+      onNavigate(nextOption.href)
+    }
+  }
 
   return (
     <div className="page-function-zone-switch-group">
       <span className="page-function-zone-label">{control.label}</span>
-      <a
-        href={nextOption?.href ?? '#'}
+      <button
+        type="button"
         role="switch"
         aria-label={`${control.label}: ${isActive ? 'On' : 'Off'}`}
         aria-checked={isActive}
@@ -643,11 +648,14 @@ function SwitchToggleGroup({
             ? 'page-function-zone-switch page-function-zone-switch-active'
             : 'page-function-zone-switch'
         }
+        onPointerUp={event => {
+          event.preventDefault()
+          event.stopPropagation()
+          activateNextOption()
+        }}
         onClick={event => {
-          if (nextOption) {
-            event.preventDefault()
-            onNavigate(nextOption.href)
-          }
+          event.preventDefault()
+          activateNextOption()
         }}
       >
         <span className="page-function-zone-switch-track">
@@ -659,7 +667,7 @@ function SwitchToggleGroup({
           </span>
           <span className="page-function-zone-switch-thumb" aria-hidden="true" />
         </span>
-      </a>
+      </button>
     </div>
   )
 }

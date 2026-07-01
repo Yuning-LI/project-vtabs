@@ -277,7 +277,7 @@ function PlaybackToggle({
       type="button"
       className={
         isOn
-          ? 'public-runtime-playback-toggle public-runtime-playback-toggle-on'
+          ? 'public-runtime-playback-toggle public-runtime-playback-toggle-on page-function-zone-switch-active'
           : 'public-runtime-playback-toggle'
       }
       aria-label={`${label}: ${isOn ? 'On' : 'Off'}`}
@@ -285,14 +285,14 @@ function PlaybackToggle({
       onClick={onToggle}
     >
       <span className="public-runtime-playback-toggle-label">{label}</span>
-      <span className="public-runtime-playback-toggle-track" aria-hidden="true">
-        <span className="public-runtime-playback-toggle-text public-runtime-playback-toggle-text-off">
+      <span className="page-function-zone-switch-track" aria-hidden="true">
+        <span className="page-function-zone-switch-state page-function-zone-switch-state-off">
           Off
         </span>
-        <span className="public-runtime-playback-toggle-text public-runtime-playback-toggle-text-on">
+        <span className="page-function-zone-switch-state page-function-zone-switch-state-on">
           On
         </span>
-        <span className="public-runtime-playback-toggle-thumb" />
+        <span className="page-function-zone-switch-thumb" />
       </span>
     </button>
   )
