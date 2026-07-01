@@ -163,6 +163,7 @@ export function PublicRuntimePlaybackPanel({
             }}
           >
             <option value="auto">Auto</option>
+            <option value="on">On</option>
             <option value="off">Off</option>
           </select>
         </label>
@@ -181,7 +182,7 @@ export function PublicRuntimePlaybackPanel({
         </label>
 
         <label className="public-runtime-playback-field">
-          <span>Beat sound</span>
+          <span>Metronome</span>
           <select
             value={settings.playbackMetronome}
             onChange={event =>

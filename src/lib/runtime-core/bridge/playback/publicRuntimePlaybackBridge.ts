@@ -61,6 +61,10 @@ const PUBLIC_RUNTIME_PLAYBACK_BRIDGE_CONFIG = {
     spinner: 'icon-spinner',
     startPlayInitial: 'start-play-1',
     stop: 'icon-stop2'
+  },
+  supportedSoundfontNotes: {
+    acoustic_bass: [36, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53],
+    drums: [36, 38, 44, 49]
   }
 } as const
 
@@ -1074,6 +1078,76 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     }
   }
 
+  function isPublicPlaybackSoundfontNoteSupported(instrumentName, noteNumber) {
+    if (!instrumentName || noteNumber === null || noteNumber === undefined) {
+      return true;
+    }
+
+    var supportedNotes = publicPlaybackBridgeConfig.supportedSoundfontNotes[instrumentName];
+    if (!supportedNotes) {
+      return true;
+    }
+
+    return supportedNotes.indexOf(Number(noteNumber)) >= 0;
+  }
+
+  function filterPublicPlaybackSoundfontRequests(soundfonts) {
+    if (!Array.isArray(soundfonts)) {
+      return soundfonts;
+    }
+
+    return soundfonts.filter(function (soundfont) {
+      if (!soundfont || !soundfont.instrumentName) {
+        return true;
+      }
+
+      return isPublicPlaybackSoundfontNoteSupported(
+        soundfont.instrumentName,
+        soundfont.noteNumber
+      );
+    });
+  }
+
+  function installPublicPlaybackSoundfontGuard() {
+    var runtimeMidiSoundFont = getPublicRuntimeGlobal('MidiSoundFont');
+    if (!hasPublicPlayback || !runtimeMidiSoundFont) {
+      return;
+    }
+
+    if (
+      runtimeMidiSoundFont.__vtabsPublicPlaybackSoundfontDownloadGuardHooked !== true &&
+      typeof runtimeMidiSoundFont.downloadSoundfonts === 'function'
+    ) {
+      var originalDownloadSoundfonts = runtimeMidiSoundFont.downloadSoundfonts;
+      runtimeMidiSoundFont.downloadSoundfonts = function (soundfonts, onsuccess, onerror, onprogress) {
+        var filteredSoundfonts = filterPublicPlaybackSoundfontRequests(soundfonts);
+        return originalDownloadSoundfonts.call(
+          this,
+          filteredSoundfonts,
+          onsuccess,
+          onerror,
+          onprogress
+        );
+      };
+      runtimeMidiSoundFont.__vtabsPublicPlaybackSoundfontDownloadGuardHooked = true;
+    }
+
+    if (
+      runtimeMidiSoundFont.__vtabsPublicPlaybackMissingSoundGuardHooked !== true &&
+      typeof runtimeMidiSoundFont.playNote === 'function'
+    ) {
+      var originalPlayNote = runtimeMidiSoundFont.playNote;
+      runtimeMidiSoundFont.playNote = function (instrumentName, noteNumber) {
+        if (!isPublicPlaybackSoundfontNoteSupported(instrumentName, noteNumber)) {
+          return null;
+        }
+
+        return originalPlayNote.apply(this, arguments);
+      };
+      runtimeMidiSoundFont.__vtabsPublicPlaybackMissingSoundGuardHooked = true;
+    }
+  }
+
   function resumePublicPlaybackAudioContextFromGesture() {
     try {
       var runtimeMidiContext = getPublicRuntimeGlobal('MidiContext');
@@ -1509,6 +1583,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackPanelObserver();
     installPublicPlaybackStartHooks();
     installPublicPlaybackCountInOverride();
+    installPublicPlaybackSoundfontGuard();
     installPublicPlaybackSinglePlayerGuard();
     installPublicPlaybackPageLifecycleCleanup();
     replayPublicPlaybackPendingSettings();
@@ -1700,6 +1775,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     document.documentElement.setAttribute(publicPlaybackBridgeConfig.attributes.publicPlayback, '1');
     localizePublicPlayback();
     installPublicPlaybackAudioNodeTracker();
+    installPublicPlaybackSoundfontGuard();
     installPublicPlaybackStartHooks();
     installPublicPlaybackCountInOverride();
     installPublicPlaybackSinglePlayerGuard();

@@ -1394,14 +1394,14 @@ Runtime container
 
 ##### E1c 执行记录：Listen 常用播放开关归 React shell
 
-已完成 Listen 第三层 UI 所有权迁移：`Loop`、`Melody`、`Beat sound` 三个常用播放开关由 React shell 渲染并维护状态。旧 runtime 的 `play_loop`、`play_note`、`play_metronome` 仍作为播放器执行层输入，不再作为用户可见主面板。
+已完成 Listen 第三层 UI 所有权迁移：`Loop`、`Melody`、`Metronome` 三个常用播放开关由 React shell 渲染并维护状态。旧 runtime 的 `play_loop`、`play_note`、`play_metronome` 仍作为播放器执行层输入，不再作为用户可见主面板。
 
 当前实现边界：
 
 | 项 | 当前状态 |
 |----|----------|
-| 可见 UI | `PublicRuntimePlaybackPanel` 增加 Loop、Melody、Beat sound |
-| 默认值 | 对齐旧 runtime 默认：Loop off、Melody on、Beat sound on |
+| 可见 UI | `PublicRuntimePlaybackPanel` 增加 Loop、Melody、Metronome |
+| 默认值 | 对齐旧 runtime 默认：Loop off、Melody on、Metronome on |
 | command | 继续复用 `vtabs-runtime-playback-setting`，把 React shell 设置同步给旧播放 select |
 | 执行层 | 旧 `MidiPlayer` 在 Start / Restart / Continue 时读取这些 select 值决定是否循环、是否播放主旋律、是否播放播放内置节拍声 |
 | 避免刷新 | 三个开关均静默同步 DOM 值和 storage，不触发额外 package 请求或谱面重绘 |
@@ -1411,7 +1411,7 @@ Runtime container
 
 | 验收项 | 标准 |
 |--------|------|
-| 面板设置 | 点击 Listen 后可见 Loop、Melody、Beat sound |
+| 面板设置 | 点击 Listen 后可见 Loop、Melody、Metronome |
 | 设置同步 | 修改三个开关后 Start，旧播放器读取当前值 |
 | 避免刷新 | 切换三个开关不应出现 loading card、不新增 `/api/kuailepu-runtime` 请求 |
 | 移动端 | 390px 宽度设置区保持两列，无横向溢出 |
@@ -1426,20 +1426,22 @@ Runtime container
 | 项 | 当前状态 |
 |----|----------|
 | 可见 UI | `PublicRuntimePlaybackPanel` 增加 Transpose、Chords、Drums |
-| 默认值 | Transpose Off、Chords Off、Drums Off；Chords 强制 On 暂不公开 |
+| 默认值 | Transpose Off、Chords Off、Drums Off；Chords 支持 Auto / On / Off |
 | command | 继续复用 `vtabs-runtime-playback-setting`，把 React shell 设置同步给旧播放 select |
 | 执行层 | 旧 `MidiPlayer` 在 Start / Restart / Continue 时读取播放移调、和弦伴奏、鼓声开关 |
 | 避免刷新 | 三个设置均静默同步 DOM 值和 storage，不触发额外 package 请求或谱面重绘 |
-| Chords 限制 | 当前 public soundfont 只带部分 bass 单音，强制 `Chords On` 会触发缺失音色红错；先公开 Auto / Off，完整 On 依赖后续补齐并验证 bass soundfont |
+| Chords 恢复 | `Chords On` 已公开；播放桥会过滤当前公开 soundfont 中缺失的 bass / drums 采样请求，保留可用钢琴和弦与可用鼓点，避免旧 loader 因缺文件产生红错 |
+| 后续增强 | 如果要更接近完整旧站伴奏，可继续补齐公开 bass / drums soundfont；这不阻塞当前 Chords On 上线 |
 | 仍未迁移 | Play from note 需要 runtime -> shell 的“已点选音符”状态，单独作为后续功能节点 |
 
 验收：
 
 | 验收项 | 标准 |
 |--------|------|
-| 面板设置 | 点击 Listen 后可见 Transpose、Chords、Drums |
+| 面板设置 | 点击 Listen 后可见 Transpose、Chords、Drums，Chords 选项包含 Auto / On / Off |
 | 设置同步 | 修改三项后 Start，旧播放器读取当前值 |
 | 避免刷新 | 切换三项不应出现 loading card、不新增 `/api/kuailepu-runtime` 请求 |
+| Chords On | 选择 Chords On 后可开始播放，console 不应出现 `soundfont not found` 或缺失 MP3 红错 |
 | 移动端 | 390px 宽度设置区保持两列，无横向溢出 |
 | 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
 
