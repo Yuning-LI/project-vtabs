@@ -5,6 +5,7 @@ import { sendGaEvent } from '@/lib/analytics/ga'
 import {
   PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_CLOSE_PANEL_MESSAGE,
+  PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_OPEN_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE,
@@ -22,6 +23,7 @@ import {
   type PublicRuntimeHostController
 } from '../PublicRuntimeHostController'
 import type { SongPageFunctionZoneActionControl } from '../SongPageFunctionZone'
+import type { PlaybackSelectedNote } from './usePublicRuntimePlayback'
 
 type PlaybackUiStatus = 'idle' | 'loading' | 'playing'
 export type RuntimePlaybackShellAction = 'start' | 'restart' | 'resume' | 'from-note'
@@ -82,6 +84,8 @@ type UseRuntimePlaybackControlsInput = {
   setPlaybackStatus: (status: PlaybackUiStatus) => void
   isPlaybackPanelOpen: boolean
   setIsPlaybackPanelOpen: (isOpen: boolean) => void
+  playbackSelectedNote: PlaybackSelectedNote | null
+  setPlaybackSelectedNote: (note: PlaybackSelectedNote | null) => void
   playbackLoadingProgress: number
   pendingPlaybackOpenRef: React.MutableRefObject<boolean>
   playbackActivationPendingRef: React.MutableRefObject<boolean>
@@ -107,6 +111,8 @@ export function useRuntimePlaybackControls({
   setPlaybackStatus,
   isPlaybackPanelOpen,
   setIsPlaybackPanelOpen,
+  playbackSelectedNote,
+  setPlaybackSelectedNote,
   playbackLoadingProgress,
   pendingPlaybackOpenRef,
   playbackActivationPendingRef,
@@ -137,8 +143,17 @@ export function useRuntimePlaybackControls({
         if (data.type === PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE) {
           if (data.isOpen) {
             resolvePlaybackActivationGuard()
+            setIsPlaybackPanelOpen(true)
           }
-          setIsPlaybackPanelOpen(Boolean(data.isOpen))
+          return
+        }
+
+        if (data.type === PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE) {
+          if (data.canPlayFromNote && data.selectedNote) {
+            setPlaybackSelectedNote(data.selectedNote)
+          } else {
+            setPlaybackSelectedNote(null)
+          }
           return
         }
 
@@ -164,6 +179,7 @@ export function useRuntimePlaybackControls({
       playbackActivationPendingRef,
       resolvePlaybackActivationGuard,
       setIsPlaybackPanelOpen,
+      setPlaybackSelectedNote,
       setPlaybackStatus,
       songId
     ]
@@ -379,6 +395,7 @@ export function useRuntimePlaybackControls({
       if (postPlaybackCommandMessage('stop')) {
         resolvePlaybackActivationGuard()
         setPlaybackStatus('idle')
+        setIsPlaybackPanelOpen(false)
       }
       return
     }
@@ -417,6 +434,7 @@ export function useRuntimePlaybackControls({
     recordRuntimeHostMonitorEvent,
     resolvePlaybackActivationGuard,
     setIsPlaybackFeatureEnabled,
+    setIsPlaybackPanelOpen,
     setPlaybackStatus,
     songId,
     syncPlaybackSettings,
@@ -460,6 +478,7 @@ export function useRuntimePlaybackControls({
     handlePlaybackPanelClose,
     handleRuntimeReadyPlaybackCommand,
     playbackSettings,
+    playbackSelectedNote,
     playbackTempoOptions: PLAYBACK_TEMPO_OPTIONS,
     playbackTransposeOptions: PLAYBACK_TRANSPOSE_OPTIONS,
     updatePlaybackSettings

@@ -5,6 +5,8 @@ export const PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE = 'vtabs-runtime-playback-ac
 export const PUBLIC_RUNTIME_PLAYBACK_SETTING_MESSAGE = 'vtabs-runtime-playback-setting'
 export const PUBLIC_RUNTIME_PLAYBACK_STATUS_MESSAGE = 'vtabs-runtime-playback-status'
 export const PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE = 'vtabs-runtime-playback-panel-status'
+export const PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE =
+  'vtabs-runtime-playback-note-selection'
 export const PUBLIC_RUNTIME_METRONOME_CONTROL_MESSAGE = 'vtabs-runtime-metronome-control'
 export const PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE = 'vtabs-runtime-metronome-status'
 export const PUBLIC_RUNTIME_SIZE_MESSAGE = 'vtabs-runtime-size'
@@ -31,6 +33,7 @@ export const PUBLIC_RUNTIME_HOST_EVENT_MESSAGES = [
   PUBLIC_RUNTIME_SIZE_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_STATUS_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE,
+  PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE,
   PUBLIC_RUNTIME_METRONOME_STATUS_MESSAGE
 ] as const
 
@@ -130,6 +133,21 @@ export type PublicRuntimePlaybackPanelStatusMessage = {
   type: typeof PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE
   songId: string
   isOpen: boolean
+  canPlayFromNote?: boolean
+  selectedNote?: {
+    line: number
+    column: number
+  } | null
+}
+
+export type PublicRuntimePlaybackNoteSelectionMessage = {
+  type: typeof PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE
+  songId: string
+  canPlayFromNote: boolean
+  selectedNote: {
+    line: number
+    column: number
+  } | null
 }
 
 export type PublicRuntimeMetronomeStatusMessage = {
@@ -146,6 +164,7 @@ export type PublicRuntimeHostEventMessage =
   | PublicRuntimeSizeMessage
   | PublicRuntimePlaybackStatusMessage
   | PublicRuntimePlaybackPanelStatusMessage
+  | PublicRuntimePlaybackNoteSelectionMessage
   | PublicRuntimeMetronomeStatusMessage
 
 export type PublicRuntimeHostMessage =

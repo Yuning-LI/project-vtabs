@@ -158,6 +158,8 @@ export default function PublicRuntimeInteractiveShell({
     setPlaybackStatus,
     isPlaybackPanelOpen,
     setIsPlaybackPanelOpen,
+    playbackSelectedNote,
+    setPlaybackSelectedNote,
     playbackLoadingProgress,
     setPlaybackLoadingProgress,
     pendingPlaybackOpenRef,
@@ -447,6 +449,8 @@ export default function PublicRuntimeInteractiveShell({
     setPlaybackStatus,
     isPlaybackPanelOpen,
     setIsPlaybackPanelOpen,
+    playbackSelectedNote,
+    setPlaybackSelectedNote,
     playbackLoadingProgress,
     pendingPlaybackOpenRef,
     playbackActivationPendingRef,
@@ -546,6 +550,7 @@ export default function PublicRuntimeInteractiveShell({
           status={playbackStatus}
           loadingProgress={playbackLoadingProgress}
           showLoadingProgress={playbackStatus === 'loading' && pendingPlaybackOpenRef.current}
+          selectedNote={playbackSelectedNote}
           settings={playbackSettings}
           tempoOptions={playbackTempoOptions}
           transposeOptions={playbackTransposeOptions}

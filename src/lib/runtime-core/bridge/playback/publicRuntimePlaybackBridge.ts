@@ -1,5 +1,6 @@
 import {
   PUBLIC_RUNTIME_HOST_MESSAGE_EVENT,
+  PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE,
   PUBLIC_RUNTIME_PLAYBACK_STATUS_MESSAGE
 } from '../publicRuntimeMessageTypes.ts'
@@ -44,12 +45,15 @@ const PUBLIC_RUNTIME_PLAYBACK_BRIDGE_CONFIG = {
     playFromNoteAction: '.op-play.start-play-3',
     resumeAction: '.op-resume.start-play-2',
     restartAction: '.op-replay.start-play-2',
+    sheet: '#sheet',
+    sheetNote: '#sheet .note',
     startAction: '.op-replay.start-play-1',
     transposeOptions: '#play_transpose option'
   },
   attributes: {
     containerPanel: 'data-public-runtime-container-panel',
     countInHooked: 'data-vtabs-play-count-in-hooked',
+    noteSelectionHooked: 'data-vtabs-play-note-selection-hooked',
     playbackHooked: 'data-vtabs-playback-hooked',
     publicPlayback: 'data-vtabs-public-playback',
     shellManaged: 'data-vtabs-shell-managed',
@@ -836,11 +840,69 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   }
 
   function postPublicPlaybackPanelStatus() {
+    var selectedNote = getPublicPlaybackSelectedNote();
     dispatchPublicRuntimePlaybackHostMessage({
       type: ${JSON.stringify(PUBLIC_RUNTIME_PLAYBACK_PANEL_STATUS_MESSAGE)},
       songId: songId,
-      isOpen: publicPlaybackShellPanelOpen || isPublicPlaybackPanelOpen()
+      isOpen: publicPlaybackShellPanelOpen || isPublicPlaybackPanelOpen(),
+      canPlayFromNote: Boolean(selectedNote),
+      selectedNote: selectedNote
     });
+  }
+
+  function postPublicPlaybackNoteSelectionStatus() {
+    var selectedNote = getPublicPlaybackSelectedNote();
+    dispatchPublicRuntimePlaybackHostMessage({
+      type: ${JSON.stringify(PUBLIC_RUNTIME_PLAYBACK_NOTE_SELECTION_MESSAGE)},
+      songId: songId,
+      canPlayFromNote: Boolean(selectedNote),
+      selectedNote: selectedNote
+    });
+  }
+
+  function getPublicPlaybackSelectedNote() {
+    try {
+      var runtimeKit = getPublicRuntimeKit();
+      var runtimeContext = runtimeKit &&
+        runtimeKit.context &&
+        typeof runtimeKit.context.getContext === 'function'
+        ? runtimeKit.context.getContext()
+        : null;
+      var clickedNote = runtimeContext && runtimeContext.clickedNote;
+      var line = Number(clickedNote && clickedNote.line);
+      var column = Number(clickedNote && clickedNote.column);
+      if (!Number.isFinite(line) || !Number.isFinite(column) || line <= 0 || column <= 0) {
+        return null;
+      }
+
+      return {
+        line: line,
+        column: column
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function applyPublicPlaybackSelectedNoteToRuntimePlayer() {
+    var selectedNote = getPublicPlaybackSelectedNote();
+    if (!selectedNote) {
+      postPublicPlaybackNoteSelectionStatus();
+      return false;
+    }
+
+    var runtimeSong = getPublicRuntimeSong();
+    var midiPlayer = runtimeSong && runtimeSong.midiPlayer;
+    if (!midiPlayer) {
+      return false;
+    }
+
+    midiPlayer.playLine = selectedNote.line;
+    midiPlayer.playColumn = selectedNote.column;
+    midiPlayer.context = midiPlayer.context || {};
+    midiPlayer.context.playLine = selectedNote.line;
+    midiPlayer.context.playColumn = selectedNote.column;
+    return true;
   }
 
   function clickPublicPlaybackActionSelector(selector) {
@@ -875,6 +937,9 @@ export function buildPublicRuntimePlaybackBridgeScript() {
         selector = publicPlaybackBridgeConfig.selectors.resumeAction;
         break;
       case 'from-note':
+        if (!applyPublicPlaybackSelectedNoteToRuntimePlayer()) {
+          return;
+        }
         selector = publicPlaybackBridgeConfig.selectors.playFromNoteAction;
         break;
       default:
@@ -960,6 +1025,29 @@ export function buildPublicRuntimePlaybackBridgeScript() {
           }, 2600);
         });
       });
+  }
+
+  function installPublicPlaybackNoteSelectionObserver() {
+    if (!hasPublicPlayback) {
+      return;
+    }
+
+    var sheet = document.querySelector(publicPlaybackBridgeConfig.selectors.sheet);
+    if (!sheet || sheet.getAttribute(publicPlaybackBridgeConfig.attributes.noteSelectionHooked) === '1') {
+      return;
+    }
+
+    sheet.setAttribute(publicPlaybackBridgeConfig.attributes.noteSelectionHooked, '1');
+    sheet.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest || !target.closest(publicPlaybackBridgeConfig.selectors.sheetNote)) {
+        return;
+      }
+
+      [0, 40, 120].forEach(function (delay) {
+        window.setTimeout(postPublicPlaybackNoteSelectionStatus, delay);
+      });
+    });
   }
 
   function disablePublicPlaybackAutoScroll() {
@@ -1582,6 +1670,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackStatusObserver();
     installPublicPlaybackPanelObserver();
     installPublicPlaybackStartHooks();
+    installPublicPlaybackNoteSelectionObserver();
     installPublicPlaybackCountInOverride();
     installPublicPlaybackSoundfontGuard();
     installPublicPlaybackSinglePlayerGuard();
@@ -1777,6 +1866,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackAudioNodeTracker();
     installPublicPlaybackSoundfontGuard();
     installPublicPlaybackStartHooks();
+    installPublicPlaybackNoteSelectionObserver();
     installPublicPlaybackCountInOverride();
     installPublicPlaybackSinglePlayerGuard();
     installPublicPlaybackPageLifecycleCleanup();
@@ -1784,6 +1874,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackPanelObserver();
     postPublicPlaybackStatus();
     postPublicPlaybackPanelStatus();
+    postPublicPlaybackNoteSelectionStatus();
   }
 `
 }

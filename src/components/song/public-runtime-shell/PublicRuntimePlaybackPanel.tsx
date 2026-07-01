@@ -1,7 +1,7 @@
 'use client'
 
 import { Pause, Play, RotateCcw, StepForward, X } from 'lucide-react'
-import type { PlaybackUiStatus } from './usePublicRuntimePlayback'
+import type { PlaybackSelectedNote, PlaybackUiStatus } from './usePublicRuntimePlayback'
 import type {
   RuntimePlaybackShellAction,
   RuntimePlaybackShellSettings
@@ -12,6 +12,7 @@ type PublicRuntimePlaybackPanelProps = {
   status: PlaybackUiStatus
   loadingProgress: number
   showLoadingProgress: boolean
+  selectedNote: PlaybackSelectedNote | null
   settings: RuntimePlaybackShellSettings
   tempoOptions: ReadonlyArray<{
     value: string
@@ -32,6 +33,7 @@ export function PublicRuntimePlaybackPanel({
   status,
   loadingProgress,
   showLoadingProgress,
+  selectedNote,
   settings,
   tempoOptions,
   transposeOptions,
@@ -250,6 +252,15 @@ export function PublicRuntimePlaybackPanel({
         >
           <StepForward aria-hidden="true" />
           <span>Continue</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onAction('from-note')}
+          disabled={status === 'loading' || !selectedNote}
+          title={selectedNote ? undefined : 'Select a note in the sheet first'}
+        >
+          <StepForward aria-hidden="true" />
+          <span>Play from note</span>
         </button>
         <button
           type="button"

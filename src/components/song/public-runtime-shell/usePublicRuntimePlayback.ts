@@ -2,11 +2,17 @@ import { useCallback, useRef, useState } from 'react'
 import { getBrowserWindow } from '@/lib/runtime-core/client/browserEnvironment'
 
 export type PlaybackUiStatus = 'idle' | 'loading' | 'playing'
+export type PlaybackSelectedNote = {
+  line: number
+  column: number
+}
 
 export function usePublicRuntimePlaybackState() {
   const [isPlaybackFeatureEnabled, setIsPlaybackFeatureEnabled] = useState(false)
   const [playbackStatus, setPlaybackStatus] = useState<PlaybackUiStatus>('idle')
   const [isPlaybackPanelOpen, setIsPlaybackPanelOpen] = useState(false)
+  const [playbackSelectedNote, setPlaybackSelectedNote] =
+    useState<PlaybackSelectedNote | null>(null)
   const [playbackLoadingProgress, setPlaybackLoadingProgress] = useState(0)
   const pendingPlaybackOpenRef = useRef(false)
   const playbackLoadingIntervalRef = useRef<number | null>(null)
@@ -68,6 +74,8 @@ export function usePublicRuntimePlaybackState() {
     setPlaybackStatus,
     isPlaybackPanelOpen,
     setIsPlaybackPanelOpen,
+    playbackSelectedNote,
+    setPlaybackSelectedNote,
     playbackLoadingProgress,
     setPlaybackLoadingProgress,
     pendingPlaybackOpenRef,

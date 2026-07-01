@@ -1445,6 +1445,39 @@ Runtime container
 | 移动端 | 390px 宽度设置区保持两列，无横向溢出 |
 | 稳定性 | `#sheet` 和 SVG 保持单一实例，console 无红错 |
 
+##### E1e 执行记录：Play from note 归 React shell
+
+已完成 Listen 的第五层 UI 所有权迁移：`Play from note` 由 React shell 播放面板显示和控制，底层仍复用旧 `MidiPlayerEngine.playFromLineColumn(line, column)` 执行。
+
+调研结论：
+
+| 项 | 结论 |
+|----|------|
+| 旧功能是否存在 | 旧 runtime 已有 `.op-play.start-play-3`、`context.playLine/playColumn` 和 `playFromLineColumn` |
+| 旧功能是否完整 | 旧 runtime 能记录 `clickedNote`，但没有稳定把 `clickedNote` 同步回播放器 `context.playLine/playColumn`；单独暴露旧按钮会出现“看似可用但可能不从选中音播放”的风险 |
+| 当前收口方式 | 公开 playback bridge 监听谱面 `.note` 点击，把选中音符位置通过 `vtabs-runtime-playback-note-selection` 发给 React shell；点击 `Play from note` 前，bridge 显式把选中位置写入旧播放器 context，再触发旧 `.op-play.start-play-3` |
+
+当前实现边界：
+
+| 项 | 当前状态 |
+|----|----------|
+| 可见 UI | `PublicRuntimePlaybackPanel` 增加 `Play from note` |
+| 初始状态 | 未选择谱面音符时按钮 disabled，并提示先选择音符 |
+| 选择状态 | 点击谱面音符后，React shell 收到选中位置并启用按钮 |
+| 执行层 | 仍走旧 `MidiPlayerEngine.playFromLineColumn(line, column)`，不重写播放 timeline |
+| 面板所有权 | 旧 `#play-modal` 的 false/open 状态不再关闭 React 播放面板，避免点击谱面音符时面板被旧 modal 状态误关 |
+| 避免刷新 | 选择音符和 Play from note 不应触发谱面 container remount |
+
+验收：
+
+| 验收项 | 标准 |
+|--------|------|
+| 初始按钮 | 打开 Listen 后，未点音符时 `Play from note` disabled |
+| 选中音符 | 点击谱面音符后，`Play from note` 变为可用，面板不关闭 |
+| 从音符播放 | 点击 `Play from note` 后进入 Playing，旧播放器调用 `playFromLineColumn` 对应选中 line/column |
+| 稳定性 | `#sheet` 和 SVG 保持单一实例，无 progress bar 抖动，console 无红错 |
+| 移动端 | 390px 宽度可看到按钮且无横向溢出 |
+
 #### 9.5.6 阶段 F：与 native / 新数据模型衔接
 
 这不是本轮立即实现的代码，而是本轮完成后的接口衔接。
