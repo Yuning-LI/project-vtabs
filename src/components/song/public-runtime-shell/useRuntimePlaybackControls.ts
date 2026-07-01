@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { sendGaEvent } from '@/lib/analytics/ga'
 import {
   PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
@@ -25,8 +25,8 @@ import {
 import type { SongPageFunctionZoneActionControl } from '../SongPageFunctionZone'
 import type { PlaybackSelectedNote } from './usePublicRuntimePlayback'
 
-type PlaybackUiStatus = 'idle' | 'loading' | 'playing'
-export type RuntimePlaybackShellAction = 'start' | 'restart' | 'resume' | 'from-note'
+type PlaybackUiStatus = 'idle' | 'loading' | 'playing' | 'paused'
+export type RuntimePlaybackShellAction = 'start' | 'pause' | 'resume' | 'restart' | 'from-note'
 export type RuntimePlaybackShellSettings = {
   chords: 'auto' | 'on' | 'off'
   countIn: 'on' | 'off'
@@ -123,6 +123,7 @@ export function useRuntimePlaybackControls({
   recordRuntimeHostMonitorEvent
 }: UseRuntimePlaybackControlsInput) {
   const normalizedDefaultBpm = normalizePlaybackBpm(defaultBpm)
+  const playbackPausePendingRef = useRef(false)
   const [playbackSettings, setPlaybackSettings] = useState<RuntimePlaybackShellSettings>(
     {
       ...DEFAULT_PLAYBACK_SETTINGS,
@@ -168,7 +169,16 @@ export function useRuntimePlaybackControls({
           ) {
             return
           }
+          if (
+            data.status === 'idle' &&
+            (playbackPausePendingRef.current || playbackStatus === 'paused')
+          ) {
+            playbackPausePendingRef.current = false
+            setPlaybackStatus('paused')
+            return
+          }
           if (data.status === 'loading' || data.status === 'playing') {
+            playbackPausePendingRef.current = false
             resolvePlaybackActivationGuard()
           }
           setPlaybackStatus(data.status)
@@ -177,6 +187,7 @@ export function useRuntimePlaybackControls({
     [
       pendingPlaybackOpenRef,
       playbackActivationPendingRef,
+      playbackStatus,
       resolvePlaybackActivationGuard,
       setIsPlaybackPanelOpen,
       setPlaybackSelectedNote,
@@ -256,17 +267,29 @@ export function useRuntimePlaybackControls({
   const handlePlaybackPanelAction = useCallback(
     (action: RuntimePlaybackShellAction) => {
       pendingPlaybackOpenRef.current = false
+      syncPlaybackSettings(playbackSettings)
+      if (action === 'pause') {
+        playbackPausePendingRef.current = true
+        if (postPlaybackCommandMessage(action)) {
+          resolvePlaybackActivationGuard()
+          setPlaybackStatus('paused')
+        } else {
+          playbackPausePendingRef.current = false
+        }
+        return
+      }
+
       startPlaybackActivationGuard()
       setPlaybackStatus('loading')
-      syncPlaybackSettings(playbackSettings)
       if (postPlaybackCommandMessage(action)) {
-        setIsPlaybackPanelOpen(false)
+        setIsPlaybackPanelOpen(true)
       }
     },
     [
       pendingPlaybackOpenRef,
       postPlaybackCommandMessage,
       playbackSettings,
+      resolvePlaybackActivationGuard,
       setIsPlaybackPanelOpen,
       setPlaybackStatus,
       syncPlaybackSettings,
@@ -349,58 +372,19 @@ export function useRuntimePlaybackControls({
     runtimeHostControllerRef
   ])
 
-  useEffect(() => {
-    const runtimeDocument = getBrowserDocument()
-    if (!runtimeDocument || !isPlaybackPanelOpen) {
-      return
-    }
-
-    function handlePointerDown(event: PointerEvent) {
-      const target = event.target
-      if (!(target instanceof Node)) {
-        return
-      }
-
-      if (
-        target instanceof Element &&
-        target.closest('a, button, select, input, textarea, label, summary, [role="button"]')
-      ) {
-        return
-      }
-
-      if (runtimeHostControllerRef.current?.containsEventTarget(target)) {
-        return
-      }
-
-      postPlaybackCommandMessage('close')
-    }
-
-    runtimeDocument.addEventListener('pointerdown', handlePointerDown)
-    return () => {
-      runtimeDocument.removeEventListener('pointerdown', handlePointerDown)
-    }
-  }, [isPlaybackPanelOpen, postPlaybackCommandMessage, runtimeHostControllerRef])
-
   const handlePlaybackAction = useCallback(() => {
     if (playbackStatus === 'loading') {
       return
     }
 
-    if (playbackStatus === 'playing') {
-      sendGaEvent('song_playback_stop', {
-        song_slug: songId,
-        instrument_id: activeInstrumentId,
-        note_label_mode: noteLabelMode
-      })
-      if (postPlaybackCommandMessage('stop')) {
-        resolvePlaybackActivationGuard()
-        setPlaybackStatus('idle')
-        setIsPlaybackPanelOpen(false)
-      }
+    if (playbackStatus === 'playing' || playbackStatus === 'paused') {
+      setIsPlaybackPanelOpen(true)
+      postPlaybackCommandMessage('open')
       return
     }
 
     pendingPlaybackOpenRef.current = true
+    setIsPlaybackPanelOpen(true)
     startPlaybackActivationGuard()
     setPlaybackStatus('loading')
     sendGaEvent('song_playback_open', {
@@ -448,23 +432,25 @@ export function useRuntimePlaybackControls({
     {
       id: 'listen',
       label:
-        playbackStatus === 'playing'
-          ? 'Stop'
-          : playbackStatus === 'loading'
-            ? `Loading ${playbackLoadingPercent}%`
-            : 'Listen',
+        playbackStatus === 'loading'
+          ? `Loading ${playbackLoadingPercent}%`
+          : playbackStatus === 'paused'
+            ? 'Playback'
+            : playbackStatus === 'playing'
+              ? 'Playback'
+              : 'Listen',
       ariaLabel:
-        playbackStatus === 'playing'
-          ? 'Stop audio playback'
-          : playbackStatus === 'loading'
-            ? `Audio playback is loading, ${playbackLoadingPercent} percent`
-            : 'Open audio playback controls',
+        playbackStatus === 'loading'
+          ? `Audio playback is loading, ${playbackLoadingPercent} percent`
+          : playbackStatus === 'paused'
+            ? 'Open playback controls'
+            : playbackStatus === 'playing'
+              ? 'Open playback controls'
+              : 'Open audio playback controls',
       icon:
-        playbackStatus === 'playing'
-          ? 'stop'
-          : playbackStatus === 'loading'
-            ? 'loading'
-            : 'play',
+        playbackStatus === 'loading'
+          ? 'loading'
+          : 'play',
       disabled: playbackStatus === 'loading',
       onClick: handlePlaybackAction
     }

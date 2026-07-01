@@ -96,7 +96,7 @@ type PublicRuntimeHostMonitorEvent = {
   details?: Record<string, string | number | boolean | null>
 }
 
-type PlaybackUiStatus = 'idle' | 'loading' | 'playing'
+type PlaybackUiStatus = 'idle' | 'loading' | 'playing' | 'paused'
 
 type PublicRuntimeInteractiveShellProps = {
   songId: string
@@ -341,11 +341,11 @@ export default function PublicRuntimeInteractiveShell({
       return
     }
 
-    if (playbackStatus !== 'loading') {
-      if (playbackStatus === 'playing') {
-        completePlaybackLoadingProgress()
-      } else {
-        resetPlaybackLoadingProgress()
+      if (playbackStatus !== 'loading') {
+        if (playbackStatus === 'playing') {
+          completePlaybackLoadingProgress()
+        } else {
+          resetPlaybackLoadingProgress()
       }
       return
     }
@@ -546,7 +546,7 @@ export default function PublicRuntimeInteractiveShell({
           onToggle={metronome.toggleMetronome}
         />
         <PublicRuntimePlaybackPanel
-          isVisible={isPlaybackPanelOpen || playbackStatus !== 'idle'}
+          isVisible={isPlaybackPanelOpen}
           status={playbackStatus}
           loadingProgress={playbackLoadingProgress}
           showLoadingProgress={playbackStatus === 'loading' && pendingPlaybackOpenRef.current}
@@ -556,7 +556,6 @@ export default function PublicRuntimeInteractiveShell({
           transposeOptions={playbackTransposeOptions}
           onSettingsChange={updatePlaybackSettings}
           onAction={handlePlaybackPanelAction}
-          onStop={actions[0]?.onClick ?? (() => undefined)}
           onClose={handlePlaybackPanelClose}
         />
         {activeContainerRuntimePackage ? (

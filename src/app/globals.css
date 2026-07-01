@@ -1085,7 +1085,7 @@
 
 .public-runtime-playback-actions {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.55rem;
 }
 
@@ -1124,10 +1124,12 @@
   box-shadow: 0 10px 20px rgba(61, 47, 34, 0.14);
 }
 
-.public-runtime-playback-actions .public-runtime-playback-stop {
-  border-color: #7c2f24;
-  background: #7c2f24;
-  color: #fffaf2;
+.public-runtime-playback-note-hint {
+  margin: -0.25rem 0 0;
+  color: #6b5440;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
 @media (min-width: 768px) {

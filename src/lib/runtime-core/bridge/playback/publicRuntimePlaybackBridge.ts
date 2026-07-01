@@ -924,6 +924,11 @@ export function buildPublicRuntimePlaybackBridgeScript() {
       return;
     }
 
+    if (action === 'pause') {
+      pausePublicPlayback();
+      return;
+    }
+
     localizePublicPlayback();
     resumePublicPlaybackAudioContextFromGesture();
     disablePublicPlaybackAutoScroll();
@@ -1854,6 +1859,19 @@ export function buildPublicRuntimePlaybackBridgeScript() {
         postPublicPlaybackPanelStatus();
       }, delay);
     });
+  }
+
+  function pausePublicPlayback() {
+    if (!hasPublicPlayback) {
+      return;
+    }
+
+    publicPlaybackResumeAvailable = true;
+    publicPlaybackSessionStarted = false;
+    publicPlaybackStatusLockUntil = 0;
+    stopActivePublicPlaybackPlayer(null, { resetProgress: false, notifyStop: false });
+    postPublicPlaybackStatusValue('idle');
+    postPublicPlaybackPanelStatus();
   }
 
   function installPublicPlaybackBridge() {

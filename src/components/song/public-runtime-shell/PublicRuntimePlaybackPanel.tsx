@@ -24,7 +24,6 @@ type PublicRuntimePlaybackPanelProps = {
   }>
   onSettingsChange: (settings: Partial<RuntimePlaybackShellSettings>) => void
   onAction: (action: RuntimePlaybackShellAction) => void
-  onStop: () => void
   onClose: () => void
 }
 
@@ -39,7 +38,6 @@ export function PublicRuntimePlaybackPanel({
   transposeOptions,
   onSettingsChange,
   onAction,
-  onStop,
   onClose
 }: PublicRuntimePlaybackPanelProps) {
   if (!isVisible) {
@@ -52,7 +50,30 @@ export function PublicRuntimePlaybackPanel({
       ? 'Playing'
       : status === 'loading'
         ? `Loading ${loadingPercent}%`
-        : 'Ready'
+        : status === 'paused'
+          ? 'Paused'
+          : 'Ready'
+  const primaryAction =
+    status === 'playing'
+      ? {
+          action: 'pause' as const,
+          label: 'Pause',
+          icon: <Pause aria-hidden="true" />
+        }
+      : status === 'paused'
+        ? {
+            action: 'resume' as const,
+            label: 'Continue',
+            icon: <StepForward aria-hidden="true" />
+          }
+        : {
+            action: 'start' as const,
+            label: 'Start',
+            icon: <Play aria-hidden="true" />
+          }
+  const selectedNoteText = selectedNote
+    ? `Selected note: line ${selectedNote.line}, column ${selectedNote.column}`
+    : 'Tap a note in the score first, then start playback from that note.'
 
   return (
     <section
@@ -231,11 +252,11 @@ export function PublicRuntimePlaybackPanel({
         <button
           type="button"
           className="public-runtime-playback-primary"
-          onClick={() => onAction('start')}
+          onClick={() => onAction(primaryAction.action)}
           disabled={status === 'loading'}
         >
-          <Play aria-hidden="true" />
-          <span>Start</span>
+          {primaryAction.icon}
+          <span>{primaryAction.label}</span>
         </button>
         <button
           type="button"
@@ -247,31 +268,15 @@ export function PublicRuntimePlaybackPanel({
         </button>
         <button
           type="button"
-          onClick={() => onAction('resume')}
-          disabled={status === 'loading'}
-        >
-          <StepForward aria-hidden="true" />
-          <span>Continue</span>
-        </button>
-        <button
-          type="button"
           onClick={() => onAction('from-note')}
           disabled={status === 'loading' || !selectedNote}
-          title={selectedNote ? undefined : 'Select a note in the sheet first'}
+          title={selectedNote ? undefined : 'Tap a note in the score first'}
         >
           <StepForward aria-hidden="true" />
-          <span>Play from note</span>
-        </button>
-        <button
-          type="button"
-          className="public-runtime-playback-stop"
-          onClick={onStop}
-          disabled={status !== 'playing'}
-        >
-          <Pause aria-hidden="true" />
-          <span>Stop</span>
+          <span>Start from selected note</span>
         </button>
       </div>
+      <p className="public-runtime-playback-note-hint">{selectedNoteText}</p>
     </section>
   )
 }

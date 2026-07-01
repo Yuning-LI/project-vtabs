@@ -85,7 +85,7 @@ export type PublicRuntimeSimpleHostCommandMessage = {
 export type PublicRuntimePlaybackActionMessage = {
   type: typeof PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE
   songId: string
-  action: 'start' | 'restart' | 'resume' | 'from-note'
+  action: 'start' | 'pause' | 'restart' | 'resume' | 'from-note'
 }
 
 export type PublicRuntimePlaybackSettingMessage = {

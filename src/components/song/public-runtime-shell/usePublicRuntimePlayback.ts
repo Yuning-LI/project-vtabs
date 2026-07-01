@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { getBrowserWindow } from '@/lib/runtime-core/client/browserEnvironment'
 
-export type PlaybackUiStatus = 'idle' | 'loading' | 'playing'
+export type PlaybackUiStatus = 'idle' | 'loading' | 'playing' | 'paused'
 export type PlaybackSelectedNote = {
   line: number
   column: number

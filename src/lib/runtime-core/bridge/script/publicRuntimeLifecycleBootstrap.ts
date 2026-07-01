@@ -367,6 +367,9 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
           return;
         }
         var note = target.closest(publicRuntimeLifecycleConfig.selectors.note);
+        if (!note) {
+          note = getRuntimeNearestSheetNote(event.clientX, event.clientY);
+        }
         if (note) {
           var runtimeKit = getPublicRuntimeKit();
           var runtimeContext = runtimeKit &&
@@ -399,6 +402,48 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
         }
       })
     );
+  }
+
+  function getRuntimeNearestSheetNote(clientX, clientY) {
+    var sheet = document.querySelector(publicRuntimeLifecycleConfig.selectors.sheet);
+    if (!sheet || !Number.isFinite(clientX) || !Number.isFinite(clientY)) {
+      return null;
+    }
+
+    var notes = Array.prototype.slice.call(
+      sheet.querySelectorAll(publicRuntimeLifecycleConfig.selectors.note)
+    );
+    var bestNote = null;
+    var bestScore = Number.POSITIVE_INFINITY;
+    var maxHorizontalDistance = 34;
+    var maxVerticalDistance = 84;
+
+    notes.forEach(function (candidate) {
+      if (!candidate || typeof candidate.getBoundingClientRect !== 'function') {
+        return;
+      }
+
+      var rect = candidate.getBoundingClientRect();
+      if (!rect || rect.width <= 0 || rect.height <= 0) {
+        return;
+      }
+
+      var centerX = rect.left + rect.width / 2;
+      var centerY = rect.top + rect.height / 2;
+      var dx = Math.abs(clientX - centerX);
+      var dy = Math.abs(clientY - centerY);
+      if (dx > maxHorizontalDistance || dy > maxVerticalDistance) {
+        return;
+      }
+
+      var score = dx * dx + dy * dy * 0.45;
+      if (score < bestScore) {
+        bestScore = score;
+        bestNote = candidate;
+      }
+    });
+
+    return bestNote;
   }
 
   function getRuntimeClickedNoteFromSheetNote(note, runtimeContext) {
