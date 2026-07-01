@@ -188,6 +188,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   var observedPlaybackButton = null;
   var observedPlaybackPanel = null;
   var publicPlaybackSessionStarted = false;
+  var publicPlaybackPaused = false;
   var publicPlaybackResumeAvailable = false;
   var publicPlaybackStatusLockUntil = 0;
   var publicPlaybackPanelRequestId = 0;
@@ -628,6 +629,10 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   }
 
   function getPublicPlaybackStatus() {
+    if (publicPlaybackPaused) {
+      return 'idle';
+    }
+
     var playButton = document.getElementById(publicPlaybackBridgeConfig.ids.playButton);
     if (!playButton || !playButton.classList) {
       return 'idle';
@@ -929,6 +934,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
       return;
     }
 
+    publicPlaybackPaused = false;
     localizePublicPlayback();
     resumePublicPlaybackAudioContextFromGesture();
     disablePublicPlaybackAutoScroll();
@@ -987,6 +993,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
         }
         button.setAttribute(publicPlaybackBridgeConfig.attributes.playbackHooked, '1');
         button.addEventListener('click', function () {
+          publicPlaybackPaused = false;
           var shouldResetProgress = !(
             button.matches &&
             button.matches(publicPlaybackBridgeConfig.selectors.resumeAction)
@@ -1373,6 +1380,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
 
     if (originalPlay) {
       prototype.play = function () {
+        publicPlaybackPaused = false;
         var shouldResetProgress = !(
           this &&
           this.context &&
@@ -1394,6 +1402,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
 
     if (originalResume) {
       prototype.resume = function () {
+        publicPlaybackPaused = false;
         resumePublicPlaybackAudioContextFromGesture();
         ensurePublicPlaybackSchedulerAudioContext(this);
         stopActivePublicPlaybackPlayer(this, { resetProgress: false, notifyStop: false });
@@ -1816,6 +1825,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
 
     publicPlaybackResumeAvailable = playButton.classList.contains(publicPlaybackBridgeConfig.classes.stop);
     publicPlaybackSessionStarted = false;
+    publicPlaybackPaused = false;
     publicPlaybackStatusLockUntil = 0;
     publicPlaybackPanelRequestId += 1;
     stopActivePublicPlaybackPlayer(null, { resetProgress: false, notifyStop: false });
@@ -1868,6 +1878,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
 
     publicPlaybackResumeAvailable = true;
     publicPlaybackSessionStarted = false;
+    publicPlaybackPaused = true;
     publicPlaybackStatusLockUntil = 0;
     stopActivePublicPlaybackPlayer(null, { resetProgress: false, notifyStop: false });
     postPublicPlaybackStatusValue('idle');

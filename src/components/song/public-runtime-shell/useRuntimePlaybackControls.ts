@@ -72,6 +72,8 @@ const DEFAULT_PLAYBACK_SETTINGS: RuntimePlaybackShellSettings = {
   transpose: '0'
 }
 
+const PLAYBACK_PAUSE_STATUS_LOCK_MS = 4000
+
 type UseRuntimePlaybackControlsInput = {
   songId: string
   activeInstrumentId: string
@@ -123,7 +125,7 @@ export function useRuntimePlaybackControls({
   recordRuntimeHostMonitorEvent
 }: UseRuntimePlaybackControlsInput) {
   const normalizedDefaultBpm = normalizePlaybackBpm(defaultBpm)
-  const playbackPausePendingRef = useRef(false)
+  const playbackPauseStatusLockUntilRef = useRef(0)
   const [playbackSettings, setPlaybackSettings] = useState<RuntimePlaybackShellSettings>(
     {
       ...DEFAULT_PLAYBACK_SETTINGS,
@@ -169,16 +171,23 @@ export function useRuntimePlaybackControls({
           ) {
             return
           }
+          const isPauseStatusLocked = Date.now() < playbackPauseStatusLockUntilRef.current
+          if (
+            isPauseStatusLocked &&
+            (data.status === 'idle' || data.status === 'playing')
+          ) {
+            setPlaybackStatus('paused')
+            return
+          }
           if (
             data.status === 'idle' &&
-            (playbackPausePendingRef.current || playbackStatus === 'paused')
+            (isPauseStatusLocked || playbackStatus === 'paused')
           ) {
-            playbackPausePendingRef.current = false
             setPlaybackStatus('paused')
             return
           }
           if (data.status === 'loading' || data.status === 'playing') {
-            playbackPausePendingRef.current = false
+            playbackPauseStatusLockUntilRef.current = 0
             resolvePlaybackActivationGuard()
           }
           setPlaybackStatus(data.status)
@@ -269,16 +278,17 @@ export function useRuntimePlaybackControls({
       pendingPlaybackOpenRef.current = false
       syncPlaybackSettings(playbackSettings)
       if (action === 'pause') {
-        playbackPausePendingRef.current = true
+        playbackPauseStatusLockUntilRef.current = Date.now() + PLAYBACK_PAUSE_STATUS_LOCK_MS
         if (postPlaybackCommandMessage(action)) {
           resolvePlaybackActivationGuard()
           setPlaybackStatus('paused')
         } else {
-          playbackPausePendingRef.current = false
+          playbackPauseStatusLockUntilRef.current = 0
         }
         return
       }
 
+      playbackPauseStatusLockUntilRef.current = 0
       startPlaybackActivationGuard()
       setPlaybackStatus('loading')
       if (postPlaybackCommandMessage(action)) {
