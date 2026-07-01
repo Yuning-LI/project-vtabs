@@ -43,12 +43,15 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(function () {
       try {
+        preservePausedPlaybackBeforeRuntimeRedraw();
         // 授权 runtime 很多布局值是在 Song.draw() 里一次性计算并写入 DOM 的。
         // 外层尺寸变化后，最稳妥的办法就是重新走一次原始 draw。
         var runtimeSong = getPublicRuntimeSong();
         if (runtimeSong && typeof runtimeSong.draw === 'function') {
           runtimeSong.draw();
         }
+        preservePausedPlaybackBeforeRuntimeRedraw();
+        schedulePausedPlaybackPreservationAfterRuntimeRedraw();
       } catch (error) {
         console.error(error);
       }
@@ -56,6 +59,18 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
         syncRuntimeSheetLayout();
       }, publicRuntimeLifecycleConfig.timings.postDrawSyncDelayMs);
     }, publicRuntimeLifecycleConfig.timings.redrawDelayMs);
+  }
+
+  function preservePausedPlaybackBeforeRuntimeRedraw() {
+    if (typeof preservePublicPlaybackPausedState === 'function') {
+      preservePublicPlaybackPausedState();
+    }
+  }
+
+  function schedulePausedPlaybackPreservationAfterRuntimeRedraw() {
+    [60, 220, 600].forEach(function (delay) {
+      window.setTimeout(preservePausedPlaybackBeforeRuntimeRedraw, delay);
+    });
   }
 
   function applyPublicRuntimeDisplaySettings(settings) {
@@ -356,6 +371,15 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
     document.documentElement.setAttribute(publicRuntimeLifecycleConfig.attributes.sheetMenuGuard, '1');
 
     document.addEventListener(
+      'mousemove',
+      function (event) {
+        updateRuntimeSelectableNoteCursor(event.clientX, event.clientY);
+      },
+      true
+    );
+    document.addEventListener('mouseleave', clearRuntimeSelectableNoteCursor, true);
+
+    document.addEventListener(
       'click',
       function (event) {
         var target = event.target;
@@ -363,10 +387,13 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
           return;
         }
         var sheet = target.closest(publicRuntimeLifecycleConfig.selectors.sheet);
+        var note = target.closest(publicRuntimeLifecycleConfig.selectors.note);
+        if (!sheet) {
+          sheet = getRuntimeSheetFromPoint(event.clientX, event.clientY);
+        }
         if (!sheet) {
           return;
         }
-        var note = target.closest(publicRuntimeLifecycleConfig.selectors.note);
         if (!note) {
           note = getRuntimeNearestSheetNote(event.clientX, event.clientY);
         }
@@ -444,6 +471,57 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
     });
 
     return bestNote;
+  }
+
+  function getRuntimeSheetFromPoint(clientX, clientY) {
+    var sheet = document.querySelector(publicRuntimeLifecycleConfig.selectors.sheet);
+    if (!sheet || !Number.isFinite(clientX) || !Number.isFinite(clientY)) {
+      return null;
+    }
+
+    var rect = sheet.getBoundingClientRect();
+    if (
+      !rect ||
+      clientX < rect.left ||
+      clientX > rect.right ||
+      clientY < rect.top ||
+      clientY > rect.bottom
+    ) {
+      return null;
+    }
+
+    return sheet;
+  }
+
+  function updateRuntimeSelectableNoteCursor(clientX, clientY) {
+    var sheet = getRuntimeSheetFromPoint(clientX, clientY);
+    if (!sheet) {
+      clearRuntimeSelectableNoteCursor();
+      return;
+    }
+
+    var note = getRuntimeNearestSheetNote(clientX, clientY);
+    if (!note) {
+      clearRuntimeSelectableNoteCursor();
+      return;
+    }
+
+    sheet.style.cursor = 'pointer';
+    document.documentElement.style.cursor = 'pointer';
+    if (document.body) {
+      document.body.style.cursor = 'pointer';
+    }
+  }
+
+  function clearRuntimeSelectableNoteCursor() {
+    var sheet = document.querySelector(publicRuntimeLifecycleConfig.selectors.sheet);
+    if (sheet) {
+      sheet.style.cursor = '';
+    }
+    document.documentElement.style.cursor = '';
+    if (document.body) {
+      document.body.style.cursor = '';
+    }
   }
 
   function getRuntimeClickedNoteFromSheetNote(note, runtimeContext) {
