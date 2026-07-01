@@ -74,6 +74,87 @@ export function PublicRuntimePlaybackPanel({
   const selectedNoteText = selectedNote
     ? `Selected note: line ${selectedNote.line}, column ${selectedNote.column}`
     : 'Tap a note in the score first, then start playback from that note.'
+  const updateBinarySetting = (
+    key:
+      | 'countIn'
+      | 'loop'
+      | 'melody'
+      | 'chords'
+      | 'drums'
+      | 'playbackMetronome'
+      | 'followNote'
+      | 'highlightNote',
+    isOn: boolean
+  ) => {
+    switch (key) {
+      case 'countIn':
+        onSettingsChange({ countIn: isOn ? 'on' : 'off' })
+        return
+      case 'loop':
+        onSettingsChange({ loop: isOn ? 'on' : 'off' })
+        return
+      case 'melody':
+        onSettingsChange({ melody: isOn ? 'on' : 'off' })
+        return
+      case 'chords':
+        onSettingsChange({ chords: isOn ? 'on' : 'off' })
+        return
+      case 'drums':
+        onSettingsChange({ drums: isOn ? 'on' : 'off' })
+        return
+      case 'playbackMetronome':
+        onSettingsChange({ playbackMetronome: isOn ? 'on' : 'off' })
+        return
+      case 'followNote':
+        onSettingsChange({ followNote: isOn ? 'on' : 'off' })
+        return
+      case 'highlightNote':
+        onSettingsChange({ highlightNote: isOn ? 'on' : 'off' })
+        return
+    }
+  }
+  const binarySettings = [
+    {
+      key: 'countIn' as const,
+      label: 'Count-in',
+      isOn: settings.countIn === 'on'
+    },
+    {
+      key: 'loop' as const,
+      label: 'Loop',
+      isOn: settings.loop === 'on'
+    },
+    {
+      key: 'melody' as const,
+      label: 'Melody',
+      isOn: settings.melody === 'on'
+    },
+    {
+      key: 'chords' as const,
+      label: 'Chords',
+      isOn: settings.chords === 'on'
+    },
+    {
+      key: 'drums' as const,
+      label: 'Drums',
+      isOn: settings.drums === 'on'
+    },
+    {
+      key: 'playbackMetronome' as const,
+      label: 'Metronome',
+      isOn: settings.playbackMetronome === 'on'
+    },
+    {
+      key: 'followNote' as const,
+      label: 'Follow note',
+      isOn: settings.followNote === 'on'
+    },
+    {
+      key: 'highlightNote' as const,
+      label: 'Highlight',
+      isOn: settings.highlightNote === 'on'
+    }
+  ]
 
   return (
     <section
@@ -108,7 +189,7 @@ export function PublicRuntimePlaybackPanel({
         </div>
       ) : null}
 
-      <div className="public-runtime-playback-settings">
+      <div className="public-runtime-playback-select-settings">
         <label className="public-runtime-playback-field">
           <span>Tempo</span>
           <select
@@ -136,115 +217,17 @@ export function PublicRuntimePlaybackPanel({
             ))}
           </select>
         </label>
+      </div>
 
-        <label className="public-runtime-playback-field">
-          <span>Count-in</span>
-          <select
-            value={settings.countIn}
-            onChange={event =>
-              onSettingsChange({ countIn: event.target.value === 'on' ? 'on' : 'off' })
-            }
-          >
-            <option value="off">Off</option>
-            <option value="on">On</option>
-          </select>
-        </label>
-
-        <label className="public-runtime-playback-field">
-          <span>Loop</span>
-          <select
-            value={settings.loop}
-            onChange={event =>
-              onSettingsChange({ loop: event.target.value === 'on' ? 'on' : 'off' })
-            }
-          >
-            <option value="off">Off</option>
-            <option value="on">On</option>
-          </select>
-        </label>
-
-        <label className="public-runtime-playback-field">
-          <span>Melody</span>
-          <select
-            value={settings.melody}
-            onChange={event =>
-              onSettingsChange({ melody: event.target.value === 'on' ? 'on' : 'off' })
-            }
-          >
-            <option value="on">On</option>
-            <option value="off">Off</option>
-          </select>
-        </label>
-
-        <label className="public-runtime-playback-field">
-          <span>Chords</span>
-          <select
-            value={settings.chords === 'on' ? 'on' : 'off'}
-            onChange={event => {
-              const value = event.target.value
-              onSettingsChange({
-                chords: value === 'on' ? 'on' : 'off'
-              })
-            }}
-          >
-            <option value="on">On</option>
-            <option value="off">Off</option>
-          </select>
-        </label>
-
-        <label className="public-runtime-playback-field">
-          <span>Drums</span>
-          <select
-            value={settings.drums}
-            onChange={event =>
-              onSettingsChange({ drums: event.target.value === 'on' ? 'on' : 'off' })
-            }
-          >
-            <option value="off">Off</option>
-            <option value="on">On</option>
-          </select>
-        </label>
-
-        <label className="public-runtime-playback-field">
-          <span>Metronome</span>
-          <select
-            value={settings.playbackMetronome}
-            onChange={event =>
-              onSettingsChange({
-                playbackMetronome: event.target.value === 'on' ? 'on' : 'off'
-              })
-            }
-          >
-            <option value="on">On</option>
-            <option value="off">Off</option>
-          </select>
-        </label>
-
-        <label className="public-runtime-playback-field">
-          <span>Follow note</span>
-          <select
-            value={settings.followNote}
-            onChange={event =>
-              onSettingsChange({ followNote: event.target.value === 'on' ? 'on' : 'off' })
-            }
-          >
-            <option value="on">On</option>
-            <option value="off">Off</option>
-          </select>
-        </label>
-
-        <label className="public-runtime-playback-field">
-          <span>Highlight</span>
-          <select
-            value={settings.highlightNote}
-            onChange={event =>
-              onSettingsChange({ highlightNote: event.target.value === 'on' ? 'on' : 'off' })
-            }
-          >
-            <option value="on">On</option>
-            <option value="off">Off</option>
-          </select>
-        </label>
+      <div className="public-runtime-playback-toggle-grid">
+        {binarySettings.map(setting => (
+          <PlaybackToggle
+            key={setting.key}
+            label={setting.label}
+            isOn={setting.isOn}
+            onToggle={() => updateBinarySetting(setting.key, !setting.isOn)}
+          />
+        ))}
       </div>
 
       <div className="public-runtime-playback-actions">
@@ -277,5 +260,40 @@ export function PublicRuntimePlaybackPanel({
       </div>
       <p className="public-runtime-playback-note-hint">{selectedNoteText}</p>
     </section>
+  )
+}
+
+function PlaybackToggle({
+  label,
+  isOn,
+  onToggle
+}: {
+  label: string
+  isOn: boolean
+  onToggle: () => void
+}) {
+  return (
+    <button
+      type="button"
+      className={
+        isOn
+          ? 'public-runtime-playback-toggle public-runtime-playback-toggle-on'
+          : 'public-runtime-playback-toggle'
+      }
+      aria-label={`${label}: ${isOn ? 'On' : 'Off'}`}
+      aria-pressed={isOn}
+      onClick={onToggle}
+    >
+      <span className="public-runtime-playback-toggle-label">{label}</span>
+      <span className="public-runtime-playback-toggle-track" aria-hidden="true">
+        <span className="public-runtime-playback-toggle-text public-runtime-playback-toggle-text-off">
+          Off
+        </span>
+        <span className="public-runtime-playback-toggle-text public-runtime-playback-toggle-text-on">
+          On
+        </span>
+        <span className="public-runtime-playback-toggle-thumb" />
+      </span>
+    </button>
   )
 }

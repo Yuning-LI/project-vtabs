@@ -624,25 +624,29 @@ function SwitchToggleGroup({
   control: SongPageFunctionZoneToggleControl
   onNavigate: (href: string) => void
 }) {
-  const activeOption = control.options.find(option => option.isActive) ?? control.options[0]
-  const inactiveOption = control.options.find(option => !option.isActive) ?? control.options[1]
-  const isActive = activeOption?.label === 'On'
+  const onOption = control.options.find(option => option.label === 'On') ?? control.options[0]
+  const offOption = control.options.find(option => option.label === 'Off') ?? control.options[1]
+  const isActive = Boolean(onOption?.isActive)
+  const nextOption = isActive ? offOption : onOption
 
   return (
     <div className="page-function-zone-switch-group">
       <span className="page-function-zone-label">{control.label}</span>
-      <button
-        type="button"
-        aria-label={`${control.label}: ${activeOption?.label ?? 'Off'}`}
-        aria-pressed="true"
+      <a
+        href={nextOption?.href ?? '#'}
+        role="switch"
+        aria-label={`${control.label}: ${isActive ? 'On' : 'Off'}`}
+        aria-checked={isActive}
+        data-next-href={nextOption?.href ?? ''}
         className={
           isActive
             ? 'page-function-zone-switch page-function-zone-switch-active'
             : 'page-function-zone-switch'
         }
-        onClick={() => {
-          if (inactiveOption) {
-            onNavigate(inactiveOption.href)
+        onClick={event => {
+          if (nextOption) {
+            event.preventDefault()
+            onNavigate(nextOption.href)
           }
         }}
       >
@@ -655,7 +659,7 @@ function SwitchToggleGroup({
           </span>
           <span className="page-function-zone-switch-thumb" aria-hidden="true" />
         </span>
-      </button>
+      </a>
     </div>
   )
 }
