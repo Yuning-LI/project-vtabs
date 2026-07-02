@@ -26,6 +26,7 @@ import type {
 } from '../SongPageFunctionZone'
 import type { PublicRuntimeControlPayload } from './PublicRuntimeInteractiveShell'
 import type { PublicRuntimeHostMode } from '@/lib/runtime-core/publicRuntimeHostMode'
+import { buildRuntimePackageQueryString } from './runtimeControlOwnership'
 import { normalizeExplicitShowGraph } from './usePublicRuntimeControls'
 
 type RuntimeFingeringSet = Array<{
@@ -178,16 +179,12 @@ export function useRuntimeDisplaySettings({
   )
 
   const runtimeQueryString = useMemo(() => {
-    const next = new URLSearchParams()
-    next.set('runtime_text_mode', 'english')
-    next.set('runtime_visual_theme', normalizedQueryState.runtimeVisualTheme ?? 'classic')
-    if (normalizedQueryState.showNoteRange) {
-      next.set('show_note_range', normalizedQueryState.showNoteRange)
-    }
-    if (shouldEnablePlaybackRuntimeFeature) {
-      next.append('public_feature', 'playback')
-    }
-    return next.toString()
+    return buildRuntimePackageQueryString({
+      publicFeatures: shouldEnablePlaybackRuntimeFeature ? ['playback'] : [],
+      runtimeVisualTheme: normalizedQueryState.runtimeVisualTheme,
+      showNoteRange: normalizedQueryState.showNoteRange,
+      textMode: 'english'
+    })
   }, [
     normalizedQueryState,
     shouldEnablePlaybackRuntimeFeature
