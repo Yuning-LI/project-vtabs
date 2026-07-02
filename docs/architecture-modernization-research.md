@@ -1009,6 +1009,7 @@ Runtime Interaction Ownership Upgrade
 | D | 基本完成 | Layout / measure_layout、fingering_index、instrument、note_label_mode 已改成 runtime display command；同页操作不再 fetch package / remount container。`show_note_range` 暂无公开主控入口，`practice_tool` 归入阶段 E | 后续只在发现公开入口或回归时补充 |
 | E | 基本完成 | E0 审计完成；Metronome 已完成 shell UI 与自有计时/声音收口；Listen 面板、播放设置、Play from note 已迁到 React shell；首次 Listen 不再追加 `public_feature=playback`，不再触发 runtime package remount | 人工验收 E2 后可作为阶段性上线点；E3 自有 playback timeline/audio 进入后续专项 |
 | F | 待做 | 与 native / 新数据模型衔接未开始 | 完成后记录 adapter 接口与复用方式 |
+| G | 待做 | 三类状态归属和 command 路由还缺最后一轮制度化收口 | 本轮优先完成 G1-G4，E3 / native renderer 前不强行重写播放内核 |
 
 #### 9.5.1 阶段 A：加载与状态基线收口
 
@@ -1572,6 +1573,189 @@ Public Song Shell
 | renderer 可替换 | shell 不直接依赖 runtime DOM 细节 |
 | native 可复用 | native preview 能复用功能区状态模型 |
 | fallback 清楚 | 不支持 native 的歌能显式走 authorized runtime |
+
+#### 9.5.7 阶段 G：三类状态归属与去补丁化收尾
+
+阶段 A-E 已经把最明显的 iframe-era 补丁收掉：轻量显示项、中等显示项、Metronome、Listen 面板和首次 Listen package remount 都已迁出“改一个功能就重建 container”的旧路径。
+
+阶段 G 的目标不是继续扩大功能，而是把已经迁出来的控制逻辑制度化，避免后续继续出现：
+
+```text
+一个按钮同时改 URL、React state、runtime DOM、runtime package
+  -> 某个状态回写覆盖另一个状态
+  -> URL 闪一下又消失 / container 又刷新 / 播放状态被误恢复
+```
+
+阶段 G 的判断标准：
+
+- 每个公开控件只能属于一个主 owner。
+- 非 owner 只能接收明确事件或 command，不能偷偷反向改状态。
+- 是否允许请求 `/api/kuailepu-runtime/...` 必须可解释、可验证。
+- 旧 runtime DOM / modal / global object 只作为 fallback 或执行层，不再做公开 UI 的事实来源。
+
+##### G0 当前控制归属表
+
+| 控制 / 状态 | 当前 owner | 允许的副作用 | 不允许的副作用 | 当前判断 |
+|-------------|------------|--------------|----------------|----------|
+| More Tools 展开 / 收起 | React shell / `SongPageFunctionZone` | 只改本地 UI state | 不改 runtime、不中断播放、不触发 package fetch | 已基本符合 |
+| 独立 Metronome 面板 | React shell / `useRuntimeMetronomeControls` | URL 可保留 `practice_tool=metronome` 用于刷新恢复；WebAudio tick/click | 不依赖旧 `#metronome-modal`，不请求 runtime package | 已基本符合 |
+| Playback 面板开闭和按钮状态 | React shell / `useRuntimePlaybackControls` + `usePublicRuntimePlayback` | 向 runtime bridge 发 playback command；读取 runtime status message | 不让旧 `#play-modal` 可见；不因打开面板重挂 container | 已基本符合 |
+| Playback 设置项 | React shell / `RuntimePlaybackShellSettings` | 通过 `vtabs-runtime-playback-setting` 静默同步旧执行层 select/storage | 不触发旧 change 监听导致 redraw；不写 URL | 已基本符合 |
+| 选中音符 / Play from note | React shell 接收 runtime bridge 上报 | runtime bridge 可拦截 `.note` 点击并上报 line/column | 不弹快乐谱旧菜单；不改 package | 已基本符合 |
+| Zoom / Layout / Lyrics / Measure Numbers / Fingering Chart / Diagram Direction | React shell intent + runtime display command | URL 可分享；`vtabs-runtime-display-setting` 局部 redraw | 不重取 runtime package；不重挂 container | 已基本符合 |
+| Instrument / Fingering / Note Labels | React shell intent + runtime display command | URL 可分享；同步 instrument、fingering、letterTrackScale 后 redraw | 不把同页切换升级成 package remount | 已基本符合，需补集中回归脚本 |
+| runtime package request | `useRuntimePackageRequest` | 只在 song/runtimeQueryString 中真正属于 package 的字段变化时请求 | 不被 UI 面板状态、播放设置、轻量显示项触发 | 已大幅收口，需补 reason/debug 记录 |
+| ContainerRuntimeHost lifecycle | `useRuntimeHostSession` + runtime-host modules | ready、measurement、controller、dispose cleanup | 不直接拥有业务控件状态 | 已基本符合 |
+| 旧 playback / metronome modal | runtime bridge fallback / hidden execution layer | 旧播放器执行、旧状态消息、fallback | 不做公开可见 UI；不覆盖 React shell 状态 | 仍需加注释和测试保护 |
+
+##### G1 控制状态归属常量化
+
+目标：把上表从文档变成代码中的稳定边界。
+
+建议新增或整理一个小模块，例如：
+
+```text
+src/components/song/public-runtime-shell/runtimeControlOwnership.ts
+```
+
+该模块只放纯数据和类型，不放 React state：
+
+```text
+shellOwnedControls:
+  - more-tools
+  - playback-panel
+  - playback-settings
+  - metronome-panel
+
+runtimeCommandControls:
+  - sheet_scale
+  - measure_layout
+  - show_lyric
+  - show_measure_num
+  - show_graph
+  - instrument
+  - fingering_index
+  - note_label_mode
+
+packageRemountControls:
+  - songId
+  - runtime_text_mode initial server mode
+  - runtime asset/profile diagnostics override
+```
+
+落地动作：
+
+| 步骤 | 文件 | 内容 | 验收 |
+|------|------|------|------|
+| G1.1 | `runtimeControlOwnership.ts` | 定义三类 owner 和允许的 query/runtime 字段 | `npm run typecheck` |
+| G1.2 | `useRuntimeDisplaySettings.ts` | 生成 selects/toggles 时引用 owner 分类，避免新增控件默认走 remount | 切 More Tools 不新增 runtime API 请求 |
+| G1.3 | `useRuntimePackageRequest.ts` | package query 只接受 package owner 字段 | 轻量/中等/播放操作均不触发 package fetch |
+
+##### G2 统一 shell command router
+
+目标：现在 display command、playback command、metronome local state 已经分开，但调用点还散在多个 hook 里。G2 不改变行为，只把“发给 runtime 的命令”集中到一层 router，方便统一做日志、防抖、fallback 和错误处理。
+
+建议形态：
+
+```text
+useRuntimeShellCommandRouter({
+  songId,
+  runtimeHostControllerRef,
+  shouldUseContainerRuntimeHost
+})
+
+router.dispatchDisplaySettings(settings)
+router.dispatchPlaybackAction(action)
+router.dispatchPlaybackSettings(settings)
+router.dispatchLegacyFallback(command)
+```
+
+约束：
+
+- router 只负责发 command，不拥有 UI state。
+- router 优先走 `PublicRuntimeHostController.dispatchCommand()`。
+- 只有 controller 不可用时才走 `dispatchContainerRuntimeCommand()` fallback。
+- 每个 command 可在开发环境记录 `reason`，用于判断是否误触发 package fetch。
+
+验收：
+
+| 验收项 | 标准 |
+|--------|------|
+| 功能无变化 | display、playback、play from note 行为和当前一致 |
+| 路由集中 | 新增 shell command 不再直接散落调用 `dispatchContainerRuntimeCommand()` |
+| 无误刷新 | 调整 8 个以上公开控件，不新增 `/api/kuailepu-runtime` 请求 |
+| fallback 可见 | controller 不可用时有明确 fallback 记录，而不是静默失败 |
+
+##### G3 package fetch reason 与回归脚本
+
+目标：让“这个操作是否触发 package request”变成可自动验收的事实，而不是每次人工看 Network。
+
+建议实现：
+
+| 步骤 | 内容 | 说明 |
+|------|------|------|
+| G3.1 | `useRuntimePackageRequest` 开发环境记录 fetch reason | 例如 `song-change`、`initial-load`、`asset-profile-override` |
+| G3.2 | Playwright-extra 增加 runtime request watcher 脚本 | 覆盖 Happy Birthday、Auld Lang Syne、有歌词/无歌词、不同乐器 |
+| G3.3 | 验收脚本记录操作矩阵 | Listen、Start、Play from note、Metronome、Zoom、Layout、Lyrics、Measure Numbers、Fingering Chart、Instrument、Fingering、Note Labels |
+
+验收矩阵：
+
+| 操作 | 允许 runtime API 请求吗 | 允许 container remount 吗 | 备注 |
+|------|---------------------|----------------------|------|
+| 首屏打开 song | 允许 1 次 | 允许 1 次 | 初始 package |
+| 切 song slug | 允许 | 允许 | 真正换歌 |
+| Listen / Start / Pause / Continue / Restart | 不允许 | 不允许 | 已完成 E2，G3 防回归 |
+| Play from note | 不允许 | 不允许 | 只发 playback action |
+| Metronome On / Off / Start / Stop | 不允许 | 不允许 | React shell 自有节拍器 |
+| Zoom / Layout / Lyrics / Measure Numbers / Fingering Chart | 不允许 | 不允许 | display command |
+| Instrument / Fingering / Note Labels | 不允许 | 不允许 | 当前已降级为 display command，需批量抽样 |
+| 显式 runtime asset profile override | 允许 | 允许 | 诊断 / fallback |
+
+##### G4 清理旧 fallback 的可见性和注释
+
+目标：不急着删除旧 runtime fallback，但要让它不再像主路径一样“到处可见”。
+
+可做项：
+
+| 位置 | 收口动作 | 保留原因 |
+|------|----------|----------|
+| `RuntimeStyleInjector.tsx` 里旧 playback/metronome modal CSS | 注释标清：只用于 hidden execution layer / fallback | 旧 `MidiPlayer` 仍是底层执行层 |
+| playback bridge 的旧 modal 操作 | 把“可见 UI 改造”和“隐藏执行层 command 映射”注释分开 | 避免后续误把旧 modal 当 UI 修 |
+| metronome bridge | 标记公开默认已不用旧 Metronome，仅保留 runtime fallback/status contract | 旧模板诊断路径仍可能用到 |
+| runtime docs | 在 module ownership 文档和本节互链 | 新任务先看 owner，不再猜 |
+
+验收：
+
+| 验收项 | 标准 |
+|--------|------|
+| 旧 modal 不可见 | Listen / Metronome 正常使用时，用户只看到 React shell UI |
+| 注释不误导 | 文档和代码注释不再说“把面板放进 container 作为主 UI” |
+| fallback 未删除 | 显式 full-template / diagnostics 路径仍可调试 |
+
+##### G5 暂不建议现在做完的边界
+
+这些不是“不做”，而是不适合混在当前去补丁化收尾里做。
+
+| 项目 | 为什么暂缓 | 何时再做 |
+|------|------------|----------|
+| E3 自有 playback timeline/audio | 会触碰播放 timing、soundfont、highlight、loop、from-note，是核心行为风险 | native renderer / 新乐器大指法图需要统一 timeline 时启动专项 |
+| 删除旧 `MidiPlayer` / 旧 playback modal | 旧播放器仍是当前可靠执行层 | 自有 timeline/audio 通过抽样歌验证后再删 |
+| 完全去掉 `ContainerRuntimeHost` | 当前谱面 SVG 仍由授权 runtime `Song.draw()` / `hc.parse` 生成 | OriginalScore / InstrumentEdition / native renderer 主工程开始后逐步 fallback 化 |
+| 重做 loading 视觉 | 状态主语还没完全统一；现在做容易再次包一层复杂外壳 | G1-G3 后确认只剩初始 sheet loading / playback loading 两类再做 |
+| 大规模清理 runtime bridge | bridge 仍承担 display redraw、letterTrack、playback execution adapter | 先做 command router 和回归脚本，减少误删风险 |
+
+##### G6 建议执行顺序
+
+| 顺序 | 阶段 | 预计改动 | 风险 | 是否适合现在做 |
+|------|------|----------|------|----------------|
+| 1 | G1 控制状态归属常量化 | 小模块 + display/package 引用 | 低 | 适合 |
+| 2 | G2 shell command router | hook 收口，不改 command payload | 中低 | 适合 |
+| 3 | G3 package fetch reason + 回归脚本 | 开发调试和 Playwright-extra 脚本 | 低 | 适合 |
+| 4 | G4 fallback 注释和旧 modal 可见性审计 | 注释 / CSS guard / bridge 注释 | 低 | 适合 |
+| 5 | loading 语义再收敛 | UI 状态和文案 | 中 | 等 G1-G4 后做 |
+| 6 | E3 自有播放内核 | timeline/audio/highlight | 高 | 暂不并入当前收尾 |
+
+阶段 G 完成后，本轮去补丁化可以认为“现阶段能安全做的已经收完”：公开控件有明确 owner，runtime package fetch 可追踪，旧 runtime modal 只作为 fallback / 执行层，下一步再进入 native renderer 或 E3 播放内核专项。
 
 ## 10. 复杂乐器的目标体验
 
