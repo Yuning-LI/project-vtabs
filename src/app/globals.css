@@ -1101,7 +1101,7 @@
 
 .public-runtime-playback-field span {
   overflow: hidden;
-  color: #6b5440;
+  color: #4b3929;
   font-size: 0.74rem;
   font-weight: 850;
   line-height: 1.15;
@@ -1109,7 +1109,7 @@
 }
 
 .public-runtime-playback-field select {
-  width: 4.45rem;
+  width: min(8.1rem, 62%);
   min-height: 1.85rem;
   flex: 0 0 auto;
   appearance: none;
@@ -1128,9 +1128,9 @@
     0.34rem 0.34rem,
     0.34rem 0.34rem,
     100% 100%;
-  color: #2f261f;
+  color: #4b3929;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 850;
   padding: 0.36rem 1.65rem 0.36rem 0.58rem;
 }
 
