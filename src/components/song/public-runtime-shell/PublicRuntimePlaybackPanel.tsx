@@ -189,8 +189,8 @@ export function PublicRuntimePlaybackPanel({
         </div>
       ) : null}
 
-      <div className="public-runtime-playback-select-settings">
-        <label className="public-runtime-playback-field">
+      <div className="public-runtime-playback-settings-grid">
+        <label className="public-runtime-playback-field public-runtime-playback-setting-tile">
           <span>Tempo</span>
           <select
             value={settings.tempo}
@@ -204,7 +204,7 @@ export function PublicRuntimePlaybackPanel({
           </select>
         </label>
 
-        <label className="public-runtime-playback-field">
+        <label className="public-runtime-playback-field public-runtime-playback-setting-tile">
           <span>Transpose</span>
           <select
             value={settings.transpose}
@@ -217,9 +217,7 @@ export function PublicRuntimePlaybackPanel({
             ))}
           </select>
         </label>
-      </div>
 
-      <div className="public-runtime-playback-toggle-grid">
         {binarySettings.map(setting => (
           <PlaybackToggle
             key={setting.key}
