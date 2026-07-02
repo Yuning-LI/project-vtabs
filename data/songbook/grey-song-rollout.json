@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-07-01",
+  "updatedOn": "2026-07-02",
   "notes": "Internal-only tracker for the grey-song rollout lane. This file improves visibility into imported grey songs, but it is not the public truth layer.",
   "entries": [
     {
@@ -3651,6 +3651,106 @@
       "group": "song",
       "addedOn": "2026-07-01",
       "sourceUrl": "https://www.kuaiyuepu.com/jianpu/CC0up1wGO.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "lemon",
+      "title": "Lemon",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/OlOjf1E6R.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "la-valse-d-amelie",
+      "title": "La Valse D'Amelie",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/IVAof1gj5.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "my-all",
+      "title": "My All",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/i6IXe1na0.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "travelers",
+      "title": "Travelers",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/AiNXp1RXN.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "the-show",
+      "title": "The Show",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/s5vyc15lE.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "the-end-of-august",
+      "title": "The End of August",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/w6xPn1V2Q.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "time-goes-by",
+      "title": "Time Goes By",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/sIZRn1M4m.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "we-are-the-world",
+      "title": "We Are The World",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/1EETk1wQD.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "when-you-believe",
+      "title": "When You Believe",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/lyP5f18tn.html",
+      "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "wherever-you-are",
+      "title": "Wherever you are",
+      "status": "live",
+      "batch": "stock-2026-07-02-01",
+      "group": "song",
+      "addedOn": "2026-07-02",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/xx8br1dO0.html",
       "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
     }
   ]

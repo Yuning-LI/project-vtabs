@@ -1,0 +1,66 @@
+{
+  "id": "time-goes-by",
+  "slug": "time-goes-by",
+  "title": "Time Goes By",
+  "description": "Time Goes By melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer. Source composer field: 作五十岚充.",
+  "published": true,
+  "alignedLyrics": [
+    "Wow wow wow wow wow wow",
+    "向 前 走 _ 别 回 头 _ 走 到 路 口 _ 给 自 己 _ 一 个 宽 _ 松 的 理 由 _ 离 开 吧",
+    "_ 算 了 吧 _ 你 还 拥 有 _ 让 自 己 _ 追 忆 最 _ 初 的 邂 逅 _",
+    "冰 冷 的 气 息 里 _ 多 想 提 起 勇 气 去 寻 找 沉 默 的 没 有 回 应 _ 想 回 避",
+    "的 话 语 _ 却 回 响 在 耳 际 _ 我 可 以 如 果 能 转 身 离 去 _",
+    "我 们 的 心 已 _ 经 改 变 了 _ 季 节 爱 过 恨 过 哭 _ 过 笑 过 的 _ 一 切 _ 最 后",
+    "的 祝 福 _ 送 给 我 们 _ 曾 经 寻 找 的 _ 爱 情 Time goes",
+    "by",
+    "bye 错 过",
+    "的 就 算 _ 是 路 过 吧 _ 难 道 谁 会 珍 _ 惜 吗 _ 错 过 的 我 也 _ 会 珍 惜 的 _ 一 切 都 是",
+    "值 _ 得 的 因 为 爱 _ _ _ _ _ _ _ _ _ _ 我",
+    "们",
+    "已 经 离 _ 开 曾 经 的 _ 世 界 爱 过 恨 过 哭 _ 过 笑 过 的 _ 一 切 _ 最 后 的 祝",
+    "福 _ 送 给 我 们 _ 已 经 逝 去 的 _ 爱 情 Time goes by Time",
+    "goes",
+    "by Time goes by Say goodbye _ _",
+    "_"
+  ],
+  "extraLyrics": [
+    "_ _ _ _ _ _ 微 笑 着 _ 挥 挥 手 _ 说 不 出 口 _ 我 已 经 _ 忘 记 相 _ 拥 的 感 受 _ 失 去 爱 _ 没 有 人 _ 能 够 停 留 _ 是 现 在 _ 或 是 从 _ 前 和 以 后",
+    "_ _ _ _ _ _ 我 走 了 _ 回 来 了 _ 在 挣 脱 着 _ 闭 上 眼 _ 已 经 无 _ 话 可 说 了 _ 拥 抱 着 _ 亲 吻 着 _ 还 争 吵 着 _ 回 忆 里 _ 是 什 么 _ 正 在 撕 扯"
+  ],
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/sIZRn1M4m.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song sIZRn1M4m on 2026-06-21."
+  },
+  "meta": {
+    "key": "1 = bG",
+    "tempo": 100,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-06-21",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 66,
+  "notation": [
+    "1' - - - - - - - 7 - - - - - - - | 6 - - - - - - - - - - - - - - - | 1' - - - - - - - 7 - - - - - - - | 6 - - - - - - -",
+    "0 0 0 0 3 - 5 6 | 6 - - - 3 - 5 6 6 - 6 - 5 - 6 3 | 3 - - - - - - - 0 0 0 0 3 - 5 6 | 6 - - - 6 - 1' 2' 2' - 1' - 7 - 6 5 | 5 - - - - - - - 0 0 0 0 3 - 5 6 |",
+    "6 - - - 3 - 5 6 6 - 6 - 5 - 6 3 | 3 - - - - - - - 0 0 0 0 3 - 5 6 | 6 - - - 6 - 1' 2' 2' - 1' - 7 - 6 6 | 6 - - - - - - - 0 0 0 0 0 0 0 0 |",
+    "0 0 6 - 3' - 1' - | 2' - 3' 6 6 - - - - - 6 - 3' - 1' - | 2' - 3' - 5 - - - - - - - 0 0 6 7 | 1' - - - 1' - 2' - 7 - 6 - 5 - 6 6 | 6 - - - - - - - 0 0 6 - 3' - 1' - |",
+    "2' - 3' 6 6 - - - - - 6 - 3' - 1' - | 2' - 3' 5 5 - - - - - - - 0 0 6 7 | 1' - - - 1' - 2' - 7 - 6 - 5 - 6 7 | 7 - - - - - - - |",
+    "0 0 0 0 3' - 2' - | 1' - 1' 1' 1' - 6 - 2' - 2' 2' 2' - 3' - | 3' - - - - - - - 0 0 0 0 3' - 2' - | 1' - 1' 1' 1' - 1' - 7 - 6 6 6 5 - 5 | 5 - - - - - - - - - - - 3' - 2' - |",
+    "1' - 1' 1' 1' - 6 - 2' - 2' 2' 2' - 1' 2' | 3' - 2' 2' 2' - 1' - 1' - - - - - - - | 1' - - - - - - - 7 - - - - - - - |",
+    "6 - - - - - - - - - - - - - - - |",
+    "6 - - - 7 - - - 6 - - - - - - - - - - -",
+    "0 0 6, 7, | 1 - 1 1 1 - 6, - 2 - 2 2 2 - 1 2 | 3 - 4 3 3 2 1 - 1 - - - 0 0 6, 7, | 1 - 1 1 1 - 6, - 2 - 2 2 2 - 1 2 |",
+    "3 - 4 3 3 2 1 - 0 0 1 - 2 - 2 - | 2 - - - - - - - - - - - #2 - n2 #2 | #2 - - - - - - - - - - - 2 - n2 #2 | 4 - - - - - - - - - - - - - - - |",
+    "5 - - - - - - -",
+    "0 0 0 0 3' - 2' - | 1' - 1' 1' 1' - 6 - 2' - 2' 2' 2' - 3' - | 3' - - - - - - - 0 0 0 0 3' - 2' - | 1' - 1' 1' 1' - 1' - 7 - 6 6 6 5 - 5 | 5 - - - - - - - - - - - 3' - 2' - |",
+    "1' - 1' 1' 1' - 6 - 2' - 2' 2' 2' - 1' 2' | 3' - 2' 2' 2' - 1' - 1' - - - - - - - | 1' - - - - - - - 7 - - - - - - - |",
+    "6 - - - - - - - - - - - - - - - | |",
+    "1' - - - - - - - 7 - - - - - - - | 6 - - - - - - - - - - - - - - - | 1' - - - - - - - 7 - - - - - - - | 6 - - - 7 - - - 6 - - - - - - - - - - - - - - - |",
+    "1' - - - - - - - 0 0 0 0 0 0 0 0 | | |"
+  ]
+}
