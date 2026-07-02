@@ -17,7 +17,6 @@ import {
   getBrowserDocument,
   getBrowserWindow
 } from '@/lib/runtime-core/client/browserEnvironment'
-import { dispatchContainerRuntimeCommand } from '../runtime-host/containerRuntimeTransport'
 import {
   subscribeToPublicRuntimeHostMessages,
   type PublicRuntimeHostController
@@ -78,7 +77,6 @@ type UseRuntimePlaybackControlsInput = {
   songId: string
   activeInstrumentId: string
   noteLabelMode: string
-  shouldUseContainerRuntimeHost: boolean
   defaultBpm?: string | number | null
   isPlaybackFeatureEnabled: boolean
   setIsPlaybackFeatureEnabled: (enabled: boolean) => void
@@ -93,6 +91,7 @@ type UseRuntimePlaybackControlsInput = {
   playbackActivationPendingRef: React.MutableRefObject<boolean>
   pendingPlaybackCommandTimeoutRef: React.MutableRefObject<number | null>
   runtimeHostControllerRef: React.MutableRefObject<PublicRuntimeHostController | null>
+  dispatchRuntimeCommand: (message: PublicRuntimeHostCommandMessage) => boolean
   resolvePlaybackActivationGuard: () => void
   startPlaybackActivationGuard: () => void
   recordRuntimeHostMonitorEvent: (
@@ -105,7 +104,6 @@ export function useRuntimePlaybackControls({
   songId,
   activeInstrumentId,
   noteLabelMode,
-  shouldUseContainerRuntimeHost,
   defaultBpm,
   isPlaybackFeatureEnabled,
   setIsPlaybackFeatureEnabled,
@@ -120,6 +118,7 @@ export function useRuntimePlaybackControls({
   playbackActivationPendingRef,
   pendingPlaybackCommandTimeoutRef,
   runtimeHostControllerRef,
+  dispatchRuntimeCommand,
   resolvePlaybackActivationGuard,
   startPlaybackActivationGuard,
   recordRuntimeHostMonitorEvent
@@ -240,18 +239,9 @@ export function useRuntimePlaybackControls({
             : {})
         } as PublicRuntimeHostCommandMessage
       }
-      const runtimeHost = runtimeHostControllerRef.current
-      if (runtimeHost?.dispatchCommand(message)) {
-        return true
-      }
-
-      if (shouldUseContainerRuntimeHost) {
-        return dispatchContainerRuntimeCommand(message)
-      }
-
-      return false
+      return dispatchRuntimeCommand(message)
     },
-    [runtimeHostControllerRef, shouldUseContainerRuntimeHost, songId]
+    [dispatchRuntimeCommand, songId]
   )
 
   const syncPlaybackSettings = useCallback(

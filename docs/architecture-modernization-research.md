@@ -1686,6 +1686,14 @@ router.dispatchLegacyFallback(command)
 | 无误刷新 | 调整 8 个以上公开控件，不新增 `/api/kuailepu-runtime` 请求 |
 | fallback 可见 | controller 不可用时有明确 fallback 记录，而不是静默失败 |
 
+当前落地状态：
+
+- 已新增 `useRuntimeShellCommandRouter`，把 public shell 发往 runtime host 的 command 出口集中到一处。
+- `useRuntimeDisplaySettingCommands` 已改为通过 router 发送 display setting command，不再直接依赖 container transport。
+- `useRuntimePlaybackControls` 已改为通过 router 发送 playback command，旧 runtime host target containment 判断仍保留在播放关闭事件里。
+- 本步保持 command payload、URL 行为、播放/显示行为不变；fallback 记录和更细 reason 暂留给 G3/G4。
+- 已用 `npm run typecheck -- --pretty false`、`git diff --check` 和本地 Playwright-extra 轻量验收确认：Listen 面板可打开，More Tools 的 Metronome 可打开，操作后没有新增 `/api/kuailepu-runtime` 请求。
+
 ##### G3 package fetch reason 与回归脚本
 
 目标：让“这个操作是否触发 package request”变成可自动验收的事实，而不是每次人工看 Network。

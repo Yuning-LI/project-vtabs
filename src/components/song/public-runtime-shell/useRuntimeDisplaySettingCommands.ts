@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect } from 'react'
 import { PUBLIC_RUNTIME_DISPLAY_SETTING_MESSAGE } from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
-import { dispatchContainerRuntimeCommand } from '../runtime-host/containerRuntimeTransport'
-import type { PublicRuntimeHostController } from '../PublicRuntimeHostController'
+import type { PublicRuntimeHostCommandMessage } from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
 
 type UseRuntimeDisplaySettingCommandsInput = {
   songId: string
@@ -25,7 +24,7 @@ type UseRuntimeDisplaySettingCommandsInput = {
   showLyric: string | null | undefined
   showMeasureNum: string | null | undefined
   enabled: boolean
-  runtimeHostControllerRef: React.MutableRefObject<PublicRuntimeHostController | null>
+  dispatchRuntimeCommand: (message: PublicRuntimeHostCommandMessage) => boolean
 }
 
 export function useRuntimeDisplaySettingCommands({
@@ -41,14 +40,14 @@ export function useRuntimeDisplaySettingCommands({
   showLyric,
   showMeasureNum,
   enabled,
-  runtimeHostControllerRef
+  dispatchRuntimeCommand
 }: UseRuntimeDisplaySettingCommandsInput) {
   const applyRuntimeDisplaySettings = useCallback(() => {
     if (!enabled) {
       return false
     }
 
-    const message = {
+    const message: PublicRuntimeHostCommandMessage = {
       type: PUBLIC_RUNTIME_DISPLAY_SETTING_MESSAGE,
       songId,
       settings: {
@@ -65,11 +64,9 @@ export function useRuntimeDisplaySettingCommands({
       }
     }
 
-    return (
-      runtimeHostControllerRef.current?.dispatchCommand(message) ??
-      dispatchContainerRuntimeCommand(message)
-    )
+    return dispatchRuntimeCommand(message)
   }, [
+    dispatchRuntimeCommand,
     enabled,
     fingering,
     fingeringIndex,
@@ -77,7 +74,6 @@ export function useRuntimeDisplaySettingCommands({
     letterTrackScale,
     measureLayout,
     noteLabelMode,
-    runtimeHostControllerRef,
     sheetScale,
     showGraph,
     showLyric,

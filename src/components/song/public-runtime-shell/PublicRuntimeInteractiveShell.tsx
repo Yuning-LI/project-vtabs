@@ -36,6 +36,7 @@ import { useRuntimeDisplaySettings } from './useRuntimeDisplaySettings'
 import { useRuntimeSettingNavigation } from './useRuntimeSettingNavigation'
 import { useRuntimePlaybackControls } from './useRuntimePlaybackControls'
 import { useRuntimeDisplaySettingCommands } from './useRuntimeDisplaySettingCommands'
+import { useRuntimeShellCommandRouter } from './useRuntimeShellCommandRouter'
 import { useRuntimeMetronomeControls } from './useRuntimeMetronomeControls'
 import { PublicRuntimeMetronomePanel } from './PublicRuntimeMetronomePanel'
 import { PublicRuntimePlaybackPanel } from './PublicRuntimePlaybackPanel'
@@ -187,6 +188,10 @@ export default function PublicRuntimeInteractiveShell({
     ? PUBLIC_RUNTIME_CONTAINER_HOST_SIGNAL
     : runtimeHostMode
   const shouldEnablePlaybackRuntimeFeature = false
+  const { dispatchRuntimeCommand } = useRuntimeShellCommandRouter({
+    runtimeHostControllerRef,
+    shouldUseContainerRuntimeHost
+  })
   const recordRuntimeHostMonitorEvent = useCallback(
     (
       type: PublicRuntimeHostMonitorEvent['type'],
@@ -314,7 +319,7 @@ export default function PublicRuntimeInteractiveShell({
     showLyric: hasLyricToggle ? normalizedQueryState.showLyric ?? 'on' : null,
     showMeasureNum: normalizedQueryState.showMeasureNum ?? 'off',
     enabled: Boolean(activeContainerRuntimePackage),
-    runtimeHostControllerRef
+    dispatchRuntimeCommand
   })
   const metronome = useRuntimeMetronomeControls({
     defaultBpm: runtimeDefaultMetronomeBpm,
@@ -462,7 +467,6 @@ export default function PublicRuntimeInteractiveShell({
     songId,
     activeInstrumentId: activeInstrument.id,
     noteLabelMode,
-    shouldUseContainerRuntimeHost,
     defaultBpm: runtimeDefaultMetronomeBpm,
     isPlaybackFeatureEnabled,
     setIsPlaybackFeatureEnabled,
@@ -477,6 +481,7 @@ export default function PublicRuntimeInteractiveShell({
     playbackActivationPendingRef,
     pendingPlaybackCommandTimeoutRef,
     runtimeHostControllerRef,
+    dispatchRuntimeCommand,
     resolvePlaybackActivationGuard,
     startPlaybackActivationGuard,
     recordRuntimeHostMonitorEvent
