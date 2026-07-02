@@ -26,6 +26,27 @@ type RuntimePackageFetchEventDetails = Record<
   string | number | boolean | null
 >
 
+type RuntimePackageFetchReason =
+  | 'initial-client-load'
+  | 'package-key-change'
+  | 'package-query-change'
+
+type RuntimePackageDebugEvent = {
+  changedParams: string
+  changedParamsCount: number
+  queryStringLength: number
+  reason: RuntimePackageFetchReason
+  songId: string
+  status: 'start' | 'loaded' | 'error'
+  timestamp: number
+}
+
+declare global {
+  interface Window {
+    __PUBLIC_RUNTIME_PACKAGE_REQUESTS__?: RuntimePackageDebugEvent[]
+  }
+}
+
 type UseRuntimePackageRequestInput = {
   songId: string
   runtimeApiBasePath: string
@@ -56,6 +77,7 @@ export function useRuntimePackageRequest({
       errorMessage: null
     })
   const initialRuntimeQueryStringRef = useRef<string | null>(null)
+  const lastRuntimeQueryStringRef = useRef<string | null>(null)
   const runtimePackageKeyRef = useRef<string | null>(null)
 
   const activeContainerRuntimePackage = useMemo(
@@ -78,6 +100,7 @@ export function useRuntimePackageRequest({
   useEffect(() => {
     if (!shouldUseContainerRuntimeHost) {
       initialRuntimeQueryStringRef.current = null
+      lastRuntimeQueryStringRef.current = null
       runtimePackageKeyRef.current = null
       setRuntimePackageRequest({
         queryString: null,
@@ -89,9 +112,17 @@ export function useRuntimePackageRequest({
     }
 
     const packageKey = `${runtimeApiBasePath}:${songId}:container`
+    const previousPackageKey = runtimePackageKeyRef.current
+    const previousRuntimeQueryString = lastRuntimeQueryStringRef.current
+    let fetchReason: RuntimePackageFetchReason = 'package-query-change'
+
     if (runtimePackageKeyRef.current !== packageKey) {
+      fetchReason = previousPackageKey ? 'package-key-change' : 'initial-client-load'
       runtimePackageKeyRef.current = packageKey
       initialRuntimeQueryStringRef.current = hasServerContainerRuntimePackage
+        ? runtimeQueryString
+        : null
+      lastRuntimeQueryStringRef.current = hasServerContainerRuntimePackage
         ? runtimeQueryString
         : null
       setRuntimePackageRequest({
@@ -109,6 +140,7 @@ export function useRuntimePackageRequest({
       hasServerContainerRuntimePackage &&
       runtimeQueryString === initialRuntimeQueryStringRef.current
     ) {
+      lastRuntimeQueryStringRef.current = runtimeQueryString
       setRuntimePackageRequest({
         queryString: null,
         package: null,
@@ -123,7 +155,22 @@ export function useRuntimePackageRequest({
       basePath: runtimeApiBasePath,
       params: runtimeQueryString
     })
+    const fetchMetadata = buildRuntimePackageFetchMetadata({
+      previousRuntimeQueryString,
+      reason: fetchReason,
+      runtimeQueryString,
+      songId
+    })
+    lastRuntimeQueryStringRef.current = runtimeQueryString
+
+    recordRuntimePackageDebugEvent({
+      ...fetchMetadata,
+      status: 'start'
+    })
     recordRuntimePackageFetchEvent?.('runtime_package_fetch_start', {
+      changedParams: fetchMetadata.changedParams,
+      changedParamsCount: fetchMetadata.changedParamsCount,
+      reason: fetchMetadata.reason,
       queryStringLength: runtimeQueryString.length,
       hasPublicFeaturePlayback: runtimeQueryString.includes('public_feature=playback'),
       hasPublicFeatureMetronome: runtimeQueryString.includes('public_feature=metronome')
@@ -150,7 +197,14 @@ export function useRuntimePackageRequest({
           status: 'loaded',
           errorMessage: null
         })
+        recordRuntimePackageDebugEvent({
+          ...fetchMetadata,
+          status: 'loaded'
+        })
         recordRuntimePackageFetchEvent?.('runtime_package_fetch_end', {
+          changedParams: fetchMetadata.changedParams,
+          changedParamsCount: fetchMetadata.changedParamsCount,
+          reason: fetchMetadata.reason,
           status: 'loaded',
           queryStringLength: runtimeQueryString.length
         })
@@ -167,7 +221,14 @@ export function useRuntimePackageRequest({
           status: 'error',
           errorMessage
         })
+        recordRuntimePackageDebugEvent({
+          ...fetchMetadata,
+          status: 'error'
+        })
         recordRuntimePackageFetchEvent?.('runtime_package_fetch_end', {
+          changedParams: fetchMetadata.changedParams,
+          changedParamsCount: fetchMetadata.changedParamsCount,
+          reason: fetchMetadata.reason,
           status: 'error',
           errorMessageLength: errorMessage.length,
           queryStringLength: runtimeQueryString.length
@@ -191,6 +252,72 @@ export function useRuntimePackageRequest({
     activeContainerRuntimePackage,
     isRuntimePackageLoading
   }
+}
+
+function buildRuntimePackageFetchMetadata({
+  previousRuntimeQueryString,
+  reason,
+  runtimeQueryString,
+  songId
+}: {
+  previousRuntimeQueryString: string | null
+  reason: RuntimePackageFetchReason
+  runtimeQueryString: string
+  songId: string
+}): Omit<RuntimePackageDebugEvent, 'status' | 'timestamp'> {
+  const changedParams = getRuntimeQueryParamDiff(
+    previousRuntimeQueryString,
+    runtimeQueryString
+  )
+
+  return {
+    changedParams: changedParams.join(','),
+    changedParamsCount: changedParams.length,
+    queryStringLength: runtimeQueryString.length,
+    reason,
+    songId
+  }
+}
+
+function getRuntimeQueryParamDiff(previousQueryString: string | null, nextQueryString: string) {
+  const previousParams = readRuntimeQueryParamEntries(previousQueryString)
+  const nextParams = readRuntimeQueryParamEntries(nextQueryString)
+  const keys = new Set([...previousParams.keys(), ...nextParams.keys()])
+  const changedKeys: string[] = []
+
+  for (const key of keys) {
+    if (previousParams.get(key) !== nextParams.get(key)) {
+      changedKeys.push(key)
+    }
+  }
+
+  return changedKeys.sort()
+}
+
+function readRuntimeQueryParamEntries(queryString: string | null) {
+  const params = new URLSearchParams(queryString ?? '')
+  const entries = new Map<string, string>()
+  for (const key of Array.from(params.keys()).sort()) {
+    entries.set(key, params.getAll(key).sort().join('|'))
+  }
+  return entries
+}
+
+function recordRuntimePackageDebugEvent(
+  event: Omit<RuntimePackageDebugEvent, 'timestamp'>
+) {
+  const runtimeWindow = getBrowserWindow()
+  if (!runtimeWindow) {
+    return
+  }
+
+  runtimeWindow.__PUBLIC_RUNTIME_PACKAGE_REQUESTS__ = [
+    ...(runtimeWindow.__PUBLIC_RUNTIME_PACKAGE_REQUESTS__ ?? []).slice(-49),
+    {
+      ...event,
+      timestamp: Date.now()
+    }
+  ]
 }
 
 function resolveActiveContainerRuntimePackage({

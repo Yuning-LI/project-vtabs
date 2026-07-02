@@ -1698,13 +1698,28 @@ router.dispatchLegacyFallback(command)
 
 目标：让“这个操作是否触发 package request”变成可自动验收的事实，而不是每次人工看 Network。
 
-建议实现：
+当前落地状态：
 
 | 步骤 | 内容 | 说明 |
 |------|------|------|
-| G3.1 | `useRuntimePackageRequest` 开发环境记录 fetch reason | 例如 `song-change`、`initial-load`、`asset-profile-override` |
-| G3.2 | Playwright-extra 增加 runtime request watcher 脚本 | 覆盖 Happy Birthday、Auld Lang Syne、有歌词/无歌词、不同乐器 |
-| G3.3 | 验收脚本记录操作矩阵 | Listen、Start、Play from note、Metronome、Zoom、Layout、Lyrics、Measure Numbers、Fingering Chart、Instrument、Fingering、Note Labels |
+| G3.1 | `useRuntimePackageRequest` 记录 fetch reason | 已记录 `initial-client-load`、`package-key-change`、`package-query-change`，并记录 changed params、query 长度、状态 |
+| G3.2 | 浏览器调试数组 | 页面运行时会把最近 50 条 package request 事件写入 `window.__PUBLIC_RUNTIME_PACKAGE_REQUESTS__`，方便人工在 DevTools 中确认触发原因 |
+| G3.3 | Playwright-extra runtime request watcher 脚本 | 已新增 `npm run check:runtime-package-requests`，默认检查 `happy-birthday-to-you`，也可传 `--slug=<slug>` 扩展样例 |
+| G3.4 | 验收脚本记录操作矩阵 | 已覆盖 Listen、Metronome、Lyrics、Measure Numbers、Fingering Chart、Instrument、Fingering、Diagram Direction、Zoom、Layout、Note Labels |
+
+脚本用法：
+
+```bash
+npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3000 --slug=happy-birthday-to-you
+npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3000 --slug=happy-birthday-to-you --slug=auld-lang-syne-english
+```
+
+脚本判断标准：
+
+- 打开歌曲页时允许初始 runtime package 请求。
+- 进入页面后的 shell 操作不允许新增 `/api/kuailepu-runtime/...` 请求。
+- 缺少某个可选控件时标记 `skipped`，不把“该歌没有这个控件”误判成失败。
+- 如任一操作新增 package request，脚本退出码为 1，作为后续架构升级的回归闸门。
 
 验收矩阵：
 
