@@ -52,10 +52,7 @@ export const PLAYBACK_TRANSPOSE_OPTIONS = Array.from({ length: 25 }, (_, index) 
   const semitones = 12 - index
   return {
     value: String(semitones),
-    label:
-      semitones === 0
-        ? 'Off'
-        : `${semitones > 0 ? '+' : ''}${semitones} semitone${Math.abs(semitones) === 1 ? '' : 's'}`
+    label: semitones === 0 ? 'Off' : `${semitones > 0 ? '+' : ''}${semitones}`
   }
 })
 

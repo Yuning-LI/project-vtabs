@@ -1084,8 +1084,10 @@
 }
 
 .public-runtime-playback-field {
-  display: grid;
-  gap: 0.32rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.46rem;
   min-width: 0;
 }
 
@@ -1098,17 +1100,18 @@
 }
 
 .public-runtime-playback-field span {
+  overflow: hidden;
   color: #6b5440;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1.1;
-  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 850;
+  line-height: 1.15;
+  text-overflow: ellipsis;
 }
 
 .public-runtime-playback-field select {
-  width: 100%;
-  min-height: 1.9rem;
+  width: 4.45rem;
+  min-height: 1.85rem;
+  flex: 0 0 auto;
   appearance: none;
   border: 1px solid rgba(154, 126, 91, 0.24);
   border-radius: 999px;
@@ -1126,7 +1129,7 @@
     0.34rem 0.34rem,
     100% 100%;
   color: #2f261f;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   padding: 0.36rem 1.65rem 0.36rem 0.58rem;
 }

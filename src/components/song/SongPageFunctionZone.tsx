@@ -624,6 +624,7 @@ function SwitchToggleGroup({
   control: SongPageFunctionZoneToggleControl
   onNavigate: (href: string) => void
 }) {
+  const pointerToggleGuardUntilRef = useRef(0)
   const onOption = control.options.find(option => option.label === 'On') ?? control.options[0]
   const offOption = control.options.find(option => option.label === 'Off') ?? control.options[1]
   const isActive = Boolean(onOption?.isActive)
@@ -651,10 +652,15 @@ function SwitchToggleGroup({
         onPointerUp={event => {
           event.preventDefault()
           event.stopPropagation()
+          pointerToggleGuardUntilRef.current = Date.now() + 360
           activateNextOption()
         }}
         onClick={event => {
           event.preventDefault()
+          event.stopPropagation()
+          if (Date.now() < pointerToggleGuardUntilRef.current) {
+            return
+          }
           activateNextOption()
         }}
       >
