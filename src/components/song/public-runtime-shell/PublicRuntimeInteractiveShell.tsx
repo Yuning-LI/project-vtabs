@@ -604,7 +604,7 @@ export default function PublicRuntimeInteractiveShell({
           isVisible={isPlaybackPanelOpen}
           status={playbackStatus}
           loadingProgress={playbackLoadingProgress}
-          showLoadingProgress={playbackStatus === 'loading' && pendingPlaybackOpenRef.current}
+          showLoadingProgress={playbackStatus === 'loading'}
           selectedNote={playbackSelectedNote}
           settings={playbackSettings}
           tempoOptions={playbackTempoOptions}

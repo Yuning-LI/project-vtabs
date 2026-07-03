@@ -1,6 +1,15 @@
 'use client'
 
-import { ChevronDown, ChevronUp, LoaderCircle, PauseCircle, PlayCircle, SlidersHorizontal, Square } from 'lucide-react'
+import {
+  ChevronDown,
+  ChevronUp,
+  LoaderCircle,
+  PauseCircle,
+  PlayCircle,
+  SlidersHorizontal,
+  Square,
+  XCircle
+} from 'lucide-react'
 import type { PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -39,7 +48,7 @@ export type SongPageFunctionZoneActionControl = {
   label: string
   ariaLabel: string
   onClick: () => void
-  icon?: 'play' | 'pause' | 'stop' | 'loading'
+  icon?: 'play' | 'pause' | 'stop' | 'loading' | 'close'
   disabled?: boolean
 }
 
@@ -568,6 +577,8 @@ function ActionButton({
         className="page-function-zone-action-icon page-function-zone-action-icon-spinning"
         aria-hidden="true"
       />
+    ) : action.icon === 'close' ? (
+      <XCircle className="page-function-zone-action-icon" aria-hidden="true" />
     ) : (
       <PlayCircle className="page-function-zone-action-icon" aria-hidden="true" />
     )

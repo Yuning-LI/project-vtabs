@@ -163,14 +163,19 @@ export function PublicRuntimePlaybackPanel({
       aria-label="Playback controls"
       data-public-runtime-shell-playback="true"
     >
-      <div className="public-runtime-playback-header">
-        <div className="public-runtime-playback-title">
-          <Play className="public-runtime-playback-title-icon" aria-hidden="true" />
-          <div>
-            <h2>Playback</h2>
-            <p aria-live="polite">{statusText}</p>
-          </div>
+      {showLoadingProgress ? (
+        <div
+          className="public-runtime-playback-progress"
+          aria-label={`Playback loading ${loadingPercent} percent`}
+        >
+          <span style={{ width: `${loadingPercent}%` }} />
         </div>
+      ) : null}
+      <span className="public-runtime-playback-status-live" aria-live="polite">
+        {statusText}
+      </span>
+
+      <div className="public-runtime-playback-header">
         <div className="public-runtime-playback-header-actions">
           <button
             type="button"
@@ -222,15 +227,6 @@ export function PublicRuntimePlaybackPanel({
           <X aria-hidden="true" />
         </button>
       </div>
-
-      {showLoadingProgress ? (
-        <div
-          className="public-runtime-playback-progress"
-          aria-label={`Playback loading ${loadingPercent} percent`}
-        >
-          <span style={{ width: `${loadingPercent}%` }} />
-        </div>
-      ) : null}
 
       <div className="public-runtime-playback-settings-grid">
         <label className="public-runtime-playback-field public-runtime-playback-setting-tile public-runtime-playback-tempo-tile">

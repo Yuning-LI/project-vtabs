@@ -390,6 +390,13 @@ export function useRuntimePlaybackControls({
   ])
 
   const handlePlaybackAction = useCallback(() => {
+    if (isPlaybackPanelOpen) {
+      pendingPlaybackOpenRef.current = false
+      postPlaybackCommandMessage('close')
+      setIsPlaybackPanelOpen(false)
+      return
+    }
+
     if (playbackStatus === 'loading') {
       return
     }
@@ -402,6 +409,9 @@ export function useRuntimePlaybackControls({
 
     pendingPlaybackOpenRef.current = true
     setIsPlaybackPanelOpen(true)
+    if (!isPlaybackFeatureEnabled) {
+      setPlaybackStatus('loading')
+    }
     sendGaEvent('song_playback_open', {
       song_slug: songId,
       instrument_id: activeInstrumentId,
@@ -423,6 +433,7 @@ export function useRuntimePlaybackControls({
   }, [
     activeInstrumentId,
     isPlaybackFeatureEnabled,
+    isPlaybackPanelOpen,
     noteLabelMode,
     playbackSettings,
     playbackStatus,
@@ -446,7 +457,9 @@ export function useRuntimePlaybackControls({
     {
       id: 'listen',
       label:
-        playbackStatus === 'loading'
+        isPlaybackPanelOpen
+          ? 'Close'
+          : playbackStatus === 'loading'
           ? `Loading ${playbackLoadingPercent}%`
           : playbackStatus === 'paused'
             ? 'Playback'
@@ -454,7 +467,9 @@ export function useRuntimePlaybackControls({
               ? 'Playback'
               : 'Listen',
       ariaLabel:
-        playbackStatus === 'loading'
+        isPlaybackPanelOpen
+          ? 'Close playback controls'
+          : playbackStatus === 'loading'
           ? `Audio playback is loading, ${playbackLoadingPercent} percent`
           : playbackStatus === 'paused'
             ? 'Open playback controls'
@@ -462,10 +477,12 @@ export function useRuntimePlaybackControls({
               ? 'Open playback controls'
               : 'Open audio playback controls',
       icon:
-        playbackStatus === 'loading'
+        isPlaybackPanelOpen
+          ? 'close'
+          : playbackStatus === 'loading'
           ? 'loading'
           : 'play',
-      disabled: playbackStatus === 'loading',
+      disabled: playbackStatus === 'loading' && !isPlaybackPanelOpen,
       onClick: handlePlaybackAction
     }
   ]
