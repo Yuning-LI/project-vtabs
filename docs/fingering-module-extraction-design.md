@@ -351,6 +351,8 @@ runtime 完全不创建旧指法图
 
 ### F0：现状盘点
 
+Status: complete. Detailed inventory lives in `docs/fingering-runtime-patch-inventory.md`.
+
 目标：把当前所有指法图后处理点列清楚。
 
 范围：
@@ -372,8 +374,8 @@ runtime 完全不创建旧指法图
 
 产物：
 
-- 当前 runtime symbol id / geometry / instrument 对照表。
-- 每个乐器哪些逻辑能变成 visual spec，哪些逻辑还要暂留 adapter。
+- 当前 runtime symbol id / geometry / instrument 对照表：见 `docs/fingering-runtime-patch-inventory.md`。
+- 每个乐器哪些逻辑能变成 visual spec，哪些逻辑还要暂留 adapter：见 `docs/fingering-runtime-patch-inventory.md`。
 
 验收：
 

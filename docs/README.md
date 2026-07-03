@@ -10,6 +10,7 @@ This directory contains both current operating docs and historical migration rec
 | `handoff.md` | Current | Release state, current counts, and recent handoff notes |
 | `architecture-modernization-research.md` | Current planning doc | Ongoing architecture modernization, runtime-shell ownership, post-upgrade recap, fingering-first next-step decision, future data/native-renderer planning |
 | `fingering-module-extraction-design.md` | Current design doc | Fingering registry / renderer extraction before new woodwind instruments and native renderer |
+| `fingering-runtime-patch-inventory.md` | Current inventory | F0 map from existing runtime SVG fingering patches to future fingering module ownership |
 | `manual-runtime-qa-checklist.md` | Current checklist | Runtime, song-shell, host-container, print, and Pinterest QA |
 
 ## Runtime Architecture Docs
@@ -33,6 +34,7 @@ This directory contains both current operating docs and historical migration rec
 | `public-instrument-selection-rules.md` | Current | Public instrument fit, transposition, fingering recall, runtime fingering pruning |
 | `instrument-rollout-plan.md` | Current | Instrument expansion planning, fingering module extraction priority, new-instrument rollout order |
 | `fingering-module-extraction-design.md` | Current | Fingering module extraction phases, runtime symbol adapter, focus panel, new woodwind readiness |
+| `fingering-runtime-patch-inventory.md` | Current | Current SVG patch inventory and F1/F2 O12 pilot handoff |
 | `song-ingest-operator-runbook.md` | Current canonical playbook | Routine MusicXML/MXL candidate generation and operator steps |
 | `song-ingest-publication-playbook.md` | Current | Publication layer after a candidate is approved |
 | `song-ingest-input-spec.md` | Current | Accepted ingest inputs and source boundary |
