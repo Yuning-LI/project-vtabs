@@ -39,11 +39,28 @@ export type RuntimePlaybackShellSettings = {
   transpose: string
 }
 
+const PLAYBACK_TEMPO_LABELS: Record<number, string> = {
+  40: 'Grave',
+  46: 'Largo',
+  56: 'Adagio',
+  60: 'Larghetto',
+  66: 'Andante',
+  69: 'Andantino',
+  72: 'Andante',
+  88: 'Moderato',
+  108: 'Allegretto',
+  132: 'Allegro',
+  160: 'Vivace',
+  184: 'Presto',
+  208: 'Prestissimo'
+}
+
 export const PLAYBACK_TEMPO_OPTIONS = Array.from({ length: 281 }, (_, index) => {
   const bpm = index + 20
+  const tempoLabel = PLAYBACK_TEMPO_LABELS[bpm]
   return {
     value: String(bpm),
-    label: String(bpm)
+    label: tempoLabel ? `${bpm} ${tempoLabel}` : String(bpm)
   }
 })
 

@@ -1084,9 +1084,9 @@
 }
 
 .public-runtime-playback-field {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.9rem, 62%);
   align-items: center;
-  justify-content: space-between;
   gap: 0.46rem;
   min-width: 0;
 }
@@ -1109,9 +1109,9 @@
 }
 
 .public-runtime-playback-field select {
-  width: min(8.1rem, 62%);
+  width: 100%;
+  min-width: 0;
   min-height: 1.85rem;
-  flex: 0 0 auto;
   appearance: none;
   border: 1px solid rgba(154, 126, 91, 0.24);
   border-radius: 999px;
@@ -1132,6 +1132,20 @@
   font-size: 0.74rem;
   font-weight: 850;
   padding: 0.36rem 1.65rem 0.36rem 0.58rem;
+}
+
+.public-runtime-playback-tempo-tile {
+  grid-template-columns: minmax(3.2rem, 0.56fr) minmax(5.8rem, 1fr);
+}
+
+.public-runtime-playback-transpose-tile {
+  grid-template-columns: minmax(4.8rem, 1fr) minmax(4.4rem, 0.78fr);
+}
+
+.public-runtime-playback-transpose-tile > span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
 }
 
 .public-runtime-playback-toggle {

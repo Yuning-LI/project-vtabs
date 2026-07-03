@@ -190,7 +190,7 @@ export function PublicRuntimePlaybackPanel({
       ) : null}
 
       <div className="public-runtime-playback-settings-grid">
-        <label className="public-runtime-playback-field public-runtime-playback-setting-tile">
+        <label className="public-runtime-playback-field public-runtime-playback-setting-tile public-runtime-playback-tempo-tile">
           <span>Tempo</span>
           <select
             value={settings.tempo}
@@ -204,7 +204,7 @@ export function PublicRuntimePlaybackPanel({
           </select>
         </label>
 
-        <label className="public-runtime-playback-field public-runtime-playback-setting-tile">
+        <label className="public-runtime-playback-field public-runtime-playback-setting-tile public-runtime-playback-transpose-tile">
           <span>Transpose</span>
           <select
             value={settings.transpose}
