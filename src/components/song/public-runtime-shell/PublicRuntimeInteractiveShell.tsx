@@ -40,6 +40,7 @@ import { useRuntimeShellCommandRouter } from './useRuntimeShellCommandRouter'
 import { useRuntimeMetronomeControls } from './useRuntimeMetronomeControls'
 import { PublicRuntimeMetronomePanel } from './PublicRuntimeMetronomePanel'
 import { PublicRuntimePlaybackPanel } from './PublicRuntimePlaybackPanel'
+import { RuntimeLoadingCard } from '../runtime-host/RuntimeLoadingCard'
 
 declare global {
   interface Window {
@@ -621,15 +622,21 @@ function PublicRuntimePackageLoading({
   isLoading: boolean
   errorMessage: string | null
 }) {
+  const isError = Boolean(errorMessage)
+
   return (
     <div
-      className="page-warm-panel relative overflow-hidden px-6 py-8 text-sm font-semibold text-stone-700"
-      role={errorMessage ? 'alert' : 'status'}
-      aria-live="polite"
+      className="page-warm-panel relative flex min-h-[320px] items-center justify-center overflow-hidden px-6 py-8 text-center"
       data-public-runtime-package-loading={isLoading ? 'true' : undefined}
-      data-public-runtime-package-error={errorMessage ? 'true' : undefined}
+      data-runtime-loading={!isError && isLoading ? 'true' : undefined}
+      data-public-runtime-package-error={isError ? 'true' : undefined}
     >
-      {errorMessage ? `Sheet runtime failed to reload. ${errorMessage}` : 'Loading sheet...'}
+      <RuntimeLoadingCard
+        role={isError ? 'alert' : 'status'}
+        title={isError ? 'Sheet failed to load.' : 'Loading sheet...'}
+        description={errorMessage ?? 'Fingering chart is loading...'}
+        ariaLive={isError ? 'assertive' : 'polite'}
+      />
     </div>
   )
 }

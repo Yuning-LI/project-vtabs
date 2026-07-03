@@ -991,11 +991,11 @@ Runtime Interaction Ownership Upgrade
 - loading 的语义边界清楚
 - 视觉可以先不完全统一，等状态模型收口后再收边
 
-当前决策：
+当前决策更新：
 
-- 先回退掉本轮 loading 视觉统一尝试
-- 暂时允许外层 package loading 和内层 container loading 保持各自原样
-- 等阶段 A/B/C 推进后，再决定是否只保留一套 loading 状态和一套 loading 视觉
+- G1-G4 完成后，状态归属已足够清楚，可以收敛谱面 loading。
+- 外层 package loading 与内层 container loading 已复用同一个 `RuntimeLoadingCard`。
+- 播放面板内的 soundfont / playback progress loading 仍保留为播放状态，不并入谱面 loading。
 
 ### 9.5.0 执行台账
 
@@ -1003,13 +1003,13 @@ Runtime Interaction Ownership Upgrade
 
 | 阶段 | 状态 | 当前判定 | 文档更新动作 |
 |------|------|----------|--------------|
-| A | 暂停推进 | loading / fetch baseline 已记录；loading 视觉统一不再作为当前硬目标，等待 B/C/D 后自然收敛 | 后续只在状态模型收口后再更新 loading 策略 |
+| A | 基本完成 | loading / fetch baseline 已记录；外层 package loading 和内层 container loading 已统一使用同一套谱面 loading 卡片 | 后续只在发现闪烁或异常等待时局部修正 |
 | B | 基本完成 | shell 第一轮收口已完成：package request、host/session、display settings/selects/toggles、setting navigation、playback controls 已迁出 | 人工验收通过后进入阶段 C |
 | C | 基本完成 | Zoom / sheet scale、Measure Numbers、Lyrics、Fingering Chart、Diagram Direction 已改成 runtime display command，不再 fetch package / remount container | 人工验收通过后进入阶段 D |
 | D | 基本完成 | Layout / measure_layout、fingering_index、instrument、note_label_mode 已改成 runtime display command；同页操作不再 fetch package / remount container。`show_note_range` 暂无公开主控入口，`practice_tool` 归入阶段 E | 后续只在发现公开入口或回归时补充 |
 | E | 基本完成 | E0 审计完成；Metronome 已完成 shell UI 与自有计时/声音收口；Listen 面板、播放设置、Play from note 已迁到 React shell；首次 Listen 不再追加 `public_feature=playback`，不再触发 runtime package remount | 人工验收 E2 后可作为阶段性上线点；E3 自有 playback timeline/audio 进入后续专项 |
 | F | 待做 | 与 native / 新数据模型衔接未开始 | 完成后记录 adapter 接口与复用方式 |
-| G | 待做 | 三类状态归属和 command 路由还缺最后一轮制度化收口 | 本轮优先完成 G1-G4，E3 / native renderer 前不强行重写播放内核 |
+| G | 基本完成 | G1-G4 已完成：控制归属、command router、package fetch reason/回归脚本、旧 fallback 边界注释均已落地 | E3 / native renderer 前不强行重写播放内核 |
 
 #### 9.5.1 阶段 A：加载与状态基线收口
 
@@ -1032,8 +1032,8 @@ Runtime Interaction Ownership Upgrade
 | 首屏加载 | 不再先闪纯文字 `Loading sheet...` |
 | 控件操作 | 能明确知道哪个操作触发了 package fetch |
 | 回归 | 谱面默认加载、Listen、Metronome 不变 |
-| 视觉要求 | 这轮暂不追求两层 loading 同款；先按各自原样保留 |
-| 人工验收 | 打开 song 页时不再先闪孤立文字（外层 package loading 已恢复原始文字态） |
+| 视觉要求 | 外层 package loading 与内层 container loading 使用同一个 `RuntimeLoadingCard` |
+| 人工验收 | 打开 song 页时不再先闪孤立文字，谱面出现前只看到统一 loading 卡片 |
 | 人工验收 | 切换会触发 package fetch 的操作时，能在开发工具里看到对应 baseline 事件 |
 | 人工验收 | listen / metronome 行为不因为 baseline 记录而变慢或失真 |
 
@@ -1042,8 +1042,8 @@ Runtime Interaction Ownership Upgrade
 | 问题 | 当前判断 |
 |------|----------|
 | 架构升级完成后是否可以只剩一套状态 | 可以，而且应该。等 score intent、display settings、playback intent 收口后，loading 也会自然只剩一个主语义。 |
-| 是否现在就统一 loading | 不建议。现在统一只会把两个未完成状态模型包成一个更复杂的外壳。 |
-| 什么时候收敛 loading | 等阶段 B/C/D 至少推进到“轻量设置不重建 container、中等设置 redraw”之后再做。 |
+| 是否现在就统一 loading | 已完成首屏谱面 loading 视觉统一；不合并播放面板内部 loading。 |
+| 什么时候继续收敛 loading | 只有在后续发现等待闪烁、错误态文案或 native renderer fallback 切换体验不一致时再处理。 |
 
 #### 9.5.2 阶段 B：拆分 public shell 状态机
 
@@ -1765,7 +1765,7 @@ npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3000 --slu
 | E3 自有 playback timeline/audio | 会触碰播放 timing、soundfont、highlight、loop、from-note，是核心行为风险 | native renderer / 新乐器大指法图需要统一 timeline 时启动专项 |
 | 删除旧 `MidiPlayer` / 旧 playback modal | 旧播放器仍是当前可靠执行层 | 自有 timeline/audio 通过抽样歌验证后再删 |
 | 完全去掉 `ContainerRuntimeHost` | 当前谱面 SVG 仍由授权 runtime `Song.draw()` / `hc.parse` 生成 | OriginalScore / InstrumentEdition / native renderer 主工程开始后逐步 fallback 化 |
-| 重做 loading 视觉 | 状态主语还没完全统一；现在做容易再次包一层复杂外壳 | G1-G3 后确认只剩初始 sheet loading / playback loading 两类再做 |
+| 继续深改 loading 状态机 | 首屏谱面 loading 已统一；剩余主要是 playback loading 与未来 native fallback 切换，不适合混入当前轮 | 进入 E3 或 native renderer fallback 专项时再处理 |
 | 大规模清理 runtime bridge | bridge 仍承担 display redraw、letterTrack、playback execution adapter | 先做 command router 和回归脚本，减少误删风险 |
 
 ##### G6 建议执行顺序
@@ -1776,7 +1776,7 @@ npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3000 --slu
 | 2 | G2 shell command router | hook 收口，不改 command payload | 中低 | 适合 |
 | 3 | G3 package fetch reason + 回归脚本 | 开发调试和 Playwright-extra 脚本 | 低 | 适合 |
 | 4 | G4 fallback 注释和旧 modal 可见性审计 | 注释 / CSS guard / bridge 注释 | 低 | 已完成 |
-| 5 | loading 语义再收敛 | UI 状态和文案 | 中 | 可作为下一轮轻量收尾 |
+| 5 | loading 语义再收敛 | 统一谱面 loading 卡片；保留 playback loading 独立语义 | 中低 | 已完成首屏谱面部分 |
 | 6 | E3 自有播放内核 | timeline/audio/highlight | 高 | 暂不并入当前收尾 |
 
 阶段 G 完成后，本轮去补丁化可以认为“现阶段能安全做的已经收完”：公开控件有明确 owner，runtime package fetch 可追踪，旧 runtime modal 只作为 fallback / 执行层，下一步再进入 native renderer 或 E3 播放内核专项。

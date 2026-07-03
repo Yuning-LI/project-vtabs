@@ -7,6 +7,7 @@ import type {
 } from './types'
 import RuntimeScriptLoader from './RuntimeScriptLoader'
 import RuntimeStyleInjector from './RuntimeStyleInjector'
+import { RuntimeLoadingCard } from './RuntimeLoadingCard'
 import { PUBLIC_RUNTIME_READY_MESSAGE } from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
 import {
   getBrowserWindow
@@ -179,19 +180,7 @@ export default function ContainerRuntimeHost({
               : 'pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 text-center bg-[#fffaf1]/96'
           }
         >
-          <div className="runtime-loading-card" role="status" aria-live="polite">
-            <div className="runtime-loading-notes" aria-hidden="true">
-              <span>🎶</span>
-              <span>♪</span>
-              <span>♫</span>
-            </div>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-stone-800">
-              Loading sheet...
-            </p>
-            <p className="mt-2 text-sm leading-6 text-stone-700">
-              Fingering chart is loading...
-            </p>
-          </div>
+          <RuntimeLoadingCard />
         </div>
       ) : null}
     </div>
