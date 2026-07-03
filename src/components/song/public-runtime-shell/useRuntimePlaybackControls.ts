@@ -440,7 +440,6 @@ export function useRuntimePlaybackControls({
     pendingPlaybackOpenRef,
     postPlaybackCommandMessage,
     recordRuntimeHostMonitorEvent,
-    resolvePlaybackActivationGuard,
     setIsPlaybackFeatureEnabled,
     setIsPlaybackPanelOpen,
     setPlaybackStatus,
