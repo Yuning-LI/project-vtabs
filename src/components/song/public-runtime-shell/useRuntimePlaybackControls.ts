@@ -402,8 +402,6 @@ export function useRuntimePlaybackControls({
 
     pendingPlaybackOpenRef.current = true
     setIsPlaybackPanelOpen(true)
-    startPlaybackActivationGuard()
-    setPlaybackStatus('loading')
     sendGaEvent('song_playback_open', {
       song_slug: songId,
       instrument_id: activeInstrumentId,
@@ -436,8 +434,7 @@ export function useRuntimePlaybackControls({
     setIsPlaybackPanelOpen,
     setPlaybackStatus,
     songId,
-    syncPlaybackSettings,
-    startPlaybackActivationGuard
+    syncPlaybackSettings
   ])
 
   const playbackLoadingPercent = Math.max(

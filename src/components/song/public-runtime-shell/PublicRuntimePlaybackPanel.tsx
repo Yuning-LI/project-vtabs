@@ -208,15 +208,15 @@ export function PublicRuntimePlaybackPanel({
               </span>
             ) : null}
           </div>
-          <button
-            type="button"
-            className="public-runtime-playback-close"
-            aria-label="Close playback controls"
-            onClick={onClose}
-          >
-            <X aria-hidden="true" />
-          </button>
         </div>
+        <button
+          type="button"
+          className="public-runtime-playback-close"
+          aria-label="Close playback controls"
+          onClick={onClose}
+        >
+          <X aria-hidden="true" />
+        </button>
       </div>
 
       {showLoadingProgress ? (

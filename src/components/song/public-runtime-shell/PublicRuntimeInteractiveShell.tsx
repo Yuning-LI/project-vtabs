@@ -24,6 +24,7 @@ import {
   type PublicRuntimeHostModeSource
 } from '@/lib/runtime-core/publicRuntimeHostMode'
 import { PublicRuntimeStatus } from './PublicRuntimeStatus'
+import { PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE } from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
 import { PublicRuntimeToolbar } from './PublicRuntimeToolbar'
 import { usePublicRuntimePlaybackState } from './usePublicRuntimePlayback'
 import { usePublicRuntimeQueryState } from './usePublicRuntimeQueryState'
@@ -182,6 +183,7 @@ export default function PublicRuntimeInteractiveShell({
   const runtimeHostMountedAtRef = useRef<number | null>(null)
   const runtimeReadyTrackedRef = useRef<string | null>(null)
   const pendingPlaybackCommandTimeoutRef = useRef<number | null>(null)
+  const playbackLoadingFallbackTimeoutRef = useRef<number | null>(null)
   const runtimeReadyFallbackTimeoutRef = useRef<number | null>(null)
   const hasServerContainerRuntimePackage = Boolean(containerRuntimePackage)
   const shouldUseContainerRuntimeHost = true
@@ -368,11 +370,15 @@ export default function PublicRuntimeInteractiveShell({
       return
     }
 
-      if (playbackStatus !== 'loading') {
-        if (playbackStatus === 'playing') {
-          completePlaybackLoadingProgress()
-        } else {
-          resetPlaybackLoadingProgress()
+    if (playbackStatus !== 'loading') {
+      if (playbackLoadingFallbackTimeoutRef.current !== null) {
+        runtimeWindow.clearTimeout(playbackLoadingFallbackTimeoutRef.current)
+        playbackLoadingFallbackTimeoutRef.current = null
+      }
+      if (playbackStatus === 'playing') {
+        completePlaybackLoadingProgress()
+      } else {
+        resetPlaybackLoadingProgress()
       }
       return
     }
@@ -380,6 +386,20 @@ export default function PublicRuntimeInteractiveShell({
     if (playbackLoadingStartTimeRef.current === null) {
       playbackLoadingStartTimeRef.current = getBrowserPerformanceNow()
       setPlaybackLoadingProgress(0)
+    }
+
+    if (playbackLoadingFallbackTimeoutRef.current === null) {
+      playbackLoadingFallbackTimeoutRef.current = runtimeWindow.setTimeout(() => {
+        playbackLoadingFallbackTimeoutRef.current = null
+        pendingPlaybackOpenRef.current = false
+        playbackActivationPendingRef.current = false
+        dispatchRuntimeCommand({
+          type: PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE,
+          songId
+        })
+        setPlaybackStatus('idle')
+        resetPlaybackLoadingProgress()
+      }, 12000)
     }
 
     if (playbackLoadingIntervalRef.current !== null) {
@@ -401,22 +421,25 @@ export default function PublicRuntimeInteractiveShell({
 
     return () => {
       clearPlaybackLoadingInterval()
+      if (playbackLoadingFallbackTimeoutRef.current !== null) {
+        runtimeWindow.clearTimeout(playbackLoadingFallbackTimeoutRef.current)
+        playbackLoadingFallbackTimeoutRef.current = null
+      }
     }
   }, [
     clearPlaybackLoadingInterval,
     completePlaybackLoadingProgress,
+    pendingPlaybackOpenRef,
+    playbackActivationPendingRef,
+    dispatchRuntimeCommand,
     playbackLoadingIntervalRef,
     playbackLoadingStartTimeRef,
     playbackStatus,
     resetPlaybackLoadingProgress,
-    setPlaybackLoadingProgress
+    setPlaybackLoadingProgress,
+    setPlaybackStatus,
+    songId
   ])
-
-  useEffect(() => {
-    if (playbackStatus === 'loading' && isPlaybackPanelOpen) {
-      completePlaybackLoadingProgress()
-    }
-  }, [completePlaybackLoadingProgress, isPlaybackPanelOpen, playbackStatus])
 
   useEffect(() => {
     if (trackedSongViewRef.current === songId) {
@@ -518,7 +541,11 @@ export default function PublicRuntimeInteractiveShell({
       if (runtimeWindow && pendingPlaybackCommandTimeoutRef.current !== null) {
         runtimeWindow.clearTimeout(pendingPlaybackCommandTimeoutRef.current)
       }
+      if (runtimeWindow && playbackLoadingFallbackTimeoutRef.current !== null) {
+        runtimeWindow.clearTimeout(playbackLoadingFallbackTimeoutRef.current)
+      }
       pendingPlaybackCommandTimeoutRef.current = null
+      playbackLoadingFallbackTimeoutRef.current = null
     },
     [
       clearPlaybackActivationTimeout,
