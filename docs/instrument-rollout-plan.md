@@ -97,12 +97,12 @@ Recommended v0 order:
 | P3 | Guitar | separate six-line tab / chord workstream | defer; do not mix into fingering v0 |
 | P4 | Piano / violin family | product model still unclear | defer until visual form is designed |
 
-The next design document should be:
+The current design document for this workstream is:
 
 ```text
 docs/fingering-module-extraction-design.md
 ```
 
-It should define the reusable fingering registry, pitch mapping, SVG visual spec, runtime anchor adapter, focus panel UI, URL/SEO strategy, validation samples, and rollback plan before implementation starts.
+It defines the reusable fingering registry, pitch mapping, SVG visual spec, runtime symbol/anchor adapter, focus panel UI, URL/SEO strategy, validation samples, and rollback plan before implementation starts.
 
-Until that document is agreed, do not publicly expose new instrument pages or bulk-ingest new fingering SVG assets.
+Until the F0-F2 extraction path in that document is implemented and validated, do not publicly expose new instrument pages or bulk-ingest new fingering SVG assets.

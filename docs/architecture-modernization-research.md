@@ -2497,15 +2497,15 @@ FingeringRegistry -> FingeringResolver -> FingeringRenderer
 | 性能 | 不因为新增 SVG 资产显著增加默认 song 页首屏负担 |
 | 数据隔离 | 新指法 registry 不写死在 runtime bridge DOM patch 内 |
 
-### 21.7 建议下一份文档
+### 21.7 指法模块设计文档
 
-如果确认先做指法模块抽离，下一份设计文档建议是：
+指法模块抽离的设计文档已落地：
 
 ```text
 docs/fingering-module-extraction-design.md
 ```
 
-这份文档应先于代码实现，内容包括：
+这份文档先于代码实现，内容包括：
 
 - 当前指法数据来源和渲染链路盘点
 - `FingeringRegistry` 数据结构
@@ -2526,8 +2526,8 @@ docs/score-engine-target-architecture.md
 
 根据本轮架构升级后的复盘，当前优先级调整为：
 
-1. 先写 `docs/fingering-module-extraction-design.md`
-2. 再按该文档实现指法模块 v0
+1. 已完成 `docs/fingering-module-extraction-design.md`
+2. 下一步按该文档实现指法模块 F0-F2：盘点旧后处理、建立 O12 registry / renderer、接入 O12 runtime symbol adapter
 3. 新乐器样例验证通过后，再回到 `score-engine-target-architecture.md`
 4. 最后进入 `OriginalScore / InstrumentEdition / native renderer` 主工程
 
@@ -2537,7 +2537,7 @@ docs/score-engine-target-architecture.md
 - 它可以设计成未来数据模型复用的独立模块。
 - 完整数据模型和 native renderer 难度更高，应该在指法模块边界清楚后再做。
 
-在下一份设计文档完成前，不建议直接录入大量新 SVG 或公开新增乐器入口。
+在 F0-F2 验证完成前，不建议直接录入大量新 SVG 或公开新增乐器入口。
 
 ### 22.1 仍然保留的长期目标
 
