@@ -1,0 +1,66 @@
+{
+  "id": "starry-starry-night",
+  "slug": "starry-starry-night",
+  "title": "Starry Starry Night",
+  "description": "Starry Starry Night melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer. Source composer field: Don McLean.",
+  "published": true,
+  "alignedLyrics": [
+    "Starry, _ starry _ night Paint your pal ette",
+    "blue and gray Look out on a summer's _ day With eyes that know the dark ness in my",
+    "soul Shadows _ on the hills Sketch the trees and the daffo _ dils",
+    "Catch the breeze _ and the winter chills In colors _ on the snowy _ linen _ land",
+    "Now I un der stand What you tried to say to me",
+    "how you suff ered for your san i ty how you tried to set them free They would not lis ten, they did",
+    "not know how _ Per haps _ they'll listen now Starry _, starry _",
+    "now For they could not love you But still your love was true",
+    "And when no hope was left in sight _ On that starry, _ starry _ night You took your life _, as lovers often _",
+    "do But I could've _ told you Vincent _ This world was never _ meant for One as beau ti ful as",
+    "you",
+    "Starry _, starry _ night Por traits hung in",
+    "empty _ halls Frame -less heads on name less walls With eyes that watch the world _ and can't",
+    "forget Like the strangers that you'vemet The rag ged men in rag ged clothes",
+    "The sil ver thorn of bloo dy rose Lie crushed _ and bro ken on the virgin snow",
+    "Now I think I know What you tried to say to me",
+    "how you suff ered for your san i ty how you tried to set them free They would not listen _, they're _",
+    "not listening still _ Per haps they never _",
+    "will _"
+  ],
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/zP6Qe1V8M.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song zP6Qe1V8M on 2026-06-21."
+  },
+  "meta": {
+    "key": "1 = G",
+    "tempo": 90,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-06-21",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 67,
+  "notation": [
+    "0 0 0 0 0 0 0 0 5, - 6, - 1 - 2 - | 3 - - - - - - - - - - - - - - - | 0 0 0 0 0 0 0 0 3 - 2 - 1 - 6, - |",
+    "2 - 3 - 6, - - - - - - - - - - - | 0 0 0 0 0 0 0 0 3 - 2 - 1 - 6, - | 2 - 3 - 6, - - - - - - - 0 0 7, - | 1 - 7, - 6, - 5, - 6, - 7, - 1 - 2 - |",
+    "3 - - - - - - - 5, - 6, - 1 - 2 - | 3 - - - - - - - - - - - - - - - | 0 0 0 0 0 0 0 0 3 - 2 - 1 - 6, 6, | 2 - 3 - 6, - - - - - - - - - - - |",
+    "0 0 0 0 0 0 0 0 3 - 2 - 1 - 6, 6, | 2 - 3 - 6, - - - - - - - 0 0 7, - | 1 - 7, - 6, - 5, - 6, - 7, - 1 - 2 - | 3 - - - - - - - - - - - - - - - |",
+    "0 0 0 0 0 0 0 0 1 - 2 - 3 - 1 - | 2 - - - - - - - - - - - - - - - | 0 0 0 0 0 0 0 0 2 - 3 - 4 - 5 - | 3 - - - - - 3 - 3 - - - - - - - |",
+    "0 0 0 0 3 - 4 - 3 - 2 - 1 - 6, - | 3 - 2 - 2 - - - - - - - - - - - | 0 0 0 0 2 - 2 - 2 - 3 - 4 - 2 - | 3 - 3 - 3 - 4 - 3 - 2 - 1 - 6, - |",
+    "2 - - - 3 - 6, - 6, - - - - - - - | 0 0 0 0 0 0 5, - 7, - 1 - 2 - 7, - | 1 - - - - - - - - - - - - - - - | 0 0 0 0 0 0 0 0 5, - 6, - 1 - 2 - |",
+    "1 - - - 1 - 1 - 2 - - - 3 - - - | 3 - - - 2 - - - - - - - - - - - | 0 0 5, - 2 - 2 - 3 - - - 4 - - - | 5 - - - - - - - - - - - - - - - |",
+    "0 0 0 0 3 - - - 4 - - - 5 - - - | 6 - 5 - 5 - 4 - 4 3 3 - 4 - - - | 6 - 5 - 5 - 4 - 5 - - - 0 0 6 - | 5 - 4 - 4 - 3 - 3 - 1 - 2 - 3 - |",
+    "3 - - - - - - - 0 0 0 0 3 - 3 - | 4 - 3 - 3 - 2 - 2 - 3 - 0 0 3 - | 4 - 3 - 3 - 2 - 2 - 1 - 7, - 1 - | 0 0 0 0 3 - 2 - 1 - - - 7, - - - |",
+    "1 - - - - - - - - - - - - - - - |",
+    "0 0 0 0 0 0 0 0 5, - 6, - 1 - 2 - | 3 - - - - - - - - - - - - - - - | 0 0 0 0 0 0 0 0 3 - 2 - 1 - 6, - |",
+    "2 - 3 - 6, - - - - - - - - - - - | 0 0 0 0 0 0 0 0 3 - 2 - 1 - 6, - | 2 - 3 - 6, - - - - - - - 0 0 7, - | 1 - 7, - 6, - 5, - 6, - 7, - 1 - 2 - |",
+    "3 - - - - - - - 5, - 6, - 1 - 2 - | 3 - - - - - - - - - - - - - - - | 0 0 0 0 0 0 0 0 3 - 2 - 1 - 6, 6, | 2 - 3 - 6, - - - - - - - - - - - |",
+    "0 0 0 0 0 0 0 0 3 - 2 - 1 - 6, 6, | 2 - 3 - 6, - - - - - - - 0 0 7, - | 1 - 7, - 6, - 5, - 6, - 7, - 1 - 2 - | 3 - - - - - - - - - - - - - - - |",
+    "0 0 0 0 0 0 0 0 1 - 2 - 3 - 1 - | 2 - - - - - - - - - - - - - - - | 0 0 0 0 0 0 0 0 2 - 3 - 4 - 5 - | 3 - - - - - 3 - 3 - - - - - - - |",
+    "0 0 0 0 3 - 4 - 3 - 2 - 1 - 6, - | 3 - 2 - 2 - - - - - - - - - - - | 0 0 0 0 2 - 2 - 2 - 3 - 4 - 2 - | 3 - 3 - 3 - 4 - 3 - 2 - 1 - 6, - |",
+    "1 - 6, - - - 3 - 3 - - - - - - - | 0 0 0 0 0 0 6, - 7, - 1 - 2 - 3 - |",
+    "5 - - - - - - - - - - - - - - - | 5 - - - - - - - - - - - - - - - | | |"
+  ]
+}

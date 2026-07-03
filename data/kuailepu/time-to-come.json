@@ -1,0 +1,49 @@
+{
+  "id": "time-to-come",
+  "slug": "time-to-come",
+  "title": "TIME TO COME",
+  "description": "TIME TO COME melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": true,
+  "alignedLyrics": [
+    "",
+    "駆 け ろ 星 :ほし 屑 :くず の 海 :うみ を 守 :まも れ 限 :ゲン り な き 空 :そら を 瞼 :まぶ た 閉 じ る だ け じゃ 刻 :こく は た だ く ち て ゆ く だ け",
+    "無 く し た 夢 :ゆめ 今 :いま 取 り 戻 :もど す た め に",
+    "立 ち あ が れ 真 実 :ジツ の 翼 :つば さ 広 :ひろ げ TAKE A CHANCE 心 :ここ ろ の 痛 :いた み 勇 :ユウ 気 に 変 え TAKE A CHANCE 邪 悪 :アク な 闇 を 切 り 裂 け DEAD OR ALIVE! _",
+    "立 ち む か え 未 来 :ライ を 胸 :むね に 描 :えが き JUST TRUST WHAT YOU BELIEVE _ IN TO GO!",
+    "TAKE A CHANCE 心 :ここ ろ の 痛 :いた み 勇 :ユウ 気 に 変 え TAKE A CHANCE 邪 悪 :アク な 闇 を 切 り 裂 け DEAD OR ALIVE! _",
+    "立 ち む か え 未 来 :ライ を 胸 :むね に 描 :えが き JUST TRUST WHAT YOU BELIEVE _ IN TO GO!",
+    ""
+  ],
+  "extraLyrics": [
+    "吼 え ろ 太 :タイ 陽 に 向 :コウ か い 叫 :さけ べ 終 :おわ り な き 愛 :アイ を 弱 :よわ い 心 :こころ の ま ま じゃ 何 :なに ひ と つ 変 わ り は し な い 真 実 :ジツ の 未 来 :ライ を 勝 :ショウ ち 取 る た め に 立 ち あ が れ 永 遠 の 鐘 か ね を 鳴 ら せ",
+    "TAKE A CHANCE 自 分 :ブン の 力 :ちか ら 信 :シン じ る だ け TAKE A CHANCE 危 険 な 賭 け だ と し て も DEAD OR ALIVE! _ い つ の 日 か 祈 :いの り は 届 :とど く だ ろ う",
+    "JUST TRUST WHAT YOU BELIEVE _ IN TO GO!"
+  ],
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/EFHRg1RYn.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song EFHRg1RYn on 2026-06-21."
+  },
+  "meta": {
+    "key": "1 = C",
+    "tempo": 130,
+    "meter": ""
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-06-21",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 60,
+  "notation": [
+    "|",
+    "2 - 3 4 | 4 5 4 3 4 3 1 6, | 2 - 3 4 | 4 5 4 3 4 3 2 6 | 2 - 3 4 | 4 3 4 5 1' 3 | 4 3 2 1 2 - 3 4 5 4 0 0 5 4 3 - |",
+    "5 6 3 2 6 - | 5 3 1 5 | 4 2 7, 4 | 3 4 5 - |",
+    "5 6 4 2 2' 1' 6 5 4 - | 4 5 6 - 2' 1' 6 - | 2 - 3 - 4 - | 2 3 4 5 4 3 4 2 3 4 5 4 3 - | 2 - 3 - 4 - | 2 3 4 5 4 3 4 - 2 3 4 5 1' 1' 7 - |",
+    "4 5 4 2 2' 1' 6 5 4 - | 4 5 6 - - - 2' 1' 6 - | 6 #6 4 5 6 1' 1' 1' 2' - - - - - - - |",
+    "2 - 3 - 4 - | 2 3 4 5 4 3 4 2 3 4 5 4 3 - | 2 - 3 - 4 - | 2 3 4 5 4 3 4 - 2 3 4 5 1' 1' 7 - |",
+    "4 5 4 6 2' 1' 6 5 4 - | 4 5 6 - - - 2' 1' 6 - | 6 #6 4 5 6 1' 1' 1' 2' - - - - - - - |",
+    "| | |"
+  ]
+}
