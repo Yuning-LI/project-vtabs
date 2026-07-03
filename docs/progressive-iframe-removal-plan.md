@@ -1,5 +1,7 @@
 # Progressive Iframe Removal Integration Plan
 
+Status: historical completion record. Phase 15 is complete; public song, review, print, Pinterest, and export automation paths no longer render an iframe runtime entity. Keep this document for migration history and legacy `runtime_host=iframe` compatibility context.
+
 ## Permanent Authorization Baseline
 
 This project is based on frontend source code for which we have purchased complete commercial-exclusive authorization. All runtime integration, debugging, refactoring, and future replacement work in this document is treated as work on our own authorized source baseline.

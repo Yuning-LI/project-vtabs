@@ -1,5 +1,7 @@
 # P4 Runtime Library Replacement Plan
 
+Status: future handoff map. Public playback and metronome visible UI have moved to the React shell, but the legacy runtime execution layer and `MidiPlayer` still matter until E3/native playback is deliberately replaced.
+
 This note marks replacement entry points for the authorized legacy runtime libraries. P3 keeps the current rendering, playback, and metronome behavior intact; this document is only a handoff map for later P4 work.
 
 ## jQuery UI
@@ -71,4 +73,3 @@ Current P3 optimization:
 P4 replacement entry:
 
 - Replace legacy `MidiPlayer`/`MidiContext` orchestration only after a native player reproduces count-in, transpose, tempo, loop, note highlight, and no-sound fallback behavior.
-

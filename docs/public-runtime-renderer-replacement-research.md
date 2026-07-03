@@ -1,5 +1,7 @@
 # Public Runtime Native Renderer Research
 
+Status: future research entry. This is not the current public rendering path; use it when starting native renderer syntax coverage, parser, layout, or fallback planning.
+
 This document is the research entry for the later modular/native renderer phase.
 
 It does not start the renderer rewrite.

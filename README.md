@@ -6,6 +6,7 @@ Play By Fingering is an English public song-library site for western search user
 
 Read as little as the task allows:
 
+- To choose a document, start with `docs/README.md`.
 - Every new session: `AGENTS.md`, then `docs/agent-handoff.md`.
 - Release / current state / dirty tree questions: also read `docs/handoff.md`.
 - Kuailepu import, publishing, runtime, letter mode, or song SEO: read `docs/kuailepu-compatibility-roadmap.md`, `docs/manual-runtime-qa-checklist.md`, `src/lib/kuailepu/runtime.ts`.

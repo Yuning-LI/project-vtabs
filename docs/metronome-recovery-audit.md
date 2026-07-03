@@ -1,5 +1,7 @@
 # Metronome Integration Audit
 
+Status: historical audit. Public metronome is now React shell / WebAudio owned; this document remains useful only for understanding old runtime metronome assets and fallback history.
+
 Summary of the 2026-04-03 audit for whether the integrated runtime metronome can be enabled.
 
 ## Conclusion

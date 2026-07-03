@@ -1,5 +1,7 @@
 # Authorized Runtime Architecture Upgrade Plan
 
+Status: current top-level strategy with historical phase records. Use `architecture-modernization-research.md` for the latest detailed runtime-shell modernization discussion, and use this document for the broader authorized-runtime-to-native replacement track.
+
 This document is the top-level design for upgrading the fully authorized frontend runtime into the current Next.js + React architecture.
 
 Its purpose is not to replace `docs/kuailepu-compatibility-roadmap.md`.
