@@ -41,6 +41,34 @@ This document maps the current public SVG fingering post-processing layer to the
 | `reference/hc-history-investigation/2026-04-02/live-files/hc.kit_dd7d132ad7.js` | 2025 split kit，可辅助理解乐器/指法支撑层 |
 | `reference/hc-history-investigation/2026-04-02/live-files/hc.min_02d898293e.js` | 当前 monolithic 版本的历史快照 |
 
+### 2.3 2026-07-04 扩展联网搜索补充
+
+本轮把搜索范围扩到 2024 年以前、中文搜索引擎、`happi123` 旧站入口、Wayback/CDX、Common Crawl 和当前可访问的网页 APP。
+
+搜索结果：
+
+| 渠道 | 结果 | 判断 |
+|------|------|------|
+| 百度 / 搜狗 / 360 | 能看到少量 `happi123`、应用商店、`hc.min_1fefdac49d.js` 表面命中，但未找到可用的新源码快照 | 不作为新增代码来源 |
+| Wayback / Internet Archive | 多个通配查询返回 503 或 429；精确查询已知 JS 多数无可用快照 | 暂无新增历史版本 |
+| Common Crawl | 多个 2024-2026 index 对 `kuaiyuepu.com/static/cdn/js/dist/hc*.js` 返回 no captures 或临时 503 | 暂无新增历史版本 |
+| `happi123.com/web/jpeditor.php` | 当前仍可访问简谱快编网页 APP 外壳 | 有助于理解编辑器/预览页入口 |
+| `happi123.com/web/jpeditor.php?action=edit` | 引用 `hc.min_1fefdac49d.js`、`hc.addon.jpwabc`、`hc.addon.midi_parser`、`song_edit_*` | 已在本项目收录相同 HC 版本，可作为当前相邻 runtime 参考 |
+| `happi123.com/web/jpeditor.php?action=view` | 引用 `hc.min_1fefdac49d.js`、`song_5fafa92b05.js`、播放/节拍器相关脚本 | 有助于理解快乐谱原生 song 宿主逻辑 |
+| `happi123.com/static/html/jpeditor_view.free.html` / `vip.html` | 引用 `hc.min_02d898293e.js`、`song_1f2ad3c3ba.js` | 说明静态免费/VIP模板和动态页使用过不同 HC hash |
+
+额外确认：
+
+- `hc.min_1cfae5fe62.js` 是当前项目公开 runtime 模板实际使用的核心版本。
+- `hc.min_1fefdac49d.js` 和 `hc.min_02d898293e.js` 也已在 `public/k-static` / `vendor/kuailepu-static` 中收录。
+- 三个 monolithic HC 版本都能命中同一组指法关键符号：`parseFingerings`、`calcAvaiableFingerings`、`newFingering`、`graphList`、`outputFingerings`、`handleFingering`、`recorder8Outline`、`tdo12Outline`、`whistle6Outline`。
+
+对后续工作的新增价值：
+
+- `song_1f2ad3c3ba.js` / `song_5fafa92b05.js` 展示了快乐谱原生 song 页如何在同一页内处理 `show-graph`、`fingerings-wrapper`、`cfingering`、`Song.compile()`、`Song.draw()` 和 `Kit.context`。
+- 这能帮助判断哪些行为是快乐谱原生“同页 redraw”能力，哪些是我们之前 iframe/container 时代额外叠上的宿主补丁。
+- 对指法模块抽离来说，新增搜索没有发现比本地 reference 更早、更清晰的 HC 源码；但确认了 `happi123` 当前网页 APP 可以作为宿主交互逻辑的辅助参考。
+
 历史资料已确认：
 
 ```text
