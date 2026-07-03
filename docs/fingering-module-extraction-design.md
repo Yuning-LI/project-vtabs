@@ -384,6 +384,8 @@ Status: complete. Detailed inventory lives in `docs/fingering-runtime-patch-inve
 
 ### F1：模块骨架与 O12 试点
 
+Status: complete for standalone O12 registry / renderer. Runtime symbol adapter is still F2.
+
 目标：先用已有 O12 数据建立模块形状。
 
 输入：
@@ -398,12 +400,15 @@ Status: complete. Detailed inventory lives in `docs/fingering-runtime-patch-inve
 - `src/lib/fingering/instruments/o12.ts`
 - `src/lib/fingering/renderer/svgRenderer.ts`
 - `src/components/fingering/FingeringDiagram.tsx`
+- `scripts/check-o12-fingering-renderer.ts`
 
 验收：
 
 - 能独立渲染 O12 某个 MIDI 音的 SVG。
 - 小图和大图使用同一份 visual spec。
 - 不接公开 runtime，不影响线上页面。
+- `npm run check:o12-fingering-renderer` 通过。
+- `npm run typecheck -- --pretty false` 通过。
 
 ### F2：runtime symbol adapter 接入 O12
 

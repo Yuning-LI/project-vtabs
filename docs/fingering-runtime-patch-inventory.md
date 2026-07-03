@@ -279,8 +279,9 @@ F2.5 人工验收 Happy Birthday O12 默认、切 G、切 Bb、播放、点击�
 
 F1 文档/代码骨架验收：
 
-- 能看到 O12 definition 只引用自有数据，不依赖 runtime DOM。
-- 能独立渲染至少 3 个 O12 音高。
+- 已完成：能看到 O12 definition 只引用自有数据，不依赖 runtime DOM。
+- 已完成：能独立渲染 3 个 O12 音高：A4、C5、F6。
+- 已完成：`npm run check:o12-fingering-renderer` 和 `npm run typecheck -- --pretty false` 通过。
 
 F2 runtime adapter 验收：
 

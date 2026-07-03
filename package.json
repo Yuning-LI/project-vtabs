@@ -70,6 +70,7 @@
     "audit:learn-gsc": "node --experimental-strip-types --experimental-specifier-resolution=node scripts/audit-learn-gsc-cannibalization.ts",
     "audit:runtime-graphs": "node --experimental-strip-types --experimental-specifier-resolution=node scripts/audit-runtime-graphs.ts",
     "audit:runtime-letter-switch": "node --experimental-strip-types --experimental-specifier-resolution=node scripts/audit-runtime-letter-switch.ts",
+    "check:o12-fingering-renderer": "node --experimental-strip-types --experimental-specifier-resolution=node scripts/check-o12-fingering-renderer.ts",
     "generate:practice-pair-auto": "node --experimental-strip-types --experimental-specifier-resolution=node scripts/generate-practice-pair-auto.ts",
     "generate:song-previews": "node --experimental-strip-types --experimental-specifier-resolution=node scripts/generate-song-preview-images.ts",
     "optimize:runtime-fingerings": "node --experimental-strip-types --experimental-specifier-resolution=node scripts/optimize-runtime-fingerings.ts",
