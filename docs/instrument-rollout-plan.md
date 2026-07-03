@@ -74,3 +74,35 @@ If a future song only supports some public instruments:
 - do not promise universal support in page copy
 
 Instrument switches remain query-state modes on canonical song pages, not separate indexable URL families.
+
+## Next Expansion Direction
+
+After the 2026-07 runtime shell ownership upgrade, the recommended next product/architecture step is **fingering module extraction v0 before full OriginalScore/native renderer work**.
+
+Rationale:
+
+- woodwind-like single-note instruments can create new search surfaces sooner than a full score-engine rewrite
+- the current React shell can already host a fingering focus panel without remounting the runtime container
+- a shared fingering registry / renderer can later be reused by `OriginalScore`, `InstrumentEdition`, and native renderer work
+- full data-model and native renderer replacement remain important, but they are larger and riskier than a bounded fingering module
+
+Recommended v0 order:
+
+| Priority | Instrument / family | Public product goal | Notes |
+|----------|---------------------|---------------------|-------|
+| P1 | Flute | concert-pitch single-note fingering focus | simplest first new-family validation |
+| P1 | Bb Clarinet | clarinet page with model selection inside the page | written/sounding pitch must be explicit |
+| P1 | Alto Sax / Tenor Sax | saxophone page with model selection inside the page | model changes fingering/transposition, not separate pages |
+| P2 | other woodwind / brass instruments | reuse the same focus-panel architecture | add only after P1 registry shape is stable |
+| P3 | Guitar | separate six-line tab / chord workstream | defer; do not mix into fingering v0 |
+| P4 | Piano / violin family | product model still unclear | defer until visual form is designed |
+
+The next design document should be:
+
+```text
+docs/fingering-module-extraction-design.md
+```
+
+It should define the reusable fingering registry, pitch mapping, SVG visual spec, runtime anchor adapter, focus panel UI, URL/SEO strategy, validation samples, and rollback plan before implementation starts.
+
+Until that document is agreed, do not publicly expose new instrument pages or bulk-ingest new fingering SVG assets.

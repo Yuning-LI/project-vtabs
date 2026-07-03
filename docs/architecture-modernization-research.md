@@ -2344,15 +2344,204 @@ fingering anchor  小锚点，点击后驱动大指法图
 | Adsense 插入位置 | 依赖最终谱面布局和性能 |
 | PDF/Pinterest 是否改用 native renderer | 依赖 native renderer 输出质量 |
 
-## 20. 当前可执行的下一步
+## 20. 本轮运行时交互架构升级复盘
 
-建议下一步写目标架构设计文档：
+本节记录 2026-07-03 已上线的 runtime shell 架构升级结果。它是前面第 9 节“运行时交互所有权迁移 / 去 iframe 思维收口”的阶段性复盘。
+
+### 20.1 已完成的关键变化
+
+| 方向 | 上线前状态 | 当前状态 | 价值 |
+|------|------------|----------|------|
+| iframe / container | iframe 已移除，但很多交互仍像 iframe 小页面一样重建 container | 公开页保持 React-owned container，常见交互通过 shell command / local state 更新 | 不再把大多数控件操作等同于重载 runtime 小页面 |
+| runtime package 请求 | 多个功能区操作会改变 query 并 fetch `/api/kuailepu-runtime` | 常见显示、布局、乐器、指法、播放、节拍器操作不再额外 fetch package | 降低 Vercel origin / ISR / CPU 压力，提升交互响应 |
+| loading | 外层 package loading、container loading、播放 loading 边界混乱 | 谱面加载统一为 `RuntimeLoadingCard`；播放加载保留在播放面板顶边进度条 | 用户看到的等待状态更少、更明确 |
+| More Tools | 多个开关仍通过 URL/query 驱动 remount | `Measure Numbers`、`Lyrics`、`Fingering Chart`、`Layout`、`Zoom` 等走 runtime display command | 显示类设置成为真正的轻量交互 |
+| 乐器 / 指法切换 | 倾向触发 container 重建 | 已降级为 runtime display command / redraw，不额外 fetch package | 为后续更多乐器的快速切换打基础 |
+| 节拍器 | 可见 UI 和位置仍受 runtime/container 影响 | React shell 自有面板、自有关闭入口、自有基础计时/声音 | 不再因为打开节拍器重建谱面 container |
+| 播放面板 | 旧 runtime modal 负责可见 UI | React shell 接管可见面板、设置项、`Start from selected note`、Listen/Close 入口 | 旧 runtime 只保留执行层，UI 不再绑在 container 内 |
+| 二重奏 / 暂停回跳 | redraw 或设置切换时容易触发旧播放器状态竞态 | 增加单播放器保护、暂停锁、redraw 前后播放状态保护 | 播放中操作显示项不再短暂二重奏 |
+| 回归保护 | 靠人工发现 remount / extra fetch | 增加 `npm run check:runtime-package-requests` | 可以持续防止旧补丁式刷新行为回归 |
+
+### 20.2 当前仍然依赖授权 runtime 的边界
+
+这轮升级不是 native renderer 替换，也不是 HC 重写。当前仍然依赖授权 runtime 的部分如下：
+
+| 依赖点 | 当前用途 | 何时替换更合适 |
+|--------|----------|----------------|
+| `hc.parse` / `Song.draw()` / SVG renderer | 公开谱面主体仍由 runtime 生成 | native renderer / score engine 阶段 |
+| runtime raw JSON / packed JSON | 公开 song 页主要数据源 | `OriginalScore` 设计和迁移验证后 |
+| runtime SVG note anchors | 播放高亮、选中音符、指法锚点仍靠旧 SVG DOM | native renderer 或指法模块 v0 建立自己的 anchor adapter 后逐步弱化 |
+| old `MidiPlayer` engine | 当前播放声音、timeline、highlight 执行仍复用旧内核 | E3 自有 playback timeline/audio 阶段 |
+| bridge script | shell command 到 runtime 内部 DOM/API 的翻译层 | native renderer 覆盖足够后减少；短期仍是兼容边界 |
+| runtime asset profile | `public-song` / `full-template` 仍用于授权 runtime 链 | 播放、指法、渲染能力自有化后继续收缩 |
+
+这些依赖当前不是阻塞问题。它们是后续抽离的边界，不应该在没有替代能力时提前删除。
+
+### 20.3 本轮上线验证结果
+
+上线前已完成的验证：
+
+| 验证 | 结果 |
+|------|------|
+| `npm run typecheck -- --pretty false` | 通过 |
+| `npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3000 --slug=happy-birthday-to-you` | 通过，常见操作无额外 runtime package 请求 |
+| 自定义 Playwright smoke | 通过，覆盖 More Tools、Metronome、Listen/Close、Start from selected note |
+| `npm run build` | 通过；合并灰度歌曲后生成 609 个静态页 |
+| Git / release | 已合并远端灰度歌曲发布提交，并推送到 `origin/main` |
+
+### 20.4 后续优化残留项
+
+| 残留项 | 是否阻塞下一阶段 | 处理建议 |
+|--------|------------------|----------|
+| E3 自有 playback timeline/audio | 不阻塞指法模块抽离 | 等需要更深播放控制、五线谱高亮或 native renderer timeline 时做 |
+| native renderer / OriginalScore | 不阻塞指法模块 v0 | 先设计，不急于公开替换 |
+| runtime bridge 仍较复杂 | 不阻塞 | 新功能不要继续往旧 modal/DOM patch 上堆；通过清晰 adapter 进入 |
+| `runtime_host=iframe` 兼容信号仍存在于文档/诊断 | 不阻塞 | 保留为历史兼容信号，不恢复 iframe |
+| 乐器独立 URL / SEO URL 策略 | 对新增乐器有影响 | 可在指法模块 v0 的公开方案里先定 URL 路由规则 |
+
+## 21. 下一步优先级评估：先做指法模块抽离是否更合适
+
+结论：**短期建议先做指法模块抽离 v0，再做完整数据模型和 native renderer。**
+
+原因不是数据模型不重要，而是指法模块抽离更接近当前业务增量，且可以复用这轮已经收口好的 React shell / runtime command 架构。对黑管、长笛、萨克斯这类单音旋律乐器，第一批能力不一定要等完整 `OriginalScore` 和 native renderer 才能落地。
+
+### 21.1 为什么指法模块可以先做
+
+| 维度 | 先做指法模块 v0 | 先做 OriginalScore / native renderer |
+|------|------------------|--------------------------------------|
+| 业务收益 | 更快增加黑管/长笛/萨克斯等搜索入口 | 长期收益大，但短期不容易直接带新乐器流量 |
+| 工程范围 | 主要是 registry、SVG 资产、pitch->fingering、focus panel、runtime adapter | 涉及数据模型、parser、layout、renderer、QA oracle |
+| 风险 | 中等，可用当前 runtime 谱面做 baseline | 高，容易影响谱面正确性 |
+| 与当前架构关系 | 能直接接入 React shell，不必重建 container | 需要先打通更大范围接口 |
+| 可验收性 | 每个乐器/每首样例可人工看指法图和播放跟随 | 需要大量曲库语义和截图对比 |
+| 回滚 | 可以隐藏新乐器入口或禁用 focus panel | renderer/data model 回滚更复杂 |
+
+### 21.2 但不能把“指法模块抽离”做成又一层补丁
+
+先做指法模块 v0 的前提是：它必须是未来数据模型也能复用的模块，而不是只针对当前 runtime DOM 写一堆临时选择器。
+
+建议边界：
+
+```text
+Current runtime SVG / song payload
+  |
+  v
+Fingering Anchor Adapter
+  |
+  v
+FingeringRegistry -> FingeringResolver -> FingeringRenderer
+  |
+  v
+React Fingering Focus Panel
+```
+
+未来 native renderer 接入时，只需要替换左侧 adapter：
+
+```text
+OriginalScore / RenderView anchors
+  |
+  v
+Fingering Anchor Adapter
+  |
+  v
+FingeringRegistry -> FingeringResolver -> FingeringRenderer
+```
+
+这样 v0 不是浪费，而是未来 renderer 的共享能力。
+
+### 21.3 指法模块 v0 的建议目标
+
+第一阶段不要同时做五线谱、吉他六线谱、完整 MusicXML 数据模型。目标聚焦：
+
+| 模块 | v0 要做 | v0 不做 |
+|------|---------|---------|
+| `FingeringRegistry` | 定义乐器、型号、音域、written/sounding/fingering pitch 元信息 | 不做完整 `InstrumentEdition` 数据模型 |
+| `FingeringMap` | MIDI pitch / pitch class 到 SVG 指法状态映射 | 不处理复杂和弦、把位、替代指法智能推荐 |
+| `FingeringRenderer` | 渲染小图 / 大图，支持现有陶笛/竖笛/哨笛和新增乐器 | 不替换整张谱面 renderer |
+| `FingeringFocusPanel` | 播放或点击某个音时显示放大指法图，适配黑管/长笛/萨克斯 | 不做 Tomplay 级完整互动课程页 |
+| runtime adapter | 从当前 runtime SVG / note selection / playback status 获取当前音符锚点 | 不修改 `hc.parse` / `Song.draw()` |
+| 新乐器入口 | 先支持长笛、Bb clarinet、alto sax / tenor sax 的产品验证 | 不做吉他、钢琴、提琴 |
+
+### 21.4 推荐新增乐器顺序
+
+| 优先级 | 乐器 | 原因 | 关键难点 |
+|--------|------|------|----------|
+| P1 | 长笛 | concert pitch，单音旋律，逻辑最简单 | 录入高质量 SVG / pitch map |
+| P1 | Bb Clarinet | 搜索价值高，单音旋律适合 focus panel | written pitch 与 sounding pitch 关系要写清 |
+| P1 | Alto Sax / Tenor Sax | 搜索价值高，单音旋律适合 focus panel | 型号不同但不单独分页面 |
+| P2 | 其它木管 / 铜管 | 可复用同一套 registry / focus panel | 音域和移调规则增多 |
+| P3 | 吉他 | SEO 价值高，但需要六线谱和和弦数据 | 不适合塞进 v0 |
+| P4 | 钢琴 / 提琴 | 指法可视化产品形态未定 | 需要单独产品设计 |
+
+### 21.5 指法模块 v0 与 URL / SEO 的关系
+
+如果目标是吃新增乐器搜索流量，那么只做内部选择器还不够。建议在 v0 设计里同步确定 URL 规则：
+
+| 方案 | 说明 | 建议 |
+|------|------|------|
+| `/song/<slug>?instrument=flute` | 与当前 query 体系兼容 | 保留兼容，但 SEO 力弱 |
+| `/flute/<slug>` 或 `/song/<slug>/flute` | 乐器独立 URL | 建议作为未来公开 SEO 入口 |
+| 同一页面只切型号 | 黑管/萨克斯型号在乐器页内选择 | 符合你前面确认的产品方向 |
+
+建议：新增乐器公开时，采用“乐器独立 URL + 页面内型号切换 + 旧 query 兼容跳转”的路线。具体路由可以在指法模块设计阶段定。
+
+### 21.6 指法模块 v0 的验收标准
+
+| 验收项 | 标准 |
+|--------|------|
+| 现有乐器不回归 | o12/o6/r8b/r8g/w6 指法图显示、切换、播放选择正常 |
+| 新乐器样例可用 | 至少 3 首样例歌在长笛/黑管/萨克斯页能显示正确放大指法 |
+| 点击音符 | 点击谱面音符后 focus panel 显示对应指法图 |
+| 播放跟随 | 播放时 focus panel 跟随当前音更新 |
+| 搜索入口 | 新乐器页面有明确 title/H1/摘要，不混淆当前陶笛主定位 |
+| 性能 | 不因为新增 SVG 资产显著增加默认 song 页首屏负担 |
+| 数据隔离 | 新指法 registry 不写死在 runtime bridge DOM patch 内 |
+
+### 21.7 建议下一份文档
+
+如果确认先做指法模块抽离，下一份设计文档建议是：
+
+```text
+docs/fingering-module-extraction-design.md
+```
+
+这份文档应先于代码实现，内容包括：
+
+- 当前指法数据来源和渲染链路盘点
+- `FingeringRegistry` 数据结构
+- 乐器 / 型号 / pitch / SVG visual spec 组织方式
+- 当前 runtime adapter 如何拿到 note anchor / current note
+- `FingeringFocusPanel` UI 原型
+- 新乐器 URL / SEO 入口策略
+- 长笛、Bb clarinet、alto sax、tenor sax 的 v0 样例范围
+- 验收清单与回滚方案
+
+## 22. 当前可执行的下一步
+
+上一版建议直接写目标架构设计文档：
 
 ```text
 docs/score-engine-target-architecture.md
 ```
 
-这份文档需要把调研结论变成具体接口和模块边界：
+根据本轮架构升级后的复盘，当前优先级调整为：
+
+1. 先写 `docs/fingering-module-extraction-design.md`
+2. 再按该文档实现指法模块 v0
+3. 新乐器样例验证通过后，再回到 `score-engine-target-architecture.md`
+4. 最后进入 `OriginalScore / InstrumentEdition / native renderer` 主工程
+
+原因：
+
+- 指法模块 v0 能更快支持新乐器搜索流量。
+- 它可以设计成未来数据模型复用的独立模块。
+- 完整数据模型和 native renderer 难度更高，应该在指法模块边界清楚后再做。
+
+在下一份设计文档完成前，不建议直接录入大量新 SVG 或公开新增乐器入口。
+
+### 22.1 仍然保留的长期目标
+
+`docs/score-engine-target-architecture.md` 仍然需要做，内容包括：
 
 - `OriginalScore`
 - `InstrumentEdition`
@@ -2366,4 +2555,4 @@ docs/score-engine-target-architecture.md
 - fallback router
 - 内部验证方式
 
-在这份设计文档完成前，不建议开始大规模改代码。
+这份文档主要负责长期谱面数据、五线谱、MusicXML 和 native renderer。它不应该阻塞第一批单音新乐器指法可视化。
