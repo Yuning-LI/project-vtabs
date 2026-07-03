@@ -72,8 +72,9 @@ export function PublicRuntimePlaybackPanel({
             icon: <Play aria-hidden="true" />
           }
   const selectedNoteText = selectedNote
-    ? `Selected note: line ${selectedNote.line}, column ${selectedNote.column}`
+    ? `Line ${selectedNote.line}, column ${selectedNote.column}`
     : 'Tap a note in the score first, then start playback from that note.'
+  const shouldShowRestart = status === 'playing' || status === 'paused'
   const updateBinarySetting = (
     key:
       | 'countIn'
@@ -170,14 +171,52 @@ export function PublicRuntimePlaybackPanel({
             <p aria-live="polite">{statusText}</p>
           </div>
         </div>
-        <button
-          type="button"
-          className="public-runtime-playback-close"
-          aria-label="Close playback controls"
-          onClick={onClose}
-        >
-          <X aria-hidden="true" />
-        </button>
+        <div className="public-runtime-playback-header-actions">
+          <button
+            type="button"
+            className="public-runtime-playback-header-action public-runtime-playback-header-action-primary"
+            onClick={() => onAction(primaryAction.action)}
+            disabled={status === 'loading'}
+          >
+            {primaryAction.icon}
+            <span>{primaryAction.label}</span>
+          </button>
+          {shouldShowRestart ? (
+            <button
+              type="button"
+              className="public-runtime-playback-header-action"
+              onClick={() => onAction('restart')}
+            >
+              <RotateCcw aria-hidden="true" />
+              <span>Restart</span>
+            </button>
+          ) : null}
+          <div className="public-runtime-playback-from-note-group">
+            <button
+              type="button"
+              className="public-runtime-playback-header-action public-runtime-playback-from-note-action"
+              onClick={() => onAction('from-note')}
+              disabled={status === 'loading' || !selectedNote}
+              title={selectedNote ? undefined : 'Tap a note in the score first'}
+            >
+              <StepForward aria-hidden="true" />
+              <span>Start from selected note</span>
+            </button>
+            {selectedNote ? (
+              <span className="public-runtime-playback-selected-note-chip">
+                {selectedNoteText}
+              </span>
+            ) : null}
+          </div>
+          <button
+            type="button"
+            className="public-runtime-playback-close"
+            aria-label="Close playback controls"
+            onClick={onClose}
+          >
+            <X aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       {showLoadingProgress ? (
@@ -228,35 +267,9 @@ export function PublicRuntimePlaybackPanel({
         ))}
       </div>
 
-      <div className="public-runtime-playback-actions">
-        <button
-          type="button"
-          className="public-runtime-playback-primary"
-          onClick={() => onAction(primaryAction.action)}
-          disabled={status === 'loading'}
-        >
-          {primaryAction.icon}
-          <span>{primaryAction.label}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onAction('restart')}
-          disabled={status === 'loading'}
-        >
-          <RotateCcw aria-hidden="true" />
-          <span>Restart</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onAction('from-note')}
-          disabled={status === 'loading' || !selectedNote}
-          title={selectedNote ? undefined : 'Tap a note in the score first'}
-        >
-          <StepForward aria-hidden="true" />
-          <span>Start from selected note</span>
-        </button>
-      </div>
-      <p className="public-runtime-playback-note-hint">{selectedNoteText}</p>
+      {!selectedNote ? (
+        <p className="public-runtime-playback-note-hint">{selectedNoteText}</p>
+      ) : null}
     </section>
   )
 }
