@@ -1604,9 +1604,9 @@ Public Song Shell
 | 选中音符 / Play from note | React shell 接收 runtime bridge 上报 | runtime bridge 可拦截 `.note` 点击并上报 line/column | 不弹快乐谱旧菜单；不改 package | 已基本符合 |
 | Zoom / Layout / Lyrics / Measure Numbers / Fingering Chart / Diagram Direction | React shell intent + runtime display command | URL 可分享；`vtabs-runtime-display-setting` 局部 redraw | 不重取 runtime package；不重挂 container | 已基本符合 |
 | Instrument / Fingering / Note Labels | React shell intent + runtime display command | URL 可分享；同步 instrument、fingering、letterTrackScale 后 redraw | 不把同页切换升级成 package remount | 已基本符合，需补集中回归脚本 |
-| runtime package request | `useRuntimePackageRequest` | 只在 song/runtimeQueryString 中真正属于 package 的字段变化时请求 | 不被 UI 面板状态、播放设置、轻量显示项触发 | 已大幅收口，需补 reason/debug 记录 |
+| runtime package request | `useRuntimePackageRequest` | 只在 song/runtimeQueryString 中真正属于 package 的字段变化时请求 | 不被 UI 面板状态、播放设置、轻量显示项触发 | 已完成 reason/debug 记录和回归脚本 |
 | ContainerRuntimeHost lifecycle | `useRuntimeHostSession` + runtime-host modules | ready、measurement、controller、dispose cleanup | 不直接拥有业务控件状态 | 已基本符合 |
-| 旧 playback / metronome modal | runtime bridge fallback / hidden execution layer | 旧播放器执行、旧状态消息、fallback | 不做公开可见 UI；不覆盖 React shell 状态 | 仍需加注释和测试保护 |
+| 旧 playback / metronome modal | runtime bridge fallback / hidden execution layer | 旧播放器执行、旧状态消息、fallback | 不做公开可见 UI；不覆盖 React shell 状态 | 已完成 G4 边界注释；测试保护由 G3 覆盖 package fetch |
 
 ##### G1 控制状态归属常量化
 
@@ -1738,14 +1738,15 @@ npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3000 --slu
 
 目标：不急着删除旧 runtime fallback，但要让它不再像主路径一样“到处可见”。
 
-可做项：
+当前落地状态：
 
-| 位置 | 收口动作 | 保留原因 |
-|------|----------|----------|
-| `RuntimeStyleInjector.tsx` 里旧 playback/metronome modal CSS | 注释标清：只用于 hidden execution layer / fallback | 旧 `MidiPlayer` 仍是底层执行层 |
-| playback bridge 的旧 modal 操作 | 把“可见 UI 改造”和“隐藏执行层 command 映射”注释分开 | 避免后续误把旧 modal 当 UI 修 |
-| metronome bridge | 标记公开默认已不用旧 Metronome，仅保留 runtime fallback/status contract | 旧模板诊断路径仍可能用到 |
-| runtime docs | 在 module ownership 文档和本节互链 | 新任务先看 owner，不再猜 |
+| 位置 | 已完成收口 | 保留原因 |
+|------|------------|----------|
+| `RuntimeStyleInjector.tsx` 里旧 playback/metronome modal CSS | 已标清 shell-managed modal 是 hidden execution layer，未 shell-managed 样式仅用于 diagnostic/full-template fallback | 旧 `MidiPlayer` 仍是当前可靠播放执行层 |
+| `runtimeHtmlScaffold.ts` runtime override CSS | 已标清 React shell 拥有公开播放/节拍器 UI，旧 modal 只在 runtime fallback/diagnostics 开启 | `/api/kuailepu-runtime` 仍要保留诊断和回退能力 |
+| playback bridge 的旧 modal 操作 | 已标清 React 面板是可见 UI，旧 `#play-modal` 只负责隐藏执行、设置同步、旧播放器动作映射 | 避免后续误把旧 modal 当主面板继续修 |
+| metronome bridge | 已标清公开默认使用 React/WebAudio 节拍器，旧 Metronome 只保留 status/fallback contract | 旧模板诊断路径仍可能用到 |
+| runtime docs | 本节和 G0 表已同步状态 | 新任务先看 owner，不再猜 |
 
 验收：
 
@@ -1774,8 +1775,8 @@ npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3000 --slu
 | 1 | G1 控制状态归属常量化 | 小模块 + display/package 引用 | 低 | 适合 |
 | 2 | G2 shell command router | hook 收口，不改 command payload | 中低 | 适合 |
 | 3 | G3 package fetch reason + 回归脚本 | 开发调试和 Playwright-extra 脚本 | 低 | 适合 |
-| 4 | G4 fallback 注释和旧 modal 可见性审计 | 注释 / CSS guard / bridge 注释 | 低 | 适合 |
-| 5 | loading 语义再收敛 | UI 状态和文案 | 中 | 等 G1-G4 后做 |
+| 4 | G4 fallback 注释和旧 modal 可见性审计 | 注释 / CSS guard / bridge 注释 | 低 | 已完成 |
+| 5 | loading 语义再收敛 | UI 状态和文案 | 中 | 可作为下一轮轻量收尾 |
 | 6 | E3 自有播放内核 | timeline/audio/highlight | 高 | 暂不并入当前收尾 |
 
 阶段 G 完成后，本轮去补丁化可以认为“现阶段能安全做的已经收完”：公开控件有明确 owner，runtime package fetch 可追踪，旧 runtime modal 只作为 fallback / 执行层，下一步再进入 native renderer 或 E3 播放内核专项。

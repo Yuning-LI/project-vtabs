@@ -171,7 +171,7 @@ ${rootSelector} [data-public-runtime-dom-mount] #sheet .sheet-svg {
   transform-origin: top left !important;
 }
 
-/* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
+/* KEEP: Shell-managed metronome keeps the old runtime modal only as a hidden execution/status layer. */
 ${rootSelector}[${PUBLIC_RUNTIME_METRONOME_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #metronome-modal[data-vtabs-shell-managed] {
   position: absolute !important;
   left: -10000px !important;
@@ -190,7 +190,7 @@ ${rootSelector}[${PUBLIC_RUNTIME_METRONOME_STATE_ATTRIBUTE}] [data-public-runtim
   overflow: hidden !important;
 }
 
-/* KEEP: legacy fallback before the React shell metronome panel is available. */
+/* KEEP: Diagnostic/full-template fallback only; public pages should use the React shell metronome panel. */
 ${rootSelector}[${PUBLIC_RUNTIME_METRONOME_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #metronome-modal {
   position: relative !important;
   display: block !important;
@@ -281,7 +281,7 @@ ${rootSelector}[${PUBLIC_RUNTIME_METRONOME_STATE_ATTRIBUTE}] [data-public-runtim
   box-shadow: 0 8px 18px rgba(171, 85, 31, 0.22) !important;
 }
 
-/* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
+/* KEEP: Legacy playback overlays are not public UI after shell ownership migration. */
 ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] .lean-overlay {
   display: none !important;
 }
@@ -292,7 +292,7 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   display: none !important;
 }
 
-/* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
+/* KEEP: Shell-managed playback hides the old modal while reusing MidiPlayer/soundfont/highlight execution. */
 ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal[data-vtabs-shell-managed] {
   position: absolute !important;
   left: -10000px !important;
@@ -311,7 +311,7 @@ ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime
   overflow: hidden !important;
 }
 
-/* KEEP: legacy fallback before the React shell playback panel is available. */
+/* KEEP: Diagnostic/full-template fallback only; public pages should show the React shell playback panel. */
 ${rootSelector}[${PUBLIC_RUNTIME_PLAYBACK_STATE_ATTRIBUTE}] [data-public-runtime-dom-mount] #play-modal:not([data-vtabs-shell-managed]) {
   position: absolute !important;
   left: auto !important;

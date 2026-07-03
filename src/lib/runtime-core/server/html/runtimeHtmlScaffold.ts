@@ -159,7 +159,7 @@ export function buildRuntimeOverrideStyle(publicFeatures: Set<PublicRuntimePubli
     hiddenSelectors.push(...RUNTIME_PLAYBACK_DISABLED_SELECTORS)
   }
 
-  /* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
+  /* KEEP: React shell owns public playback/metronome UI; old modals are enabled only for runtime fallback/diagnostics. */
   if (!publicFeatures.has('metronome')) {
     hiddenSelectors.push(...RUNTIME_METRONOME_DISABLED_SELECTORS)
   }
@@ -302,14 +302,14 @@ ${RUNTIME_PLAYBACK_STATE_SELECTOR} .lean-overlay {
   display: none !important;
 }
 
-/* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
+/* KEEP: Hidden execution/fallback layer only; React shell owns visible playback controls. */
 ${RUNTIME_PLAYBACK_STATE_SELECTOR} #nosound-btn,
 ${RUNTIME_PLAYBACK_STATE_SELECTOR} #nosound-modal,
 ${RUNTIME_PLAYBACK_STATE_SELECTOR} #play-microphone-row {
   display: none !important;
 }
 
-/* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
+/* KEEP: Full-template diagnostic fallback only; the public song route should not expose this as its main UI. */
 ${RUNTIME_PLAYBACK_STATE_SELECTOR} #play-modal {
   left: auto !important;
   right: 14px !important;

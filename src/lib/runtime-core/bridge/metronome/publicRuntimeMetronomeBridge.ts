@@ -48,6 +48,8 @@ const PUBLIC_RUNTIME_METRONOME_BPM_LABELS = {
   '208': '208 Prestissimo'
 } as const
 
+// The default public metronome is a React/WebAudio shell panel. This bridge
+// keeps the old runtime Metronome reachable only for status/fallback contracts.
 export function buildPublicRuntimeMetronomeBridgeScript() {
   return `
   var publicMetronomeBridgeConfig = ${JSON.stringify(PUBLIC_RUNTIME_METRONOME_BRIDGE_CONFIG)};
@@ -217,6 +219,8 @@ export function buildPublicRuntimeMetronomeBridgeScript() {
   }
 
   function preparePublicMetronomeExecutionLayer(modal) {
+    // Keep the legacy modal mounted for runtime fallback/status, but never let
+    // it become the visible public metronome UI.
     if (!modal) {
       return;
     }

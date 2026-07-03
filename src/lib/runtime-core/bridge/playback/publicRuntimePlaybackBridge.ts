@@ -170,7 +170,8 @@ const PUBLIC_RUNTIME_PLAYBACK_MODAL_FOOTER_RESET_PROPERTIES = [
   'height'
 ] as const
 
-/* KEEP: 功能已迁移至自有界面，底层逻辑复用，禁止删除 */
+// Public pages render playback controls in React. This bridge keeps the old
+// runtime MidiPlayer/modal DOM as a hidden execution adapter and fallback.
 export function buildPublicRuntimePlaybackBridgeScript() {
   return `
   var publicPlaybackBridgeConfig = ${JSON.stringify(PUBLIC_RUNTIME_PLAYBACK_BRIDGE_CONFIG)};
@@ -345,6 +346,8 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   }
 
   function applyPublicPlaybackSettings(settings) {
+    // Shell-owned settings are mirrored into the legacy execution layer without
+    // treating the old modal as the visible source of truth.
     if (!settings || typeof settings !== 'object') {
       return;
     }
@@ -768,6 +771,8 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   }
 
   function openPublicPlaybackPanelFallback(playModal) {
+    // Only for explicit runtime fallback/diagnostics. The normal public UI is
+    // PublicRuntimePlaybackPanel outside the runtime container.
     if (!playModal) {
       return;
     }
@@ -1670,6 +1675,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     }
 
     document.documentElement.setAttribute(publicPlaybackBridgeConfig.attributes.publicPlayback, '1');
+    // Shell-managed means hidden execution layer, not user-facing panel.
     playModal.setAttribute(publicPlaybackBridgeConfig.attributes.shellManaged, '1');
     playModal.setAttribute('role', 'dialog');
     playModal.setAttribute('aria-label', 'Playback controls');
