@@ -716,7 +716,12 @@ export function buildPublicRuntimePlaybackBridgeScript() {
 
   function postPublicPlaybackStatus() {
     var status = getPublicPlaybackStatus();
-    if (publicPlaybackSessionStarted && status === 'idle' && Date.now() < publicPlaybackStatusLockUntil) {
+    if (
+      publicPlaybackSessionStarted &&
+      status === 'idle' &&
+      Date.now() < publicPlaybackStatusLockUntil &&
+      isPublicPlaybackLoading()
+    ) {
       status = 'loading';
     }
     if (status === 'idle') {

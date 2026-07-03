@@ -206,7 +206,11 @@ export function PublicRuntimePlaybackPanel({
               <span className="public-runtime-playback-selected-note-chip">
                 {selectedNoteText}
               </span>
-            ) : null}
+            ) : (
+              <span className="public-runtime-playback-from-note-hint">
+                {selectedNoteText}
+              </span>
+            )}
           </div>
         </div>
         <button
@@ -266,10 +270,6 @@ export function PublicRuntimePlaybackPanel({
           />
         ))}
       </div>
-
-      {!selectedNote ? (
-        <p className="public-runtime-playback-note-hint">{selectedNoteText}</p>
-      ) : null}
     </section>
   )
 }

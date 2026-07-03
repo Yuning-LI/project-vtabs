@@ -1108,6 +1108,14 @@
   text-overflow: ellipsis;
 }
 
+.public-runtime-playback-from-note-hint {
+  max-width: 18rem;
+  color: #6b5440;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
 .public-runtime-playback-selected-note-chip {
   display: inline-flex;
   align-items: center;
@@ -1291,14 +1299,6 @@
   color: #2f261f;
 }
 
-.public-runtime-playback-note-hint {
-  margin: -0.25rem 0 0;
-  color: #6b5440;
-  font-size: 0.78rem;
-  font-weight: 650;
-  line-height: 1.35;
-}
-
 @media (min-width: 768px) {
   .page-warm-container {
     padding: 2rem 2rem 3rem;
@@ -1385,6 +1385,11 @@
   .public-runtime-playback-from-note-group {
     flex: 1 1 100%;
     flex-wrap: wrap;
+  }
+
+  .public-runtime-playback-from-note-hint {
+    flex: 1 1 12rem;
+    max-width: none;
   }
 
   .public-runtime-playback-from-note-action {
