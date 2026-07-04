@@ -24,7 +24,10 @@ import {
   type PublicRuntimeHostModeSource
 } from '@/lib/runtime-core/publicRuntimeHostMode'
 import { PublicRuntimeStatus } from './PublicRuntimeStatus'
-import { PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE } from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
+import {
+  PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
+  PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE
+} from '@/lib/runtime-core/bridge/publicRuntimeMessageTypes'
 import { PublicRuntimeToolbar } from './PublicRuntimeToolbar'
 import { usePublicRuntimePlaybackState } from './usePublicRuntimePlayback'
 import { usePublicRuntimeQueryState } from './usePublicRuntimeQueryState'
@@ -514,6 +517,37 @@ export default function PublicRuntimeInteractiveShell({
     handleRuntimeReadyPlaybackCommand()
     applyRuntimeDisplaySettings()
   }, [applyRuntimeDisplaySettings, handleRuntimeReadyPlaybackCommand])
+  const handleRuntimeSettingNavigate = useCallback(
+    (href: string) => {
+      if (playbackStatus === 'playing') {
+        dispatchRuntimeCommand({
+          type: PUBLIC_RUNTIME_PLAYBACK_ACTION_MESSAGE,
+          songId,
+          action: 'pause'
+        })
+        setPlaybackStatus('idle')
+      }
+
+      if (playbackStatus === 'loading') {
+        dispatchRuntimeCommand({
+          type: PUBLIC_RUNTIME_PLAYBACK_STOP_MESSAGE,
+          songId
+        })
+        setPlaybackStatus('idle')
+        resetPlaybackLoadingProgress()
+      }
+
+      navigateWithinSongPage(href)
+    },
+    [
+      dispatchRuntimeCommand,
+      navigateWithinSongPage,
+      playbackStatus,
+      resetPlaybackLoadingProgress,
+      setPlaybackStatus,
+      songId
+    ]
+  )
 
   const {
     handleRuntimeFrameLoad,
@@ -577,7 +611,7 @@ export default function PublicRuntimeInteractiveShell({
         selects={selects}
         toggles={toggles}
         actions={actions}
-        onNavigate={navigateWithinSongPage}
+        onNavigate={handleRuntimeSettingNavigate}
         songId={songId}
         runtimeHostMode={runtimeHostMode}
         normalizedQueryState={normalizedQueryState}

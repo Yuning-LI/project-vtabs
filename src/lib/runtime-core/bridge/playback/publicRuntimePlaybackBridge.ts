@@ -199,7 +199,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   var publicPlaybackActiveMidiPlayer = null;
   var publicPlaybackActiveAudioNodes = [];
   var publicPlaybackPageLifecycleCleanupInstalled = false;
-  var publicPlaybackSuppressRefreshUntil = 0;
+  var publicPlaybackSuppressLegacyAudioUntil = 0;
   var publicPlaybackBridgeInstanceId = 'vtabs-public-playback-' + Date.now() + '-' + Math.random().toString(36).slice(2);
   var postPublicPlaybackStatusThrottled = createPublicRuntimeThrottledTask(function () {
     normalizePublicPlaybackPanelButtonState(document.getElementById(publicPlaybackBridgeConfig.ids.playModal));
@@ -676,8 +676,14 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     if (!hasPublicPlayback) {
       return;
     }
-    if (publicPlaybackShellPanelOpen && getPublicPlaybackStatus() !== 'playing') {
-      publicPlaybackSuppressRefreshUntil = Date.now() + 1800;
+    if (
+      publicPlaybackShellPanelOpen ||
+      publicPlaybackSessionStarted ||
+      publicPlaybackPaused ||
+      publicPlaybackResumeAvailable ||
+      getPublicPlaybackStatus() === 'playing'
+    ) {
+      publicPlaybackSuppressLegacyAudioUntil = Date.now() + 2600;
       stopTrackedPublicPlaybackAudioNodes();
     }
     if (publicPlaybackPaused) {
@@ -1440,11 +1446,11 @@ export function buildPublicRuntimePlaybackBridgeScript() {
 
     var originalRefresh = prototype.refresh;
     prototype.refresh = function () {
-      if (
-        publicPlaybackShellPanelOpen &&
-        Date.now() < publicPlaybackSuppressRefreshUntil &&
-        getPublicPlaybackStatus() !== 'playing'
-      ) {
+      if (typeof window.$ !== 'function') {
+        return undefined;
+      }
+
+      if (shouldSuppressPublicPlaybackLegacyAudio()) {
         stopActivePublicPlaybackPlayer(this, { resetProgress: false, notifyStop: false });
         stopTrackedPublicPlaybackAudioNodes();
         publicPlaybackResumeAvailable = false;
@@ -1456,6 +1462,32 @@ export function buildPublicRuntimePlaybackBridgeScript() {
       return originalRefresh.apply(this, arguments);
     };
     prototype.__vtabsPublicPlaybackRefreshGuardHooked = true;
+  }
+
+  function installPublicPlaybackLegacyTickGuard() {
+    var runtimeMidiContext = getPublicRuntimeGlobal('MidiContext');
+    if (
+      !hasPublicPlayback ||
+      !runtimeMidiContext ||
+      typeof runtimeMidiContext.tick !== 'function' ||
+      runtimeMidiContext.__vtabsPublicPlaybackTickGuardHooked === true
+    ) {
+      return;
+    }
+
+    var originalTick = runtimeMidiContext.tick;
+    runtimeMidiContext.tick = function () {
+      if (shouldSuppressPublicPlaybackLegacyAudio()) {
+        return null;
+      }
+
+      return originalTick.apply(this, arguments);
+    };
+    runtimeMidiContext.__vtabsPublicPlaybackTickGuardHooked = true;
+  }
+
+  function shouldSuppressPublicPlaybackLegacyAudio() {
+    return Date.now() < publicPlaybackSuppressLegacyAudioUntil;
   }
 
   function installPublicPlaybackSinglePlayerGuard() {
@@ -1799,6 +1831,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackSoundfontGuard();
     installPublicPlaybackSinglePlayerGuard();
     installPublicPlaybackRefreshGuard();
+    installPublicPlaybackLegacyTickGuard();
     installPublicPlaybackPageLifecycleCleanup();
     replayPublicPlaybackPendingSettings();
   }
@@ -2012,6 +2045,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackCountInOverride();
     installPublicPlaybackSinglePlayerGuard();
     installPublicPlaybackRefreshGuard();
+    installPublicPlaybackLegacyTickGuard();
     installPublicPlaybackPageLifecycleCleanup();
     installPublicPlaybackStatusObserver();
     installPublicPlaybackPanelObserver();
