@@ -5,6 +5,15 @@ export {
   type FingeringInstrumentId
 } from './registry.ts'
 export {
+  RECORDER8_BAROQUE_FINGERING_DEFINITION,
+  RECORDER8_BAROQUE_FINGERING_MAP,
+  RECORDER8_FINGERING_VISUAL_SPEC,
+  RECORDER8_GERMAN_FINGERING_DEFINITION,
+  RECORDER8_GERMAN_FINGERING_MAP,
+  formatRecorder8DisplayPitch,
+  getRecorder8FingeringState
+} from './instruments/recorder8.ts'
+export {
   W6_FINGERING_DEFINITION,
   W6_FINGERING_MAP,
   W6_FINGERING_VISUAL_SPEC,

@@ -82,6 +82,9 @@ export function renderFingeringSvgContent(input: {
     ? `<desc id="${escapeSvgAttribute(input.descId)}">${escapeSvgText(input.desc)}</desc>`
     : ''
   const body = renderBody(input.visualSpec, gradientId)
+  const decorations = (input.visualSpec.decorations ?? [])
+    .map(renderDecoration)
+    .join('')
   const holes = input.visualSpec.holeOrder
     .map(holeId => renderControl({
       id: holeId,
@@ -92,7 +95,7 @@ export function renderFingeringSvgContent(input: {
   const markers = (input.state.markers ?? [])
     .map(markerId => renderMarker(markerId, input.visualSpec))
     .join('')
-  const content = `${body}${holes}${markers}`
+  const content = `${body}${decorations}${holes}${markers}`
   const wrapped = input.visualSpec.visualTransform
     ? `<g transform="${escapeSvgAttribute(input.visualSpec.visualTransform)}">${content}</g>`
     : content
@@ -125,6 +128,22 @@ function renderBody(visualSpec: FingeringVisualSpec, gradientId: string) {
     'stroke-linejoin="round"',
     '/>'
   ].join(' ')
+}
+
+function renderDecoration(decoration: NonNullable<FingeringVisualSpec['decorations']>[number]) {
+  const common = [
+    `fill="${escapeSvgAttribute(decoration.fill)}"`,
+    `stroke="${escapeSvgAttribute(decoration.stroke)}"`,
+    `stroke-width="${decoration.strokeWidth}"`,
+    `stroke-linecap="${escapeSvgAttribute(decoration.strokeLineCap ?? 'round')}"`,
+    `stroke-linejoin="${escapeSvgAttribute(decoration.strokeLineJoin ?? 'round')}"`
+  ].join(' ')
+
+  if (decoration.kind === 'ellipse') {
+    return `<ellipse cx="${decoration.cx}" cy="${decoration.cy}" rx="${decoration.rx}" ry="${decoration.ry}" ${common} />`
+  }
+
+  return `<path d="${escapeSvgAttribute(decoration.path)}" ${common} />`
 }
 
 function renderControl(input: {

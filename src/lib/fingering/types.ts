@@ -23,6 +23,29 @@ export type FingeringMarkerVisualSpec = {
   strokeWidth: number
 }
 
+export type FingeringDecorationVisualSpec =
+  | {
+      kind: 'path'
+      path: string
+      fill: string
+      stroke: string
+      strokeWidth: number
+      strokeLineCap?: 'butt' | 'round' | 'square'
+      strokeLineJoin?: 'round' | 'miter' | 'bevel'
+    }
+  | {
+      kind: 'ellipse'
+      cx: number
+      cy: number
+      rx: number
+      ry: number
+      fill: string
+      stroke: string
+      strokeWidth: number
+      strokeLineCap?: 'butt' | 'round' | 'square'
+      strokeLineJoin?: 'round' | 'miter' | 'bevel'
+    }
+
 export type FingeringGradientStop = {
   offset: string
   color: string
@@ -47,6 +70,7 @@ export type FingeringVisualSpec = {
   openHole: FingeringControlStyle
   closedHole: FingeringControlStyle
   halfHole?: FingeringHalfHoleVisualSpec
+  decorations?: readonly FingeringDecorationVisualSpec[]
   gradient: FingeringGradientSpec
   holeOrder: readonly string[]
   holes: Record<string, FingeringHoleVisualSpec>

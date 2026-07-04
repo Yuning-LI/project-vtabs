@@ -1,6 +1,7 @@
 import {
   O6_FINGERING_VISUAL_SPEC,
   O12_FINGERING_VISUAL_SPEC,
+  RECORDER8_FINGERING_VISUAL_SPEC,
   W6_FINGERING_VISUAL_SPEC,
   renderFingeringSvg,
   resolveFingering
@@ -24,6 +25,18 @@ const SAMPLE_CASES = [
     label: 'W6',
     midiValues: [72, 78, 96],
     expectedControlCount: W6_FINGERING_VISUAL_SPEC.holeOrder.length
+  },
+  {
+    instrumentId: 'r8b',
+    label: 'R8B',
+    midiValues: [72, 88, 98],
+    expectedControlCount: RECORDER8_FINGERING_VISUAL_SPEC.holeOrder.length
+  },
+  {
+    instrumentId: 'r8g',
+    label: 'R8G',
+    midiValues: [72, 90, 98],
+    expectedControlCount: RECORDER8_FINGERING_VISUAL_SPEC.holeOrder.length
   }
 ] as const
 

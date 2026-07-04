@@ -2,6 +2,8 @@ import { O6_FINGERING_SYMBOL_DICT } from '../../visual/o6FingeringData.ts'
 import { PUBLIC_O6_FINGERING_VISUAL_SPEC } from '../../visual/o6PublicVisualSpec.ts'
 import { O12_FINGERING_DICT } from '../../visual/o12FingeringData.ts'
 import { PUBLIC_O12_FINGERING_VISUAL_SPEC } from '../../visual/o12PublicVisualSpec.ts'
+import { RECORDER8_FINGERING_DICT } from '../../visual/recorder8FingeringData.ts'
+import { PUBLIC_RECORDER8_FINGERING_VISUAL_SPEC } from '../../visual/recorder8PublicVisualSpec.ts'
 import { W6_FINGERING_DICT } from '../../visual/w6FingeringData.ts'
 import { PUBLIC_W6_FINGERING_VISUAL_SPEC } from '../../visual/w6PublicVisualSpec.ts'
 
@@ -140,6 +142,8 @@ export function buildPublicRuntimeSvgBridgeScript() {
   var publicO6FingeringVisualSpec = ${JSON.stringify(PUBLIC_O6_FINGERING_VISUAL_SPEC)};
   var publicO12FingeringDict = ${JSON.stringify(O12_FINGERING_DICT)};
   var publicO12FingeringVisualSpec = ${JSON.stringify(PUBLIC_O12_FINGERING_VISUAL_SPEC)};
+  var publicRecorder8FingeringDict = ${JSON.stringify(RECORDER8_FINGERING_DICT)};
+  var publicRecorder8FingeringVisualSpec = ${JSON.stringify(PUBLIC_RECORDER8_FINGERING_VISUAL_SPEC)};
   var publicW6FingeringDict = ${JSON.stringify(W6_FINGERING_DICT)};
   var publicW6FingeringVisualSpec = ${JSON.stringify(PUBLIC_W6_FINGERING_VISUAL_SPEC)};
   var letterTrackWarned = false;
@@ -284,6 +288,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
       ensureClassicPublicFingeringGradients(svg);
       applyClassicPublicFingeringPalette(svg);
       applyClassicPublicFingeringDetailStyle(svg);
+      applyPublicRecorder8FingeringRenderer(svg);
       applyClassicPublicRecorder8Shape(svg);
       applyClassicPublicO12HoleScale(svg);
       applyClassicPublicO12HolePosition(svg);
@@ -761,6 +766,70 @@ export function buildPublicRuntimeSvgBridgeScript() {
     );
   }
 
+  function applyPublicRecorder8FingeringRenderer(svg) {
+    if (!svg || !publicRecorder8FingeringVisualSpec || !publicRecorder8FingeringDict) {
+      return;
+    }
+
+    Array.prototype.slice
+      .call(svg.querySelectorAll(publicSvgBridgeConfig.selectors.symbols))
+      .forEach(function (symbol) {
+        var id = symbol.getAttribute('id') || '';
+        var stateKey = getPublicRecorder8StateKeyFromRuntimeSymbolId(id);
+        if (!stateKey) {
+          return;
+        }
+
+        var state = publicRecorder8FingeringDict[stateKey];
+        if (
+          !state ||
+          !Array.isArray(state.controls) ||
+          state.controls.length < publicRecorder8FingeringVisualSpec.holeOrder.length
+        ) {
+          return;
+        }
+
+        renderPublicRecorder8FingeringSymbol(symbol, state);
+      });
+  }
+
+  function getPublicRecorder8StateKeyFromRuntimeSymbolId(id) {
+    var match = String(id || '').match(/^recorder8Outline(\\d+)([BG])$/i);
+    if (!match) {
+      return null;
+    }
+
+    var midi = Number(match[1]);
+    var system = String(match[2] || '').toUpperCase();
+    if (!isFinite(midi) || midi < 1 || (system !== 'B' && system !== 'G')) {
+      return null;
+    }
+
+    return String(midi) + system;
+  }
+
+  function renderPublicRecorder8FingeringSymbol(symbol, state) {
+    clearPublicRecorder8LegacyAttributes(symbol);
+    renderPublicFingeringSymbol(
+      symbol,
+      state,
+      publicRecorder8FingeringVisualSpec,
+      'data-vtabs-recorder8-renderer',
+      'vtabs-recorder8-body-gradient',
+      'data-vtabs-recorder8-body-gradient-fallback'
+    );
+  }
+
+  function clearPublicRecorder8LegacyAttributes(symbol) {
+    [
+      'data-vtabs-recorder8-back-hole',
+      'data-vtabs-recorder8-front-hole-position',
+      'data-vtabs-recorder8-hole-scale'
+    ].forEach(function (attributeName) {
+      symbol.removeAttribute(attributeName);
+    });
+  }
+
   function renderPublicFingeringSymbol(
     symbol,
     state,
@@ -807,6 +876,12 @@ export function buildPublicRuntimeSvgBridgeScript() {
     body.setAttribute('stroke-linejoin', 'round');
     visualRoot.appendChild(body);
 
+    if (Array.isArray(spec.decorations)) {
+      spec.decorations.forEach(function (decoration) {
+        appendPublicFingeringDecoration(visualRoot, decoration);
+      });
+    }
+
     spec.holeOrder.forEach(function (holeId, index) {
       var hole = spec.holes[holeId];
       if (!hole) {
@@ -850,6 +925,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
         markerPath.setAttribute('fill', marker.fill);
         markerPath.setAttribute('stroke', marker.stroke);
         markerPath.setAttribute('stroke-width', String(marker.strokeWidth));
+        markerPath.setAttribute('stroke-linecap', 'round');
         markerPath.setAttribute('stroke-linejoin', 'round');
         visualRoot.appendChild(markerPath);
       });
@@ -863,6 +939,29 @@ export function buildPublicRuntimeSvgBridgeScript() {
     symbol.setAttribute('viewBox', spec.viewBox);
     symbol.setAttribute(markerAttribute, '1');
     symbol.appendChild(contentRoot);
+  }
+
+  function appendPublicFingeringDecoration(root, decoration) {
+    if (!decoration || !decoration.kind) {
+      return;
+    }
+
+    var node = decoration.kind === 'ellipse' ? createSvgNode('ellipse') : createSvgNode('path');
+    if (decoration.kind === 'ellipse') {
+      node.setAttribute('cx', String(decoration.cx));
+      node.setAttribute('cy', String(decoration.cy));
+      node.setAttribute('rx', String(decoration.rx));
+      node.setAttribute('ry', String(decoration.ry));
+    } else {
+      node.setAttribute('d', decoration.path);
+    }
+
+    node.setAttribute('fill', decoration.fill);
+    node.setAttribute('stroke', decoration.stroke);
+    node.setAttribute('stroke-width', String(decoration.strokeWidth));
+    node.setAttribute('stroke-linecap', decoration.strokeLineCap || 'round');
+    node.setAttribute('stroke-linejoin', decoration.strokeLineJoin || 'round');
+    root.appendChild(node);
   }
 
   function normalizePublicFingeringState(state) {
@@ -970,7 +1069,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
       .call(svg.querySelectorAll(publicSvgBridgeConfig.selectors.symbols))
       .forEach(function (symbol) {
         var id = symbol.getAttribute('id') || '';
-        if (!/recorder8Outline/i.test(id)) {
+        if (!/recorder8Outline/i.test(id) || symbol.getAttribute('data-vtabs-recorder8-renderer') === '1') {
           return;
         }
 
