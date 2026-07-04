@@ -458,7 +458,7 @@ publicRuntimeSvgBridge.ts
 
 ### F3：迁移 O6 / Recorder / Whistle
 
-Status: in progress. F3.1 `o6` is complete: 6-hole ocarina now has its own fingering symbol states, visual spec, registry entry, and runtime symbol adapter. `w6` and recorder remain pending.
+Status: in progress. F3.1 `o6` and F3.2 `w6` are complete: both 6-hole ocarina and tin whistle now have their own fingering symbol states, visual specs, registry entries, and runtime symbol adapters. Recorder remains pending.
 
 目标：把当前公开乐器的形状修正从 bridge patch 移到 instrument spec。
 
@@ -474,7 +474,7 @@ Status: in progress. F3.1 `o6` is complete: 6-hole ocarina now has its own finge
 | 顺序 | 乐器 | 原因 |
 |------|------|------|
 | 1 | `o6` | 已完成；与 O12 最接近，风险低 |
-| 2 | `w6` | 形态简单，适合验证非陶笛类 spec |
+| 2 | `w6` | 已完成；形态简单，已验证非陶笛类 spec |
 | 3 | `r8b` / `r8g` | 背孔、半孔、碰撞间距复杂，最后迁 |
 
 验收：

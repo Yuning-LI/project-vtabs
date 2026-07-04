@@ -1,6 +1,7 @@
 import {
   O6_FINGERING_VISUAL_SPEC,
   O12_FINGERING_VISUAL_SPEC,
+  W6_FINGERING_VISUAL_SPEC,
   renderFingeringSvg,
   resolveFingering
 } from '../src/lib/fingering/index.ts'
@@ -17,6 +18,12 @@ const SAMPLE_CASES = [
     label: 'O6',
     midiValues: [72, 79, 87],
     expectedControlCount: O6_FINGERING_VISUAL_SPEC.holeOrder.length
+  },
+  {
+    instrumentId: 'w6',
+    label: 'W6',
+    midiValues: [72, 78, 96],
+    expectedControlCount: W6_FINGERING_VISUAL_SPEC.holeOrder.length
   }
 ] as const
 

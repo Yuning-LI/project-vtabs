@@ -1,3 +1,4 @@
+import { W6_FINGERING_DEFINITION } from './instruments/whistle6.ts'
 import { O6_FINGERING_DEFINITION } from './instruments/o6.ts'
 import { O12_FINGERING_DEFINITION } from './instruments/o12.ts'
 import type {
@@ -6,6 +7,7 @@ import type {
 } from './types.ts'
 
 const FINGERING_DEFINITIONS = {
+  [W6_FINGERING_DEFINITION.id]: W6_FINGERING_DEFINITION,
   [O6_FINGERING_DEFINITION.id]: O6_FINGERING_DEFINITION,
   [O12_FINGERING_DEFINITION.id]: O12_FINGERING_DEFINITION
 } as const satisfies Record<string, FingeringInstrumentDefinition>

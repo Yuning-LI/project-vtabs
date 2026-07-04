@@ -89,7 +89,10 @@ export function renderFingeringSvgContent(input: {
       state: input.state.controls[holeId] ?? 'unused'
     }))
     .join('')
-  const content = `${body}${holes}`
+  const markers = (input.state.markers ?? [])
+    .map(markerId => renderMarker(markerId, input.visualSpec))
+    .join('')
+  const content = `${body}${holes}${markers}`
   const wrapped = input.visualSpec.visualTransform
     ? `<g transform="${escapeSvgAttribute(input.visualSpec.visualTransform)}">${content}</g>`
     : content
@@ -156,20 +159,50 @@ function renderHalfControl(
 ) {
   const open = visualSpec.openHole
   const closed = visualSpec.closedHole
-  const left = [
-    `M ${hole.cx} ${hole.cy - hole.r}`,
-    `A ${hole.r} ${hole.r} 0 0 0 ${hole.cx} ${hole.cy + hole.r}`,
-    `L ${hole.cx} ${hole.cy}`,
-    'Z'
-  ].join(' ')
+  const openSide = visualSpec.halfHole?.openSide
+
+  if (openSide === 'left' || openSide === 'right') {
+    const halfOpen = renderHalfPath(hole, openSide)
+
+    return [
+      `<g data-fingering-control="${escapeSvgAttribute(id)}" data-fingering-state="half">`,
+      `<circle cx="${hole.cx}" cy="${hole.cy}" r="${hole.r}" fill="${escapeSvgAttribute(closed.fill)}" stroke="${escapeSvgAttribute(closed.stroke)}" stroke-width="${closed.strokeWidth}" />`,
+      `<path d="${escapeSvgAttribute(halfOpen)}" fill="${escapeSvgAttribute(open.fill)}" stroke="${escapeSvgAttribute(open.stroke)}" stroke-width="${open.strokeWidth}" stroke-linecap="round" />`,
+      '</g>'
+    ].join('')
+  }
+
+  const halfClosed = renderHalfPath(hole, 'left')
 
   return [
     `<g data-fingering-control="${escapeSvgAttribute(id)}" data-fingering-state="half">`,
     `<circle cx="${hole.cx}" cy="${hole.cy}" r="${hole.r}" fill="${escapeSvgAttribute(open.fill)}" stroke="${escapeSvgAttribute(open.stroke)}" stroke-width="${open.strokeWidth}" />`,
-    `<path d="${escapeSvgAttribute(left)}" fill="${escapeSvgAttribute(closed.fill)}" stroke="none" />`,
+    `<path d="${escapeSvgAttribute(halfClosed)}" fill="${escapeSvgAttribute(closed.fill)}" stroke="none" />`,
     `<circle cx="${hole.cx}" cy="${hole.cy}" r="${hole.r}" fill="none" stroke="${escapeSvgAttribute(open.stroke)}" stroke-width="${open.strokeWidth}" />`,
     '</g>'
   ].join('')
+}
+
+function renderHalfPath(
+  hole: { cx: number; cy: number; r: number },
+  side: 'left' | 'right'
+) {
+  const sweepFlag = side === 'left' ? 0 : 1
+  return [
+    `M ${hole.cx} ${hole.cy - hole.r}`,
+    `A ${hole.r} ${hole.r} 0 0 ${sweepFlag} ${hole.cx} ${hole.cy + hole.r}`,
+    `L ${hole.cx} ${hole.cy}`,
+    'Z'
+  ].join(' ')
+}
+
+function renderMarker(markerId: string, visualSpec: FingeringVisualSpec) {
+  const marker = visualSpec.markers?.[markerId]
+  if (!marker) {
+    return ''
+  }
+
+  return `<path data-fingering-marker="${escapeSvgAttribute(markerId)}" d="${escapeSvgAttribute(marker.path)}" fill="${escapeSvgAttribute(marker.fill)}" stroke="${escapeSvgAttribute(marker.stroke)}" stroke-width="${marker.strokeWidth}" stroke-linejoin="round" />`
 }
 
 function sanitizeSvgId(value: string) {

@@ -5,6 +5,13 @@ export {
   type FingeringInstrumentId
 } from './registry.ts'
 export {
+  W6_FINGERING_DEFINITION,
+  W6_FINGERING_MAP,
+  W6_FINGERING_VISUAL_SPEC,
+  formatW6DisplayPitch,
+  getW6FingeringState
+} from './instruments/whistle6.ts'
+export {
   O6_FINGERING_DEFINITION,
   O6_FINGERING_MAP,
   O6_FINGERING_VISUAL_SPEC,

@@ -6,7 +6,18 @@ export type FingeringHoleVisualSpec = {
   r: number
 }
 
+export type FingeringHalfHoleVisualSpec = {
+  openSide?: 'left' | 'right'
+}
+
 export type FingeringControlStyle = {
+  fill: string
+  stroke: string
+  strokeWidth: number
+}
+
+export type FingeringMarkerVisualSpec = {
+  path: string
   fill: string
   stroke: string
   strokeWidth: number
@@ -35,15 +46,18 @@ export type FingeringVisualSpec = {
   visualTransform?: string
   openHole: FingeringControlStyle
   closedHole: FingeringControlStyle
+  halfHole?: FingeringHalfHoleVisualSpec
   gradient: FingeringGradientSpec
   holeOrder: readonly string[]
   holes: Record<string, FingeringHoleVisualSpec>
+  markers?: Record<string, FingeringMarkerVisualSpec>
 }
 
 export type FingeringState = {
   pitchMidi: number
   label: string
   controls: Record<string, FingeringControlState>
+  markers?: readonly string[]
   warnings?: string[]
 }
 

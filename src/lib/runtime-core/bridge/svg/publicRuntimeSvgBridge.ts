@@ -2,6 +2,8 @@ import { O6_FINGERING_SYMBOL_DICT } from '../../visual/o6FingeringData.ts'
 import { PUBLIC_O6_FINGERING_VISUAL_SPEC } from '../../visual/o6PublicVisualSpec.ts'
 import { O12_FINGERING_DICT } from '../../visual/o12FingeringData.ts'
 import { PUBLIC_O12_FINGERING_VISUAL_SPEC } from '../../visual/o12PublicVisualSpec.ts'
+import { W6_FINGERING_DICT } from '../../visual/w6FingeringData.ts'
+import { PUBLIC_W6_FINGERING_VISUAL_SPEC } from '../../visual/w6PublicVisualSpec.ts'
 
 const PUBLIC_RUNTIME_SVG_BRIDGE_CONFIG = {
   attributes: {
@@ -138,6 +140,8 @@ export function buildPublicRuntimeSvgBridgeScript() {
   var publicO6FingeringVisualSpec = ${JSON.stringify(PUBLIC_O6_FINGERING_VISUAL_SPEC)};
   var publicO12FingeringDict = ${JSON.stringify(O12_FINGERING_DICT)};
   var publicO12FingeringVisualSpec = ${JSON.stringify(PUBLIC_O12_FINGERING_VISUAL_SPEC)};
+  var publicW6FingeringDict = ${JSON.stringify(W6_FINGERING_DICT)};
+  var publicW6FingeringVisualSpec = ${JSON.stringify(PUBLIC_W6_FINGERING_VISUAL_SPEC)};
   var letterTrackWarned = false;
 
   function setSheetPending(isPending) {
@@ -287,6 +291,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
       applyClassicPublicO12VisualScale(svg);
       applyPublicO12FingeringRenderer(svg);
       applyPublicO6FingeringRenderer(svg);
+      applyPublicW6FingeringRenderer(svg);
       applyClassicPublicRecorder8CollisionSpacing(svg);
       applyClassicPublicWhistle6Shape(svg);
       applyClassicPublicO6Shape(svg);
@@ -708,6 +713,54 @@ export function buildPublicRuntimeSvgBridgeScript() {
     );
   }
 
+  function applyPublicW6FingeringRenderer(svg) {
+    if (!svg || !publicW6FingeringVisualSpec || !publicW6FingeringDict) {
+      return;
+    }
+
+    Array.prototype.slice
+      .call(svg.querySelectorAll(publicSvgBridgeConfig.selectors.symbols))
+      .forEach(function (symbol) {
+        var id = symbol.getAttribute('id') || '';
+        var midi = getPublicW6MidiFromRuntimeSymbolId(id);
+        if (!midi) {
+          return;
+        }
+
+        var state = publicW6FingeringDict[String(midi)] || publicW6FingeringDict[midi];
+        if (!state || !Array.isArray(state.controls) || state.controls.length < publicW6FingeringVisualSpec.holeOrder.length) {
+          return;
+        }
+
+        renderPublicW6FingeringSymbol(symbol, state);
+      });
+  }
+
+  function getPublicW6MidiFromRuntimeSymbolId(id) {
+    var match = String(id || '').match(/^whistle6Outline(\\d+)$/i);
+    if (!match) {
+      return null;
+    }
+
+    var midi = Number(match[1]);
+    if (!isFinite(midi) || midi < 1) {
+      return null;
+    }
+
+    return midi;
+  }
+
+  function renderPublicW6FingeringSymbol(symbol, state) {
+    renderPublicFingeringSymbol(
+      symbol,
+      state,
+      publicW6FingeringVisualSpec,
+      'data-vtabs-w6-renderer',
+      'vtabs-w6-body-gradient',
+      'data-vtabs-w6-body-gradient-fallback'
+    );
+  }
+
   function renderPublicFingeringSymbol(
     symbol,
     state,
@@ -718,6 +771,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
   ) {
     var symbolId = symbol.getAttribute('id') || 'fingering';
     var gradientId = sanitizePublicRuntimeSvgId(symbolId + '-' + gradientIdSuffix);
+    var renderedState = normalizePublicFingeringState(state);
     var contentRoot = createSvgNode('g');
     contentRoot.setAttribute(markerAttribute, '1');
 
@@ -759,11 +813,21 @@ export function buildPublicRuntimeSvgBridgeScript() {
         return;
       }
 
-      var isClosed = state[index] === 1;
+      var controlState = normalizePublicFingeringControlState(renderedState.controls[index]);
+      if (controlState === 'unused') {
+        return;
+      }
+
+      if (controlState === 'half') {
+        appendPublicFingeringHalfControl(visualRoot, holeId, hole, spec);
+        return;
+      }
+
+      var isClosed = controlState === 'closed' || controlState === 'vent';
       var style = isClosed ? spec.closedHole : spec.openHole;
       var circle = createSvgNode('circle');
       circle.setAttribute('data-fingering-control', holeId);
-      circle.setAttribute('data-fingering-state', isClosed ? 'closed' : 'open');
+      circle.setAttribute('data-fingering-state', controlState);
       circle.setAttribute('cx', String(hole.cx));
       circle.setAttribute('cy', String(hole.cy));
       circle.setAttribute('r', String(hole.r));
@@ -773,6 +837,24 @@ export function buildPublicRuntimeSvgBridgeScript() {
       visualRoot.appendChild(circle);
     });
 
+    if (spec.markers && Array.isArray(renderedState.markers)) {
+      renderedState.markers.forEach(function (markerId) {
+        var marker = spec.markers[markerId];
+        if (!marker) {
+          return;
+        }
+
+        var markerPath = createSvgNode('path');
+        markerPath.setAttribute('data-fingering-marker', markerId);
+        markerPath.setAttribute('d', marker.path);
+        markerPath.setAttribute('fill', marker.fill);
+        markerPath.setAttribute('stroke', marker.stroke);
+        markerPath.setAttribute('stroke-width', String(marker.strokeWidth));
+        markerPath.setAttribute('stroke-linejoin', 'round');
+        visualRoot.appendChild(markerPath);
+      });
+    }
+
     contentRoot.appendChild(visualRoot);
 
     Array.prototype.slice.call(symbol.childNodes).forEach(function (node) {
@@ -781,6 +863,101 @@ export function buildPublicRuntimeSvgBridgeScript() {
     symbol.setAttribute('viewBox', spec.viewBox);
     symbol.setAttribute(markerAttribute, '1');
     symbol.appendChild(contentRoot);
+  }
+
+  function normalizePublicFingeringState(state) {
+    if (Array.isArray(state)) {
+      return {
+        controls: state,
+        markers: []
+      };
+    }
+
+    return {
+      controls: Array.isArray(state && state.controls) ? state.controls : [],
+      markers: Array.isArray(state && state.markers) ? state.markers : []
+    };
+  }
+
+  function normalizePublicFingeringControlState(value) {
+    if (value === 1 || value === 'closed') {
+      return 'closed';
+    }
+    if (value === 2 || value === 'half') {
+      return 'half';
+    }
+    if (value === 'vent') {
+      return 'vent';
+    }
+    if (value === 'unused') {
+      return 'unused';
+    }
+    return 'open';
+  }
+
+  function appendPublicFingeringHalfControl(visualRoot, holeId, hole, spec) {
+    var group = createSvgNode('g');
+    group.setAttribute('data-fingering-control', holeId);
+    group.setAttribute('data-fingering-state', 'half');
+
+    var open = spec.openHole;
+    var closed = spec.closedHole;
+    var halfConfig = spec.halfHole || {};
+    if (halfConfig.openSide === 'left' || halfConfig.openSide === 'right') {
+      var baseCircle = createSvgNode('circle');
+      baseCircle.setAttribute('cx', String(hole.cx));
+      baseCircle.setAttribute('cy', String(hole.cy));
+      baseCircle.setAttribute('r', String(hole.r));
+      baseCircle.setAttribute('fill', closed.fill);
+      baseCircle.setAttribute('stroke', closed.stroke);
+      baseCircle.setAttribute('stroke-width', String(closed.strokeWidth));
+      group.appendChild(baseCircle);
+
+      var openHalf = createSvgNode('path');
+      openHalf.setAttribute('d', buildPublicFingeringHalfPath(hole, halfConfig.openSide));
+      openHalf.setAttribute('fill', open.fill);
+      openHalf.setAttribute('stroke', open.stroke);
+      openHalf.setAttribute('stroke-width', String(open.strokeWidth));
+      openHalf.setAttribute('stroke-linecap', 'round');
+      group.appendChild(openHalf);
+      visualRoot.appendChild(group);
+      return;
+    }
+
+    var openCircle = createSvgNode('circle');
+    openCircle.setAttribute('cx', String(hole.cx));
+    openCircle.setAttribute('cy', String(hole.cy));
+    openCircle.setAttribute('r', String(hole.r));
+    openCircle.setAttribute('fill', open.fill);
+    openCircle.setAttribute('stroke', open.stroke);
+    openCircle.setAttribute('stroke-width', String(open.strokeWidth));
+    group.appendChild(openCircle);
+
+    var closedHalf = createSvgNode('path');
+    closedHalf.setAttribute('d', buildPublicFingeringHalfPath(hole, 'left'));
+    closedHalf.setAttribute('fill', closed.fill);
+    closedHalf.setAttribute('stroke', 'none');
+    group.appendChild(closedHalf);
+
+    var outline = createSvgNode('circle');
+    outline.setAttribute('cx', String(hole.cx));
+    outline.setAttribute('cy', String(hole.cy));
+    outline.setAttribute('r', String(hole.r));
+    outline.setAttribute('fill', 'none');
+    outline.setAttribute('stroke', open.stroke);
+    outline.setAttribute('stroke-width', String(open.strokeWidth));
+    group.appendChild(outline);
+    visualRoot.appendChild(group);
+  }
+
+  function buildPublicFingeringHalfPath(hole, side) {
+    var sweepFlag = side === 'left' ? 0 : 1;
+    return [
+      'M ' + hole.cx + ' ' + (hole.cy - hole.r),
+      'A ' + hole.r + ' ' + hole.r + ' 0 0 ' + sweepFlag + ' ' + hole.cx + ' ' + (hole.cy + hole.r),
+      'L ' + hole.cx + ' ' + hole.cy,
+      'Z'
+    ].join(' ');
   }
 
   function applyClassicPublicRecorder8Shape(svg) {
@@ -1131,7 +1308,11 @@ export function buildPublicRuntimeSvgBridgeScript() {
   function applyClassicPublicWhistle6Shape(svg) {
     Array.prototype.slice.call(svg.querySelectorAll(publicSvgBridgeConfig.selectors.symbols)).forEach(function (symbol) {
       var id = symbol.getAttribute('id') || '';
-      if (!/whistle6Outline/i.test(id) || symbol.getAttribute('data-vtabs-whistle6-shape') === '1') {
+      if (
+        !/whistle6Outline/i.test(id) ||
+        symbol.getAttribute('data-vtabs-w6-renderer') === '1' ||
+        symbol.getAttribute('data-vtabs-whistle6-shape') === '1'
+      ) {
         return;
       }
 
