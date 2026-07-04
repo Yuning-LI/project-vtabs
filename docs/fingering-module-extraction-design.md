@@ -412,16 +412,29 @@ Status: complete for standalone O12 registry / renderer. Runtime symbol adapter 
 
 ### F2：runtime symbol adapter 接入 O12
 
+Status: complete for O12 public runtime symbol content. F2 is now connected in `publicRuntimeSvgBridge.ts`; non-O12 instruments still use the legacy bridge patch path until F3.
+
 目标：把 O12 公开谱面里的可见 symbol 内容改为由自有 renderer 生成。
 
 方式：
 
 ```text
 publicRuntimeSvgBridge.ts
-  -> RuntimeFingeringSymbolAdapter
-     -> FingeringRegistry(o12)
-     -> FingeringRenderer.renderSymbol()
+  -> RuntimeFingeringSymbolAdapter-like bridge helper
+     -> serialized O12_FINGERING_DICT
+     -> serialized PUBLIC_O12_FINGERING_VISUAL_SPEC
+     -> O12 symbol children rebuilt from the same FingeringRenderer data contract
 ```
+
+已落地边界：
+
+| 项目 | 当前实现 |
+|------|----------|
+| symbol 识别 | `tdo12Outline1` 到 `tdo12Outline21` 映射 MIDI 57 到 77 |
+| 图形数据 | 复用 `O12_FINGERING_DICT` 和 `PUBLIC_O12_FINGERING_VISUAL_SPEC` |
+| runtime 职责 | 仍负责谱面排版、`<use>` 锚点、点击区域和 fallback |
+| 自有模块职责 | 接管 O12 symbol 内部 path / hole circles / gradient / visual transform |
+| 非 O12 | `o6`、`r8b`、`r8g`、`w6` 暂不改，继续走旧 bridge patch |
 
 验收：
 
@@ -433,6 +446,15 @@ publicRuntimeSvgBridge.ts
 | 点击音符 | selected note 不受影响 |
 | 播放 | 播放面板和高亮不受影响 |
 | 回滚 | 禁用 adapter 后能回到当前 bridge 后处理路径 |
+
+当前自动验证：
+
+| 验证 | 结果 |
+|------|------|
+| `npm run check:o12-fingering-renderer` | 通过 |
+| `npm run typecheck -- --pretty false` | 通过 |
+| `/song/happy-birthday-to-you` 页面 DOM 检查 | 21 个 O12 symbol 均带 `data-vtabs-o12-renderer="1"` |
+| `npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3010 --slug=happy-birthday-to-you` | 通过，常见控件操作未新增 package 请求 |
 
 ### F3：迁移 O6 / Recorder / Whistle
 

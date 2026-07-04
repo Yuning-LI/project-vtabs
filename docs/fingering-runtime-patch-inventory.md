@@ -1,6 +1,6 @@
 # Fingering Runtime Patch Inventory
 
-Status: F0 inventory for `docs/fingering-module-extraction-design.md`.
+Status: F0 inventory complete. F1 standalone O12 renderer and F2 O12 runtime symbol adapter are complete; F3 non-O12 migration is still pending.
 
 This document maps the current public SVG fingering post-processing layer to the future `FingeringRegistry / FingeringRenderer / RuntimeFingeringSymbolAdapter` boundary.
 
@@ -107,6 +107,7 @@ applyClassicPublicO12HoleScale
 applyClassicPublicO12HolePosition
 applyClassicPublicO12ReferenceShape
 applyClassicPublicO12VisualScale
+applyPublicO12FingeringRenderer
 applyClassicPublicRecorder8CollisionSpacing
 applyClassicPublicWhistle6Shape
 applyClassicPublicO6Shape
@@ -125,6 +126,7 @@ applyClassicPublicO6Shape
 | `applyClassicPublicO12HolePosition` | 调整 O12 各孔坐标 | legacy circle 坐标近似匹配 | `o12` 的 `FingeringVisualSpec.holes` | F1-F2 |
 | `applyClassicPublicO12HoleScale` | 调整 O12 拇指孔/小孔半径 | legacy circle 坐标近似匹配 | `o12` 的 `FingeringVisualSpec.holes` | F1-F2 |
 | `applyClassicPublicO12VisualScale` | 给 O12 symbol 包一层缩放 transform | O12 symbol children | `o12` 的 `FingeringVisualSpec.visualTransform` | F1-F2 |
+| `applyPublicO12FingeringRenderer` | 用自有 O12 数据和视觉规格重建 runtime O12 symbol 内容 | `tdo12Outline1..21` / `do12Outline1..21` / `o12Outline1..21` | `RuntimeFingeringSymbolAdapter` 试点 | F2 已完成 |
 | `applyClassicPublicO6Shape` | 替换 O6 外轮廓，并移动外侧孔 | `tdOutline\d+` + legacy outline path | `o6` 的 `FingeringVisualSpec` | F3 |
 | `applyClassicPublicWhistle6Shape` | 调整 whistle 管身、孔位、半孔 path、尾部标记 | `whistle6Outline` + legacy geometry | `whistle6` visual spec；半孔作为 control primitive | F3 |
 | `applyClassicPublicRecorder8Shape` | 替换 recorder 管身、口部线、线条样式，并调用多个子修正 | `recorder8Outline` + legacy path/circle/ellipse | `recorder8` visual spec；adapter 保留少量 legacy 识别 | F3 |
@@ -149,14 +151,23 @@ applyClassicPublicO6Shape
 | 缩放 | 给 symbol children 包 `g transform` | 已在 `PUBLIC_O12_FINGERING_VISUAL_SPEC.visualTransform` 中表达 |
 | 指法状态 | 当前由 runtime legacy symbol 决定 | 已有 `O12_FINGERING_DICT` 可作为自有 source |
 
-O12 已经具备 F1/F2 试点条件。
+O12 已完成 F1/F2 试点：独立 renderer 可渲染 O12，runtime bridge 也已能用自有数据重建 O12 symbol 内容。
 
-建议 F2 验收定义：
+F2 验收定义：
 
 ```text
 O12 visible symbol content = FingeringRenderer(O12_FINGERING_DICT + PUBLIC_O12_FINGERING_VISUAL_SPEC)
 runtime legacy symbol/use = layout anchor only
 ```
+
+当前实现说明：
+
+| 项目 | 结果 |
+|------|------|
+| symbol 编号映射 | `tdo12Outline1` 到 `tdo12Outline21` 映射 MIDI 57 到 77 |
+| 图形来源 | `O12_FINGERING_DICT` + `PUBLIC_O12_FINGERING_VISUAL_SPEC` 序列化进入 bridge |
+| marker | 已替换的 symbol 带 `data-vtabs-o12-renderer="1"` |
+| fallback | 不能识别 O12 编号或查不到状态时，不替换旧 symbol |
 
 ### 5.2 O6
 
@@ -243,11 +254,11 @@ v0 要接管的是：
 | O12 指法状态表 | 已有 | `O12_FINGERING_DICT` |
 | O12 pitch label | 已有 | `O12_MIDI_TO_NAME` |
 | O12 visual spec | 已有 | `PUBLIC_O12_FINGERING_VISUAL_SPEC` |
-| 通用 types | 待建 | `src/lib/fingering/types.ts` |
-| renderer | 待建 | 先做无 React 依赖的 SVG string / node spec renderer |
-| React diagram | 待建 | `src/components/fingering/FingeringDiagram.tsx` |
-| runtime adapter | 待建 | O12 先只接 symbol 内容，保留 runtime 布局 |
-| 回归脚本 | 待补 | 至少覆盖 O12 切指法不触发 package fetch |
+| 通用 types | 已建 | `src/lib/fingering/types.ts` |
+| renderer | 已建 | `src/lib/fingering/renderer/svgRenderer.ts` 可独立输出 SVG string / symbol |
+| React diagram | 已建 | `src/components/fingering/FingeringDiagram.tsx` |
+| runtime adapter | 已建 | O12 symbol 内容已接入，保留 runtime 布局和 `<use>` 锚点 |
+| 回归脚本 | 已有 | `check:runtime-package-requests` 覆盖常见控件不触发 package fetch |
 
 ## 8. F1/F2 建议实施顺序
 

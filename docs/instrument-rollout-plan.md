@@ -105,4 +105,4 @@ docs/fingering-module-extraction-design.md
 
 It defines the reusable fingering registry, pitch mapping, SVG visual spec, runtime symbol/anchor adapter, focus panel UI, URL/SEO strategy, validation samples, and rollback plan before implementation starts.
 
-Until the F0-F2 extraction path in that document is implemented and validated, do not publicly expose new instrument pages or bulk-ingest new fingering SVG assets.
+F0-F2 are now implemented and validated for O12 only. Do not publicly expose new instrument pages or bulk-ingest new fingering SVG assets until the next extraction step has either migrated the remaining public wind-instrument specs or added a deliberate new-instrument pilot with focused QA.

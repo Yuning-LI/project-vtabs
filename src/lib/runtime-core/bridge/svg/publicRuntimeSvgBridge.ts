@@ -1,3 +1,6 @@
+import { O12_FINGERING_DICT } from '../../visual/o12FingeringData.ts'
+import { PUBLIC_O12_FINGERING_VISUAL_SPEC } from '../../visual/o12PublicVisualSpec.ts'
+
 const PUBLIC_RUNTIME_SVG_BRIDGE_CONFIG = {
   attributes: {
     accessibility: 'data-vtabs-a11y',
@@ -129,6 +132,8 @@ export function buildPublicRuntimeSvgBridgeScript() {
   var publicSvgBridgeConfig = ${JSON.stringify(PUBLIC_RUNTIME_SVG_BRIDGE_CONFIG)};
   var publicRuntimeVisualThemeAttributes = ${JSON.stringify(PUBLIC_RUNTIME_VISUAL_THEME_ATTRIBUTES)};
   var publicVisibleSheetTextReplacements = ${JSON.stringify(PUBLIC_RUNTIME_VISIBLE_SHEET_TEXT_REPLACEMENTS)};
+  var publicO12FingeringDict = ${JSON.stringify(O12_FINGERING_DICT)};
+  var publicO12FingeringVisualSpec = ${JSON.stringify(PUBLIC_O12_FINGERING_VISUAL_SPEC)};
   var letterTrackWarned = false;
 
   function setSheetPending(isPending) {
@@ -276,6 +281,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
       applyClassicPublicO12HolePosition(svg);
       applyClassicPublicO12ReferenceShape(svg);
       applyClassicPublicO12VisualScale(svg);
+      applyPublicO12FingeringRenderer(svg);
       applyClassicPublicRecorder8CollisionSpacing(svg);
       applyClassicPublicWhistle6Shape(svg);
       applyClassicPublicO6Shape(svg);
@@ -599,6 +605,111 @@ export function buildPublicRuntimeSvgBridgeScript() {
         outline.setAttribute('stroke-linejoin', 'round');
         outline.setAttribute('stroke-linecap', 'round');
       });
+  }
+
+  function applyPublicO12FingeringRenderer(svg) {
+    if (!svg || !publicO12FingeringVisualSpec || !publicO12FingeringDict) {
+      return;
+    }
+
+    Array.prototype.slice
+      .call(svg.querySelectorAll(publicSvgBridgeConfig.selectors.symbols))
+      .forEach(function (symbol) {
+        var id = symbol.getAttribute('id') || '';
+        var midi = getPublicO12MidiFromRuntimeSymbolId(id);
+        if (!midi) {
+          return;
+        }
+
+        var state = publicO12FingeringDict[String(midi)] || publicO12FingeringDict[midi];
+        if (!Array.isArray(state) || state.length < publicO12FingeringVisualSpec.holeOrder.length) {
+          return;
+        }
+
+        renderPublicO12FingeringSymbol(symbol, state);
+      });
+  }
+
+  function getPublicO12MidiFromRuntimeSymbolId(id) {
+    var match = String(id || '').match(/^(?:tdo12Outline|do12Outline|o12Outline)(\\d+)$/i);
+    if (!match) {
+      return null;
+    }
+
+    var symbolIndex = Number(match[1]);
+    if (!isFinite(symbolIndex) || symbolIndex < 1) {
+      return null;
+    }
+
+    return 56 + symbolIndex;
+  }
+
+  function renderPublicO12FingeringSymbol(symbol, state) {
+    var spec = publicO12FingeringVisualSpec;
+    var symbolId = symbol.getAttribute('id') || 'o12';
+    var gradientId = sanitizePublicRuntimeSvgId(symbolId + '-vtabs-o12-body-gradient');
+    var contentRoot = createSvgNode('g');
+    contentRoot.setAttribute('data-vtabs-o12-renderer', '1');
+
+    var defs = createSvgNode('defs');
+    var gradient = createSvgNode('radialGradient');
+    gradient.setAttribute('id', gradientId);
+    gradient.setAttribute('cx', spec.gradient.cx);
+    gradient.setAttribute('cy', spec.gradient.cy);
+    gradient.setAttribute('r', spec.gradient.r);
+    gradient.setAttribute('fx', spec.gradient.fx);
+    gradient.setAttribute('fy', spec.gradient.fy);
+    spec.gradient.stops.forEach(function (stopConfig) {
+      var stop = createSvgNode('stop');
+      stop.setAttribute('offset', stopConfig.offset);
+      stop.setAttribute('stop-color', stopConfig.color);
+      gradient.appendChild(stop);
+    });
+    defs.appendChild(gradient);
+    contentRoot.appendChild(defs);
+
+    var visualRoot = createSvgNode('g');
+    if (spec.visualTransform) {
+      visualRoot.setAttribute('transform', spec.visualTransform);
+    }
+
+    var body = createSvgNode('path');
+    body.setAttribute('d', spec.bodyPath);
+    body.setAttribute('fill', 'url(#' + gradientId + ')');
+    body.setAttribute('stroke', spec.bodyStroke);
+    body.setAttribute('stroke-width', '1');
+    body.setAttribute('stroke-linecap', 'round');
+    body.setAttribute('stroke-linejoin', 'round');
+    visualRoot.appendChild(body);
+
+    spec.holeOrder.forEach(function (holeId, index) {
+      var hole = spec.holes[holeId];
+      if (!hole) {
+        return;
+      }
+
+      var isClosed = state[index] === 1;
+      var style = isClosed ? spec.closedHole : spec.openHole;
+      var circle = createSvgNode('circle');
+      circle.setAttribute('data-fingering-control', holeId);
+      circle.setAttribute('data-fingering-state', isClosed ? 'closed' : 'open');
+      circle.setAttribute('cx', String(hole.cx));
+      circle.setAttribute('cy', String(hole.cy));
+      circle.setAttribute('r', String(hole.r));
+      circle.setAttribute('fill', style.fill);
+      circle.setAttribute('stroke', style.stroke);
+      circle.setAttribute('stroke-width', String(style.strokeWidth));
+      visualRoot.appendChild(circle);
+    });
+
+    contentRoot.appendChild(visualRoot);
+
+    Array.prototype.slice.call(symbol.childNodes).forEach(function (node) {
+      symbol.removeChild(node);
+    });
+    symbol.setAttribute('viewBox', spec.viewBox);
+    symbol.setAttribute('data-vtabs-o12-renderer', '1');
+    symbol.appendChild(contentRoot);
   }
 
   function applyClassicPublicRecorder8Shape(svg) {
@@ -1895,6 +2006,10 @@ export function buildPublicRuntimeSvgBridgeScript() {
 
   function createSvgNode(tagName) {
     return document.createElementNS('http://www.w3.org/2000/svg', tagName);
+  }
+
+  function sanitizePublicRuntimeSvgId(value) {
+    return String(value || '').replace(/[^A-Za-z0-9_-]+/g, '-');
   }
 
   function replaceAllText(source, replacements) {
