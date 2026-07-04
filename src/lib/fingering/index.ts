@@ -5,6 +5,13 @@ export {
   type FingeringInstrumentId
 } from './registry.ts'
 export {
+  O6_FINGERING_DEFINITION,
+  O6_FINGERING_MAP,
+  O6_FINGERING_VISUAL_SPEC,
+  formatO6DisplayPitch,
+  getO6FingeringState
+} from './instruments/o6.ts'
+export {
   O12_FINGERING_DEFINITION,
   O12_FINGERING_MAP,
   O12_FINGERING_VISUAL_SPEC,

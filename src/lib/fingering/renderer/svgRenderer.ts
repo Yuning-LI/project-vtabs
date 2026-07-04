@@ -117,7 +117,7 @@ function renderBody(visualSpec: FingeringVisualSpec, gradientId: string) {
     `<path d="${escapeSvgAttribute(visualSpec.bodyPath)}"`,
     `fill="url(#${escapeSvgAttribute(gradientId)})"`,
     `stroke="${escapeSvgAttribute(visualSpec.bodyStroke)}"`,
-    'stroke-width="1"',
+    `stroke-width="${visualSpec.bodyStrokeWidth ?? 1}"`,
     'stroke-linecap="round"',
     'stroke-linejoin="round"',
     '/>'

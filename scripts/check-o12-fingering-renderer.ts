@@ -1,33 +1,49 @@
 import {
+  O6_FINGERING_VISUAL_SPEC,
   O12_FINGERING_VISUAL_SPEC,
   renderFingeringSvg,
   resolveFingering
 } from '../src/lib/fingering/index.ts'
 
-const SAMPLE_MIDI_VALUES = [57, 60, 77] as const
-
-for (const midi of SAMPLE_MIDI_VALUES) {
-  const resolved = resolveFingering({
+const SAMPLE_CASES = [
+  {
     instrumentId: 'o12',
-    midi
-  })
-
-  if (!resolved) {
-    throw new Error(`Missing O12 fingering for MIDI ${midi}.`)
+    label: 'O12',
+    midiValues: [57, 60, 77],
+    expectedControlCount: O12_FINGERING_VISUAL_SPEC.holeOrder.length
+  },
+  {
+    instrumentId: 'o6',
+    label: 'O6',
+    midiValues: [72, 79, 87],
+    expectedControlCount: O6_FINGERING_VISUAL_SPEC.holeOrder.length
   }
+] as const
 
-  const svg = renderFingeringSvg({
-    state: resolved.state,
-    visualSpec: resolved.system.visualSpec,
-    options: {
-      idPrefix: `check-o12-${midi}`
+for (const sampleCase of SAMPLE_CASES) {
+  for (const midi of sampleCase.midiValues) {
+    const resolved = resolveFingering({
+      instrumentId: sampleCase.instrumentId,
+      midi
+    })
+
+    if (!resolved) {
+      throw new Error(`Missing ${sampleCase.label} fingering for MIDI ${midi}.`)
     }
-  })
 
-  const controlCount = (svg.match(/data-fingering-control=/g) ?? []).length
-  if (!svg.includes('<svg') || !svg.includes('<path') || controlCount !== O12_FINGERING_VISUAL_SPEC.holeOrder.length) {
-    throw new Error(`Invalid O12 SVG output for MIDI ${midi}.`)
+    const svg = renderFingeringSvg({
+      state: resolved.state,
+      visualSpec: resolved.system.visualSpec,
+      options: {
+        idPrefix: `check-${sampleCase.instrumentId}-${midi}`
+      }
+    })
+
+    const controlCount = (svg.match(/data-fingering-control=/g) ?? []).length
+    if (!svg.includes('<svg') || !svg.includes('<path') || controlCount !== sampleCase.expectedControlCount) {
+      throw new Error(`Invalid ${sampleCase.label} SVG output for MIDI ${midi}.`)
+    }
+
+    console.log(`${sampleCase.label} ${resolved.state.label}: ${controlCount} controls rendered`)
   }
-
-  console.log(`${resolved.state.label}: ${controlCount} controls rendered`)
 }

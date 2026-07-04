@@ -1,6 +1,6 @@
 # Fingering Runtime Patch Inventory
 
-Status: F0 inventory complete. F1 standalone O12 renderer and F2 O12 runtime symbol adapter are complete; F3 non-O12 migration is still pending.
+Status: F0 inventory complete. F1 standalone O12 renderer and F2 O12 runtime symbol adapter are complete. F3.1 O6 runtime symbol adapter is complete; W6 and recorder migration are still pending.
 
 This document maps the current public SVG fingering post-processing layer to the future `FingeringRegistry / FingeringRenderer / RuntimeFingeringSymbolAdapter` boundary.
 
@@ -127,7 +127,7 @@ applyClassicPublicO6Shape
 | `applyClassicPublicO12HoleScale` | 调整 O12 拇指孔/小孔半径 | legacy circle 坐标近似匹配 | `o12` 的 `FingeringVisualSpec.holes` | F1-F2 |
 | `applyClassicPublicO12VisualScale` | 给 O12 symbol 包一层缩放 transform | O12 symbol children | `o12` 的 `FingeringVisualSpec.visualTransform` | F1-F2 |
 | `applyPublicO12FingeringRenderer` | 用自有 O12 数据和视觉规格重建 runtime O12 symbol 内容 | `tdo12Outline1..21` / `do12Outline1..21` / `o12Outline1..21` | `RuntimeFingeringSymbolAdapter` 试点 | F2 已完成 |
-| `applyClassicPublicO6Shape` | 替换 O6 外轮廓，并移动外侧孔 | `tdOutline\d+` + legacy outline path | `o6` 的 `FingeringVisualSpec` | F3 |
+| `applyClassicPublicO6Shape` | 替换 O6 外轮廓，并移动外侧孔 | `tdOutline\d+` + legacy outline path | 已迁入 `o6` 的 `FingeringVisualSpec` 和 runtime symbol adapter；旧函数作为 fallback 保留 | F3.1 已完成 |
 | `applyClassicPublicWhistle6Shape` | 调整 whistle 管身、孔位、半孔 path、尾部标记 | `whistle6Outline` + legacy geometry | `whistle6` visual spec；半孔作为 control primitive | F3 |
 | `applyClassicPublicRecorder8Shape` | 替换 recorder 管身、口部线、线条样式，并调用多个子修正 | `recorder8Outline` + legacy path/circle/ellipse | `recorder8` visual spec；adapter 保留少量 legacy 识别 | F3 |
 | `applyClassicPublicRecorder8DetachedBackHole` | 隐藏旧背孔并克隆/重建分离背孔 | legacy circle/path 位置与半孔 path | `recorder8` control primitive，状态支持 back hole / half hole | F3 |

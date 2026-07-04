@@ -31,6 +31,7 @@ export type FingeringVisualSpec = {
   viewBox: string
   bodyPath: string
   bodyStroke: string
+  bodyStrokeWidth?: number
   visualTransform?: string
   openHole: FingeringControlStyle
   closedHole: FingeringControlStyle

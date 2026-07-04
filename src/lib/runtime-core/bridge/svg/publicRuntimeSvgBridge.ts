@@ -1,3 +1,5 @@
+import { O6_FINGERING_SYMBOL_DICT } from '../../visual/o6FingeringData.ts'
+import { PUBLIC_O6_FINGERING_VISUAL_SPEC } from '../../visual/o6PublicVisualSpec.ts'
 import { O12_FINGERING_DICT } from '../../visual/o12FingeringData.ts'
 import { PUBLIC_O12_FINGERING_VISUAL_SPEC } from '../../visual/o12PublicVisualSpec.ts'
 
@@ -132,6 +134,8 @@ export function buildPublicRuntimeSvgBridgeScript() {
   var publicSvgBridgeConfig = ${JSON.stringify(PUBLIC_RUNTIME_SVG_BRIDGE_CONFIG)};
   var publicRuntimeVisualThemeAttributes = ${JSON.stringify(PUBLIC_RUNTIME_VISUAL_THEME_ATTRIBUTES)};
   var publicVisibleSheetTextReplacements = ${JSON.stringify(PUBLIC_RUNTIME_VISIBLE_SHEET_TEXT_REPLACEMENTS)};
+  var publicO6FingeringSymbolDict = ${JSON.stringify(O6_FINGERING_SYMBOL_DICT)};
+  var publicO6FingeringVisualSpec = ${JSON.stringify(PUBLIC_O6_FINGERING_VISUAL_SPEC)};
   var publicO12FingeringDict = ${JSON.stringify(O12_FINGERING_DICT)};
   var publicO12FingeringVisualSpec = ${JSON.stringify(PUBLIC_O12_FINGERING_VISUAL_SPEC)};
   var letterTrackWarned = false;
@@ -282,6 +286,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
       applyClassicPublicO12ReferenceShape(svg);
       applyClassicPublicO12VisualScale(svg);
       applyPublicO12FingeringRenderer(svg);
+      applyPublicO6FingeringRenderer(svg);
       applyClassicPublicRecorder8CollisionSpacing(svg);
       applyClassicPublicWhistle6Shape(svg);
       applyClassicPublicO6Shape(svg);
@@ -645,11 +650,76 @@ export function buildPublicRuntimeSvgBridgeScript() {
   }
 
   function renderPublicO12FingeringSymbol(symbol, state) {
-    var spec = publicO12FingeringVisualSpec;
-    var symbolId = symbol.getAttribute('id') || 'o12';
-    var gradientId = sanitizePublicRuntimeSvgId(symbolId + '-vtabs-o12-body-gradient');
+    renderPublicFingeringSymbol(
+      symbol,
+      state,
+      publicO12FingeringVisualSpec,
+      'data-vtabs-o12-renderer',
+      'vtabs-o12-body-gradient',
+      'data-vtabs-o12-body-gradient-fallback'
+    );
+  }
+
+  function applyPublicO6FingeringRenderer(svg) {
+    if (!svg || !publicO6FingeringVisualSpec || !publicO6FingeringSymbolDict) {
+      return;
+    }
+
+    Array.prototype.slice
+      .call(svg.querySelectorAll(publicSvgBridgeConfig.selectors.symbols))
+      .forEach(function (symbol) {
+        var id = symbol.getAttribute('id') || '';
+        var symbolIndex = getPublicO6SymbolIndexFromRuntimeSymbolId(id);
+        if (!symbolIndex) {
+          return;
+        }
+
+        var state = publicO6FingeringSymbolDict[String(symbolIndex)] || publicO6FingeringSymbolDict[symbolIndex];
+        if (!Array.isArray(state) || state.length < publicO6FingeringVisualSpec.holeOrder.length) {
+          return;
+        }
+
+        renderPublicO6FingeringSymbol(symbol, state);
+      });
+  }
+
+  function getPublicO6SymbolIndexFromRuntimeSymbolId(id) {
+    var match = String(id || '').match(/^tdOutline(\\d+)$/i);
+    if (!match) {
+      return null;
+    }
+
+    var symbolIndex = Number(match[1]);
+    if (!isFinite(symbolIndex) || symbolIndex < 1) {
+      return null;
+    }
+
+    return symbolIndex;
+  }
+
+  function renderPublicO6FingeringSymbol(symbol, state) {
+    renderPublicFingeringSymbol(
+      symbol,
+      state,
+      publicO6FingeringVisualSpec,
+      'data-vtabs-o6-renderer',
+      'vtabs-o6-body-gradient',
+      'data-vtabs-o6-body-gradient-fallback'
+    );
+  }
+
+  function renderPublicFingeringSymbol(
+    symbol,
+    state,
+    spec,
+    markerAttribute,
+    gradientIdSuffix,
+    bodyGradientFallbackAttribute
+  ) {
+    var symbolId = symbol.getAttribute('id') || 'fingering';
+    var gradientId = sanitizePublicRuntimeSvgId(symbolId + '-' + gradientIdSuffix);
     var contentRoot = createSvgNode('g');
-    contentRoot.setAttribute('data-vtabs-o12-renderer', '1');
+    contentRoot.setAttribute(markerAttribute, '1');
 
     var defs = createSvgNode('defs');
     var gradient = createSvgNode('radialGradient');
@@ -676,9 +746,9 @@ export function buildPublicRuntimeSvgBridgeScript() {
     var body = createSvgNode('path');
     body.setAttribute('d', spec.bodyPath);
     body.setAttribute('fill', 'inherit');
-    body.setAttribute('data-vtabs-o12-body-gradient-fallback', 'url(#' + gradientId + ')');
+    body.setAttribute(bodyGradientFallbackAttribute, 'url(#' + gradientId + ')');
     body.setAttribute('stroke', spec.bodyStroke);
-    body.setAttribute('stroke-width', '1');
+    body.setAttribute('stroke-width', String(spec.bodyStrokeWidth || 1));
     body.setAttribute('stroke-linecap', 'round');
     body.setAttribute('stroke-linejoin', 'round');
     visualRoot.appendChild(body);
@@ -709,7 +779,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
       symbol.removeChild(node);
     });
     symbol.setAttribute('viewBox', spec.viewBox);
-    symbol.setAttribute('data-vtabs-o12-renderer', '1');
+    symbol.setAttribute(markerAttribute, '1');
     symbol.appendChild(contentRoot);
   }
 
