@@ -450,8 +450,8 @@ export function buildPublicRuntimeLifecycleBootstrapScript() {
     );
     var bestNote = null;
     var bestScore = Number.POSITIVE_INFINITY;
-    var maxHorizontalDistance = 34;
-    var maxVerticalDistance = 84;
+    var maxHorizontalDistance = 46;
+    var maxVerticalDistance = 108;
 
     notes.forEach(function (candidate) {
       if (!candidate || typeof candidate.getBoundingClientRect !== 'function') {

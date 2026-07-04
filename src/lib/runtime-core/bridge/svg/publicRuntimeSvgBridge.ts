@@ -675,7 +675,8 @@ export function buildPublicRuntimeSvgBridgeScript() {
 
     var body = createSvgNode('path');
     body.setAttribute('d', spec.bodyPath);
-    body.setAttribute('fill', 'url(#' + gradientId + ')');
+    body.setAttribute('fill', 'inherit');
+    body.setAttribute('data-vtabs-o12-body-gradient-fallback', 'url(#' + gradientId + ')');
     body.setAttribute('stroke', spec.bodyStroke);
     body.setAttribute('stroke-width', '1');
     body.setAttribute('stroke-linecap', 'round');

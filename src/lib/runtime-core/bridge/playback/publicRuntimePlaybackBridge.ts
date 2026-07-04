@@ -199,6 +199,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   var publicPlaybackActiveMidiPlayer = null;
   var publicPlaybackActiveAudioNodes = [];
   var publicPlaybackPageLifecycleCleanupInstalled = false;
+  var publicPlaybackSuppressRefreshUntil = 0;
   var publicPlaybackBridgeInstanceId = 'vtabs-public-playback-' + Date.now() + '-' + Math.random().toString(36).slice(2);
   var postPublicPlaybackStatusThrottled = createPublicRuntimeThrottledTask(function () {
     normalizePublicPlaybackPanelButtonState(document.getElementById(publicPlaybackBridgeConfig.ids.playModal));
@@ -674,6 +675,10 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   function preparePublicPlaybackForRuntimeRedraw() {
     if (!hasPublicPlayback) {
       return;
+    }
+    if (publicPlaybackShellPanelOpen && getPublicPlaybackStatus() !== 'playing') {
+      publicPlaybackSuppressRefreshUntil = Date.now() + 1800;
+      stopTrackedPublicPlaybackAudioNodes();
     }
     if (publicPlaybackPaused) {
       preservePublicPlaybackPausedState();
@@ -1423,6 +1428,36 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     return stopped;
   }
 
+  function installPublicPlaybackRefreshGuard() {
+    var RuntimeMidiPlayer = getPublicRuntimeMidiPlayerConstructor();
+    var prototype = RuntimeMidiPlayer && RuntimeMidiPlayer.prototype;
+    if (!hasPublicPlayback || !prototype || typeof prototype.refresh !== 'function') {
+      return;
+    }
+    if (prototype.__vtabsPublicPlaybackRefreshGuardHooked === true) {
+      return;
+    }
+
+    var originalRefresh = prototype.refresh;
+    prototype.refresh = function () {
+      if (
+        publicPlaybackShellPanelOpen &&
+        Date.now() < publicPlaybackSuppressRefreshUntil &&
+        getPublicPlaybackStatus() !== 'playing'
+      ) {
+        stopActivePublicPlaybackPlayer(this, { resetProgress: false, notifyStop: false });
+        stopTrackedPublicPlaybackAudioNodes();
+        publicPlaybackResumeAvailable = false;
+        publicPlaybackSessionStarted = false;
+        postPublicPlaybackStatusValue('idle');
+        return undefined;
+      }
+
+      return originalRefresh.apply(this, arguments);
+    };
+    prototype.__vtabsPublicPlaybackRefreshGuardHooked = true;
+  }
+
   function installPublicPlaybackSinglePlayerGuard() {
     var RuntimeMidiPlayer = getPublicRuntimeMidiPlayerConstructor();
     var prototype = RuntimeMidiPlayer && RuntimeMidiPlayer.prototype;
@@ -1763,6 +1798,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackCountInOverride();
     installPublicPlaybackSoundfontGuard();
     installPublicPlaybackSinglePlayerGuard();
+    installPublicPlaybackRefreshGuard();
     installPublicPlaybackPageLifecycleCleanup();
     replayPublicPlaybackPendingSettings();
   }
@@ -1975,6 +2011,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
     installPublicPlaybackNoteSelectionObserver();
     installPublicPlaybackCountInOverride();
     installPublicPlaybackSinglePlayerGuard();
+    installPublicPlaybackRefreshGuard();
     installPublicPlaybackPageLifecycleCleanup();
     installPublicPlaybackStatusObserver();
     installPublicPlaybackPanelObserver();
