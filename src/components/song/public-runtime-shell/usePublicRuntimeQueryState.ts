@@ -5,6 +5,7 @@ import { getBrowserWindow } from '@/lib/runtime-core/client/browserEnvironment'
 
 export function usePublicRuntimeQueryState(queryState: PublicSongPageQueryState) {
   const [currentQueryState, setCurrentQueryState] = useState(queryState)
+  const [isBrowserQueryStateResolved, setIsBrowserQueryStateResolved] = useState(false)
   const applyRuntimeQueryStateFromUrl = useCallback((url: string | URL) => {
     const runtimeWindow = getBrowserWindow()
     const nextUrl = typeof url === 'string'
@@ -12,10 +13,19 @@ export function usePublicRuntimeQueryState(queryState: PublicSongPageQueryState)
       : url
 
     setCurrentQueryState(parseSongPageQueryState(nextUrl))
+    setIsBrowserQueryStateResolved(true)
   }, [])
 
   useEffect(() => {
+    const runtimeWindow = getBrowserWindow()
+    if (runtimeWindow) {
+      setCurrentQueryState(parseSongPageQueryState(new URL(runtimeWindow.location.href)))
+      setIsBrowserQueryStateResolved(true)
+      return
+    }
+
     setCurrentQueryState(queryState)
+    setIsBrowserQueryStateResolved(true)
   }, [queryState])
 
   useEffect(() => {
@@ -39,6 +49,7 @@ export function usePublicRuntimeQueryState(queryState: PublicSongPageQueryState)
 
   return {
     currentQueryState,
+    isBrowserQueryStateResolved,
     applyRuntimeQueryStateFromUrl
   }
 }

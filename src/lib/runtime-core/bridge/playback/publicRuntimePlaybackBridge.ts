@@ -652,6 +652,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
   }
 
   function markPublicPlaybackResumeIntent() {
+    publicPlaybackSuppressLegacyAudioUntil = 0;
     publicPlaybackPaused = false;
     publicPlaybackResumeIntentUntil = Date.now() + 4000;
   }
@@ -1011,6 +1012,7 @@ export function buildPublicRuntimePlaybackBridgeScript() {
       return;
     }
 
+    publicPlaybackSuppressLegacyAudioUntil = 0;
     markPublicPlaybackResumeIntent();
     localizePublicPlayback();
     resumePublicPlaybackAudioContextFromGesture();

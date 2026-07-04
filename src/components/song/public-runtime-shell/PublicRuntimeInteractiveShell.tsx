@@ -155,6 +155,7 @@ export default function PublicRuntimeInteractiveShell({
 }: PublicRuntimeInteractiveShellProps) {
   const {
     currentQueryState,
+    isBrowserQueryStateResolved,
     applyRuntimeQueryStateFromUrl
   } = usePublicRuntimeQueryState(queryState)
   const {
@@ -183,6 +184,7 @@ export default function PublicRuntimeInteractiveShell({
   const trackedSongViewRef = useRef<string | null>(null)
   const previousSongRef = useRef<string | null>(null)
   const previousInstrumentRef = useRef<string | null>(null)
+  const initialDisplayPackageQueryRef = useRef<string | null>(null)
   const runtimeHostMountedAtRef = useRef<number | null>(null)
   const runtimeReadyTrackedRef = useRef<string | null>(null)
   const pendingPlaybackCommandTimeoutRef = useRef<number | null>(null)
@@ -258,11 +260,28 @@ export default function PublicRuntimeInteractiveShell({
     normalizedQueryState,
     noteLabelMode,
     runtimeQueryString,
-    runtimeHostSessionKey,
     pageHref,
     selects,
     toggles
   } = display
+  if (isBrowserQueryStateResolved && initialDisplayPackageQueryRef.current === null) {
+    initialDisplayPackageQueryRef.current = buildInitialDisplayPackageQueryString({
+      fingering: display.activeFingeringRuntimeState.fingering,
+      fingeringIndex: display.activeFingeringRuntimeState.fingeringIndex,
+      instrument: activeInstrument.id,
+      measureLayout: display.controlConfig.activeMeasureLayout,
+      noteLabelMode,
+      sheetScale: display.controlConfig.activeSheetScale,
+      showGraph: normalizedQueryState.showGraph ?? display.controlConfig.activeGraphValue,
+      showLyric: hasLyricToggle ? normalizedQueryState.showLyric ?? 'on' : null,
+      showMeasureNum: normalizedQueryState.showMeasureNum ?? 'off'
+    })
+  }
+  const runtimePackageQueryString = appendRuntimeQueryString(
+    runtimeQueryString,
+    initialDisplayPackageQueryRef.current
+  )
+  const runtimeHostSessionKey = `${activeRuntimeHostMode}:${runtimeApiBasePath}:${songId}:${runtimePackageQueryString}`
   const seo =
     presentationByInstrument[activeInstrument.id] ??
     presentationByInstrument['o12'] ??
@@ -292,8 +311,8 @@ export default function PublicRuntimeInteractiveShell({
   } = useRuntimePackageRequest({
     songId,
     runtimeApiBasePath,
-    runtimeQueryString,
-    shouldUseContainerRuntimeHost,
+    runtimeQueryString: runtimePackageQueryString,
+    shouldUseContainerRuntimeHost: shouldUseContainerRuntimeHost && isBrowserQueryStateResolved,
     hasServerContainerRuntimePackage: Boolean(containerRuntimePackage),
     initialActivePackage: containerRuntimePackage,
     recordRuntimePackageFetchEvent
@@ -665,7 +684,7 @@ export default function PublicRuntimeInteractiveShell({
           />
         ) : shouldUseContainerRuntimeHost ? (
           <PublicRuntimePackageLoading
-            isLoading={isRuntimePackageLoading}
+            isLoading={!isBrowserQueryStateResolved || isRuntimePackageLoading}
             errorMessage={runtimePackageRequest.errorMessage}
           />
         ) : (
@@ -700,4 +719,63 @@ function PublicRuntimePackageLoading({
       />
     </div>
   )
+}
+
+function appendRuntimeQueryString(baseQueryString: string, extraQueryString: string | null) {
+  if (!extraQueryString) {
+    return baseQueryString
+  }
+
+  const params = new URLSearchParams(baseQueryString)
+  const extraParams = new URLSearchParams(extraQueryString)
+  extraParams.forEach((value, key) => {
+    params.set(key, value)
+  })
+  return params.toString()
+}
+
+function buildInitialDisplayPackageQueryString({
+  fingering,
+  fingeringIndex,
+  instrument,
+  measureLayout,
+  noteLabelMode,
+  sheetScale,
+  showGraph,
+  showLyric,
+  showMeasureNum
+}: {
+  fingering: string | null
+  fingeringIndex: string | number | null
+  instrument: string
+  measureLayout: string | null
+  noteLabelMode: string
+  sheetScale: string | number | null
+  showGraph: string | null | undefined
+  showLyric: string | null
+  showMeasureNum: string | null
+}) {
+  const params = new URLSearchParams()
+  appendInitialDisplayPackageParam(params, 'instrument', instrument)
+  appendInitialDisplayPackageParam(params, 'fingering_index', fingeringIndex)
+  appendInitialDisplayPackageParam(params, 'fingering', fingering)
+  appendInitialDisplayPackageParam(params, 'note_label_mode', noteLabelMode)
+  appendInitialDisplayPackageParam(params, 'show_graph', showGraph)
+  appendInitialDisplayPackageParam(params, 'show_lyric', showLyric)
+  appendInitialDisplayPackageParam(params, 'show_measure_num', showMeasureNum)
+  appendInitialDisplayPackageParam(params, 'measure_layout', measureLayout)
+  appendInitialDisplayPackageParam(params, 'sheet_scale', sheetScale)
+  return params.toString()
+}
+
+function appendInitialDisplayPackageParam(
+  params: URLSearchParams,
+  key: string,
+  value: string | number | null | undefined
+) {
+  if (value === null || value === undefined || value === '') {
+    return
+  }
+
+  params.set(key, String(value))
 }
