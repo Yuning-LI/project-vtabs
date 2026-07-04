@@ -460,6 +460,13 @@ publicRuntimeSvgBridge.ts
 
 目标：把当前公开乐器的形状修正从 bridge patch 移到 instrument spec。
 
+边界：
+
+- F3 解决的是“当前公开乐器”的可见 SVG 指法图统一管理。
+- F3 完成后，`o12`、`o6`、`r8b`、`r8g`、`w6` 应尽量共用同一套 `FingeringRegistry -> FingeringRenderer -> RuntimeFingeringSymbolAdapter` 模式。
+- F3 不承诺新增任意乐器只录入 SVG 和 MIDI 映射即可直接公开；新乐器还需要 F4/F5 的 focus panel、pitch 映射、runtime 锚点/音高事件接入和产品验收。
+- 谱面排版、每个音的 `<use>` 锚点、歌词对齐和行布局仍由授权 runtime / HC 提供，直到后续 native renderer / score engine 阶段。
+
 建议顺序：
 
 | 顺序 | 乐器 | 原因 |
@@ -472,6 +479,9 @@ publicRuntimeSvgBridge.ts
 
 - 五个公开乐器抽样无视觉回归。
 - `publicRuntimeSvgBridge.ts` 中乐器图形 patch 明显减少，或改为调用命名清楚的 adapter。
+- 切换乐器和指法仍不新增 runtime package 请求。
+- 播放、点击音符、Start from selected note、Metronome 不受影响。
+- 已有公开页面的形状、颜色、尺寸和碰撞避让效果与迁移前保持一致；如需改变视觉，先单独确认。
 
 ### F4：FingeringFocusPanel
 
@@ -511,6 +521,19 @@ Mobile
 - 不影响已有播放按钮、More Tools 和谱面滚动。
 
 ### F5：新乐器试点
+
+F5 才开始验证“录入新乐器 MIDI 映射和视觉规格后，能接到现有谱面体验”。
+
+最低可用目标：
+
+```text
+runtime / shell 当前音高或锚点
+  -> FingeringRegistry 查当前乐器 MIDI / written pitch / fingering pitch
+  -> FingeringRenderer 生成对应 SVG
+  -> 行内指法图或 FocusPanel 显示
+```
+
+F5 仍不等于完整 native renderer；如果某个新乐器无法让授权 runtime 自然生成行内锚点，第一版可以先通过 F4 focus panel 承接，行内谱面再作为后续 renderer 工作。
 
 建议首批：
 
