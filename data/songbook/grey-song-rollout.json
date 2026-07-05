@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-07-03",
+  "updatedOn": "2026-07-05",
   "notes": "Internal-only tracker for the grey-song rollout lane. This file improves visibility into imported grey songs, but it is not the public truth layer.",
   "entries": [
     {
@@ -3852,6 +3852,166 @@
       "addedOn": "2026-07-03",
       "sourceUrl": "https://www.kuaiyuepu.com/jianpu/us6Yn1kgS.html",
       "notes": "Published from the local grey-song stock pool after publication-layer promotion and batch validation."
+    },
+    {
+      "slug": "buring",
+      "title": "Buring",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/RKjvg1iWw.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "booraye",
+      "title": "Booraye",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/3qa6h1Z0S.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "china-c",
+      "title": "China-C",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/Qm3bh1Jal.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "crazy-brid",
+      "title": "Crazy Brid",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/cePMj1683.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "chtaccherina",
+      "title": "CHTACCHERINA",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/fxLCm1BnS.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "city",
+      "title": "City",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/ZVMbn1SgW.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "donkey-donkey",
+      "title": "Donkey Donkey",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/4jz8f1nXx.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "dance-monky",
+      "title": "Dance Monky",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/B8ujm19q5.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "dancing-box",
+      "title": "dancing box",
+      "status": "live",
+      "batch": "stock-2026-07-03-18",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/QoGol128L.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "danza-de-masacaras",
+      "title": "danza de masacaras",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/KF6Hl1vBL.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "dranonsong",
+      "title": "Dranonsong",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/1PAyo1Puv.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "far-a-way",
+      "title": "Far a Way",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/oyMgh1Cy7.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "farytale",
+      "title": "Farytale",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/3P9Qi1tSp.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "film-gredits",
+      "title": "Film Gredits",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/rCihm1HBp.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "grassy-turtles-and-seed-rats",
+      "title": "Grassy Turtles and Seed Rats",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/Ppq2t1eWr.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
+    },
+    {
+      "slug": "gdzie-jest-bia-y-wegorz",
+      "title": "Gdzie jest biały węgorz",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-05",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/g5Rin1bzk.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation."
     }
   ]
 }

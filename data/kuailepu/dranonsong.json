@@ -1,0 +1,53 @@
+{
+  "id": "dranonsong",
+  "slug": "dranonsong",
+  "title": "Dranonsong",
+  "description": "Dranonsong melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": true,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/1PAyo1Puv.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song 1PAyo1Puv on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = C",
+    "tempo": 150,
+    "meter": ""
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 60,
+  "notation": [
+    "1' 7 6 5 6 - - - | 6 5 4 3 3 - 2 - | 1 7, 1 3 2 - 7, 5, | 6, - - - 6, - 7, - |",
+    "1 7, 1 3",
+    "2 - 5 - | 6 - - - - - - -",
+    "|",
+    "1 7, 1 3 2 - 7, 5, | 6, - - - - - 0 0 | 1 2 3 6 6 5 #4 2 | 3 - - - - - 3 5 |",
+    "6 - 7 - 5 - - 3 | 4 3 4 6 5 - 3 2 | 1 - - - 0 6, 7, 1 | 2 - - - - - 0 7, |",
+    "4 3 4 6 5 - - - | 1 7, 1 3 2 - 7, 5, | 6, - - - - - 0 0",
+    "|",
+    "3 - 5 - #4 - - - | 0 3 5 6 #4 3 2 - | 3 - - - - - - - | 3 -",
+    "- - 0 0 0 0 | 3 - 5 - #4 - - - | 0 3 5 6 #4 3 2 - | 3 - - - - - - - | 3 -",
+    "- - 0 0 0 0 |",
+    "3 5 | 6 - 7 - 5 - - 3 | 4 3 4 6 5 - - - | 1 7, 1 3 2 - 7, 5, | 6, - - - - - - - |",
+    "1' 7 6 5 6 - - - | 6 5 4 3 3 - 2 - | 1 7, 1 3 2 - 7, 5, | 6, - - - 6, - 7, - |",
+    "1 7, 1 3",
+    "2 - 5 - | 6 - - - - - - - |",
+    "1 - - 2 3 - 5 - | 2 - - - 0 0 1 7, | 6, - - - 0 0 5, 6, | 6, - - - 0 0 0 7, | 1 - - 2 3 - 5 - |",
+    "2 - - - - - 0 1 | 2 - - 3 4 - 6 - | 3 - - - - -",
+    "3 - | 6 - - - - - - - | 6 - - - 6 - 5 - | 3 - - 5 5 - 3 - | 3 - - - - - 3 - | 6 - - - - - - - | 6 - - - 6 - 5 - |",
+    "6 - - - - - - - | 6 - - - - - 3 - |",
+    "6 - - - - - - - | 6 - - - 1' - 7 - | 6 - - - - - - - | 6 - - - - -",
+    "1 7, 1 3 2 - 7, 5, | 6, - - - - - 0 0 | 1 2 3 6 6 5 #4 2 | 3 - - - - - 3 5 |",
+    "6 - 7 - 5 - - 3 | 4 3 4 6 5 - 3 2 | 1 - - - 0 6, 7, 1 | 2 - - - - -",
+    "3 5 | 6 - 7 - 5 - - 3 | 4 3 4 6 6 5 - - | 1 7, 1 3 2 - - 1 | 2 #1 2 5 3 - - - |",
+    "4 3 4 6 5 - 3 - | 6 - - - - - - - | 6 - - - 1' - 7 - | 6 - - - - - - - |",
+    "1' 7 6 5 6 - - - | 6 5 4 3 3 - 2 - | 1 7, 1 3 2 - 7, 5, | 6, - - - 6, - 7, - |",
+    "1 7, 1 3",
+    "2 - 5 - | 6 - - - - - - - | | |"
+  ]
+}
