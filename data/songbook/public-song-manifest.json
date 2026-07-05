@@ -3967,5 +3967,61 @@
     "family": "media",
     "featuredRank": 568,
     "published": true
+  },
+  {
+    "id": "shoukei-to-shikabane-no-michi",
+    "slug": "shoukei-to-shikabane-no-michi",
+    "family": "media",
+    "featuredRank": 569,
+    "published": true
+  },
+  {
+    "id": "hikaru-nara",
+    "slug": "hikaru-nara",
+    "family": "media",
+    "featuredRank": 570,
+    "published": true
+  },
+  {
+    "id": "kamen-rider-black",
+    "slug": "kamen-rider-black",
+    "family": "media",
+    "featuredRank": 571,
+    "published": true
+  },
+  {
+    "id": "affections-touching-across-time",
+    "slug": "affections-touching-across-time",
+    "family": "media",
+    "featuredRank": 572,
+    "published": true
+  },
+  {
+    "id": "lost-painting",
+    "slug": "lost-painting",
+    "family": "media",
+    "featuredRank": 573,
+    "published": true
+  },
+  {
+    "id": "haruhikage",
+    "slug": "haruhikage",
+    "family": "media",
+    "featuredRank": 574,
+    "published": true
+  },
+  {
+    "id": "walking-with-you",
+    "slug": "walking-with-you",
+    "family": "media",
+    "featuredRank": 575,
+    "published": true
+  },
+  {
+    "id": "the-farthest-land",
+    "slug": "the-farthest-land",
+    "family": "media",
+    "featuredRank": 576,
+    "published": true
   }
 ]
