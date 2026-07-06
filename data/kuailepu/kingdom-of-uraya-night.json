@@ -1,0 +1,37 @@
+{
+  "id": "kingdom-of-uraya-night",
+  "slug": "kingdom-of-uraya-night",
+  "title": "Kingdom of Uraya Night",
+  "description": "Kingdom of Uraya Night melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/qALLo1u1M.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song qALLo1u1M on 2026-07-05."
+  },
+  "meta": {
+    "key": "1 = bG",
+    "tempo": 164,
+    "meter": "3/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-05",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 66,
+  "notation": [
+    "b3' - - - - - | b2' - b3' - b5' - | b2' - - - - - | b1' - b7 - b5 - | b6 - - b3' - - | b3' - - - - - |",
+    "b3' - - - - - | b3' - 0 0 0 0 |",
+    "b3' - - - - - | b2' - b3' - b5' - | b7' - - b1'' - b7' | b5' - b3' - b5' - |",
+    "b7' - - - - - | b7' - - - - - | b6' - - - - - |",
+    "b7 - b1' - b2' - | b3' - - b2' - b1' | b2' - b3' - b5' - | b2' - - b2' - b2' | b1' - b7 - b5 - |",
+    "b6 - - b3' - - | b3' - - - - - | b3' - - - - - | b7 - b1' - b2' - | b3' - - b2' - b1' | b2' - b3' - b5' - | b7' - - b1'' - b7' | b5' - b3' - b5' - | b7' - - - - -",
+    "b7' - - - - - | b6' - - - - - | b6' - - - - - |",
+    "|",
+    "b6 - b1' - b6 - | b2' - - - - - | b2' - b1' - b2' - | b1' - - - - - | b1' - - - - - |",
+    "b5 - - - - - | b5 - b4 - b5 - | b6 - - - b1' - | b6 - b1' - b6 - | b2' - - - - - | b2' - 3' - b5' - | 3' - b1' - - - | b1' - - - - - |",
+    "b7 - - - b6 b7 | b1' - - - b6 b1' | b2' - - - - - | 3' - - b5' - - | b2' - - - - - | b2' - - - - - | b2' - - - - - | b2' - - - - - | | |"
+  ]
+}

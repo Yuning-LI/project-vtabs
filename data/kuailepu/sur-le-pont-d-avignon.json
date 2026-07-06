@@ -1,0 +1,29 @@
+{
+  "id": "sur-le-pont-d-avignon",
+  "slug": "sur-le-pont-d-avignon",
+  "title": "Sur le pont d'Avignon",
+  "description": "Sur le pont d'Avignon melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/XjdVc1HxT.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song XjdVc1HxT on 2026-07-05."
+  },
+  "meta": {
+    "key": "1 = F",
+    "tempo": 100,
+    "meter": "2/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-05",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 65,
+  "notation": [
+    "1 - 1 - 1 - - - | 2 - 2 - 2 - - - | 3 - - 4 5 - 1 - | 7, - - 1 2 - 5, - |",
+    "1 - 1 - 1 - - - | 2 - 2 - 2 - - - | 3 - - 4 5 - 1 - | 2 - 7, - 1 - 0 0 | |",
+    "1 - - 1 1 - 1 - | 1 - - - 1 - 0 0 | 1 - - 1 1 - 1 - | 1 - - - 1 - 0 0 | |"
+  ]
+}
