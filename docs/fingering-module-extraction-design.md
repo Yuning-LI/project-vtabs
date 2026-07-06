@@ -343,7 +343,7 @@ runtime 完全不创建旧指法图
 
 因此 v0 的验收定义应是：
 
-> 公开可见的指法图内容由自有 `FingeringRenderer` 和自有 `FingeringRegistry` 生成；runtime 只提供布局锚点和 fallback。
+> 公开可见的指法图内容由自有 `FingeringRenderer` 和自有 `FingeringRegistry` 生成；runtime 只提供谱面排版和 `<use>` 锚点。当前已移除旧 symbol 形状修补 fallback，暂留的 recorder 碰撞间距属于布局兜底。
 
 这比现状更干净，也能自然接到未来 native renderer。
 
@@ -458,7 +458,7 @@ publicRuntimeSvgBridge.ts
 
 ### F3：迁移 O6 / Recorder / Whistle
 
-Status: complete for current public instruments. F3.1 `o6`, F3.2 `w6`, and F3.3 `r8b` / `r8g` are complete: current public ocarina, tin whistle, and recorder symbol content now have their own fingering states, visual specs, registry entries, and runtime symbol adapters. Recorder collision spacing remains a runtime layout fallback until native layout owns horizontal spacing.
+Status: complete for current public instruments. F3.1 `o6`, F3.2 `w6`, F3.3 `r8b` / `r8g`, and F3.4 old-shape fallback removal are complete: current public ocarina, tin whistle, and recorder symbol content now have their own fingering states, visual specs, registry entries, and runtime symbol adapters. Recorder collision spacing remains a runtime layout fallback until native layout owns horizontal spacing.
 
 目标：把当前公开乐器的形状修正从 bridge patch 移到 instrument spec。
 
@@ -468,6 +468,7 @@ Status: complete for current public instruments. F3.1 `o6`, F3.2 `w6`, and F3.3 
 - F3 完成后，`o12`、`o6`、`r8b`、`r8g`、`w6` 应尽量共用同一套 `FingeringRegistry -> FingeringRenderer -> RuntimeFingeringSymbolAdapter` 模式。
 - F3 不承诺新增任意乐器只录入 SVG 和 MIDI 映射即可直接公开；新乐器还需要 F4/F5 的 focus panel、pitch 映射、runtime 锚点/音高事件接入和产品验收。
 - 谱面排版、每个音的 `<use>` 锚点、歌词对齐和行布局仍由授权 runtime / HC 提供，直到后续 native renderer / score engine 阶段。
+- 可见小指法图不再依赖旧 runtime symbol 内部形状修补函数；`publicRuntimeSvgBridge.ts` 只保留自有 renderer、颜色/字体主题处理和 recorder 横向碰撞间距布局兜底。
 
 建议顺序：
 
@@ -476,6 +477,7 @@ Status: complete for current public instruments. F3.1 `o6`, F3.2 `w6`, and F3.3 
 | 1 | `o6` | 已完成；与 O12 最接近，风险低 |
 | 2 | `w6` | 已完成；形态简单，已验证非陶笛类 spec |
 | 3 | `r8b` / `r8g` | 已完成；背孔、半孔、双孔外框已进入 spec，碰撞间距暂留 layout fallback |
+| 4 | 移除旧形状 fallback | 已完成；删除 O12/O6/W6/Recorder 的旧 symbol path/circle 修补调用和未调用函数 |
 
 验收：
 
@@ -484,6 +486,17 @@ Status: complete for current public instruments. F3.1 `o6`, F3.2 `w6`, and F3.3 
 - 切换乐器和指法仍不新增 runtime package 请求。
 - 播放、点击音符、Start from selected note、Metronome 不受影响。
 - 已有公开页面的形状、颜色、尺寸和碰撞避让效果与迁移前保持一致；如需改变视觉，先单独确认。
+
+当前自动验证：
+
+| 验证 | 结果 |
+|------|------|
+| `npm run typecheck` | 通过 |
+| `npm run check:o12-fingering-renderer` | 通过 |
+| `npm run check:runtime-package-requests -- --base-url=http://127.0.0.1:3012 happy-birthday-to-you` | 通过，常见控件操作未新增 package 请求 |
+| `npm run audit:fingering-symbol-coverage -- --base-url=http://127.0.0.1:3012 --limit=5 --concurrency=4 --symbol-timeout-ms=45000` | 通过，25 页 0 失败 |
+| `npm run audit:fingering-symbol-coverage -- --base-url=http://127.0.0.1:3012 --concurrency=10 --symbol-timeout-ms=45000` | 全量 2875 页完成；批量加载产生 4 首局部超时，完整 symbol 集已扫出 |
+| 失败页低并发补跑：`an-angel`、`immortals`、`upupu`、`beautiful-in-white` | 通过，20 页 0 失败 |
 
 ### F4：FingeringFocusPanel
 
