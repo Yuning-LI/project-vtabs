@@ -1,6 +1,6 @@
 import { O6_FINGERING_SYMBOL_DICT } from '../../visual/o6FingeringData.ts'
 import { PUBLIC_O6_FINGERING_VISUAL_SPEC } from '../../visual/o6PublicVisualSpec.ts'
-import { O12_FINGERING_DICT } from '../../visual/o12FingeringData.ts'
+import { O12_FINGERING_SYMBOL_DICT } from '../../visual/o12FingeringData.ts'
 import { PUBLIC_O12_FINGERING_VISUAL_SPEC } from '../../visual/o12PublicVisualSpec.ts'
 import { RECORDER8_FINGERING_DICT } from '../../visual/recorder8FingeringData.ts'
 import { PUBLIC_RECORDER8_FINGERING_VISUAL_SPEC } from '../../visual/recorder8PublicVisualSpec.ts'
@@ -140,7 +140,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
   var publicVisibleSheetTextReplacements = ${JSON.stringify(PUBLIC_RUNTIME_VISIBLE_SHEET_TEXT_REPLACEMENTS)};
   var publicO6FingeringSymbolDict = ${JSON.stringify(O6_FINGERING_SYMBOL_DICT)};
   var publicO6FingeringVisualSpec = ${JSON.stringify(PUBLIC_O6_FINGERING_VISUAL_SPEC)};
-  var publicO12FingeringDict = ${JSON.stringify(O12_FINGERING_DICT)};
+  var publicO12FingeringSymbolDict = ${JSON.stringify(O12_FINGERING_SYMBOL_DICT)};
   var publicO12FingeringVisualSpec = ${JSON.stringify(PUBLIC_O12_FINGERING_VISUAL_SPEC)};
   var publicRecorder8FingeringDict = ${JSON.stringify(RECORDER8_FINGERING_DICT)};
   var publicRecorder8FingeringVisualSpec = ${JSON.stringify(PUBLIC_RECORDER8_FINGERING_VISUAL_SPEC)};
@@ -623,7 +623,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
   }
 
   function applyPublicO12FingeringRenderer(svg) {
-    if (!svg || !publicO12FingeringVisualSpec || !publicO12FingeringDict) {
+    if (!svg || !publicO12FingeringVisualSpec || !publicO12FingeringSymbolDict) {
       return;
     }
 
@@ -631,12 +631,12 @@ export function buildPublicRuntimeSvgBridgeScript() {
       .call(svg.querySelectorAll(publicSvgBridgeConfig.selectors.symbols))
       .forEach(function (symbol) {
         var id = symbol.getAttribute('id') || '';
-        var midi = getPublicO12MidiFromRuntimeSymbolId(id);
-        if (!midi) {
+        var symbolIndex = getPublicO12SymbolIndexFromRuntimeSymbolId(id);
+        if (!symbolIndex) {
           return;
         }
 
-        var state = publicO12FingeringDict[String(midi)] || publicO12FingeringDict[midi];
+        var state = publicO12FingeringSymbolDict[String(symbolIndex)] || publicO12FingeringSymbolDict[symbolIndex];
         if (!Array.isArray(state) || state.length < publicO12FingeringVisualSpec.holeOrder.length) {
           return;
         }
@@ -645,7 +645,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
       });
   }
 
-  function getPublicO12MidiFromRuntimeSymbolId(id) {
+  function getPublicO12SymbolIndexFromRuntimeSymbolId(id) {
     var match = String(id || '').match(/^(?:tdo12Outline|do12Outline|o12Outline)(\\d+)$/i);
     if (!match) {
       return null;
@@ -656,7 +656,7 @@ export function buildPublicRuntimeSvgBridgeScript() {
       return null;
     }
 
-    return 56 + symbolIndex;
+    return symbolIndex;
   }
 
   function renderPublicO12FingeringSymbol(symbol, state) {

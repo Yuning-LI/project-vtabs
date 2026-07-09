@@ -32,6 +32,7 @@ export {
   O12_FINGERING_MAP,
   O12_FINGERING_VISUAL_SPEC,
   formatO12DisplayPitch,
+  getO12MidiForRuntimeSymbolIndex,
   getO12FingeringState
 } from './instruments/o12.ts'
 export {
