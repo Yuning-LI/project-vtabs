@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-07-10",
+  "updatedOn": "2026-07-11",
   "notes": "Internal-only tracker for the grey-song rollout lane. This file improves visibility into imported grey songs, but it is not the public truth layer.",
   "entries": [
     {
@@ -4541,6 +4541,166 @@
       "group": "song",
       "addedOn": "2026-07-03",
       "sourceUrl": "https://www.kuaiyuepu.com/jianpu/pWH1m1BWs.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "melody",
+      "title": "Melody",
+      "status": "live",
+      "batch": "stock-2026-07-03-21",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/5p6ir1VmR.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "murder-time-trio",
+      "title": "Murder Time Trio",
+      "status": "live",
+      "batch": "stock-2026-07-03-21",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/sNq5m1J1m.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "melancholy",
+      "title": "Melancholy",
+      "status": "live",
+      "batch": "stock-2026-07-03-21",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/18kQl12ET.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "mountain-spirit",
+      "title": "Mountain Spirit",
+      "status": "live",
+      "batch": "stock-2026-07-03-21",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/IWQdf1sL7.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "planet",
+      "title": "Planet",
+      "status": "live",
+      "batch": "stock-2026-07-03-22",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/Ch0Kf1OEP.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "smile-for-you",
+      "title": "Smile for You",
+      "status": "live",
+      "batch": "stock-2026-07-03-24",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/RmTFf1lMt.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "summer-vibe",
+      "title": "Summer Vibe",
+      "status": "live",
+      "batch": "stock-2026-07-03-24",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/WwVWi15zA.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "screwbot-factory",
+      "title": "Screwbot Factory",
+      "status": "live",
+      "batch": "stock-2026-07-03-24",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/g9wXu12VC.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "serendipity",
+      "title": "Serendipity",
+      "status": "live",
+      "batch": "stock-2026-07-03-26",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/bwcNi1pgp.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "sweets-parade",
+      "title": "Sweets Parade",
+      "status": "live",
+      "batch": "stock-2026-07-03-26",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/l044i193I.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "the-road-song",
+      "title": "The Road Song",
+      "status": "live",
+      "batch": "stock-2026-07-03-26",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/xZ0ts145D.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "the-path-a-new-beginning",
+      "title": "The Path: A New Beginning",
+      "status": "live",
+      "batch": "stock-2026-07-03-27",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/aMahe1njI.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "the-long-night",
+      "title": "The Long Night",
+      "status": "live",
+      "batch": "stock-2026-07-03-27",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/24XQh1EGV.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "wind-from-the-far-east",
+      "title": "Wind from the Far East",
+      "status": "live",
+      "batch": "stock-2026-07-03-28",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/ilf8f1Vi6.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "way-back-then",
+      "title": "Way Back Then",
+      "status": "live",
+      "batch": "stock-2026-07-03-28",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/YMGem1Fcw.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "you-are-beautiful",
+      "title": "You Are Beautiful",
+      "status": "live",
+      "batch": "stock-2026-07-03-29",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/WKsQl1vp4.html",
       "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
     }
   ]

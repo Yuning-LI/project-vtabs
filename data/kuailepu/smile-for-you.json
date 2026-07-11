@@ -1,0 +1,44 @@
+{
+  "id": "smile-for-you",
+  "slug": "smile-for-you",
+  "title": "Smile for You",
+  "description": "Smile for You melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/RmTFf1lMt.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song RmTFf1lMt on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = C",
+    "tempo": 100,
+    "meter": "3/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 60,
+  "notation": [
+    "3 - 6 - - - | 2 - 5 - - - | 1 - 4 - - - | 4 - 3 - - - | 2 - 3 - - - | 1 - 2 - - - |",
+    "2 - - 3 3 - | 3 - - - - - | 2 - #1 - 2 3 | 3 - - - - - |",
+    "1 - 4 - 3 - | 4 - 3 2 2 1 | 7, 1 2 - 3 - | 3 - - - 0 0 |",
+    "1 - 4 - 3 - | 4 - 3 2 0 1 | 7, 1 2 - - 5 | 4 - 4 - - 2 |",
+    "3 - - - 0 4 | 4 - 3 - 3 4 | 5 - - -",
+    "4 5 | 6 - 5 4 4 6 | 5 - 1' - - - | 4 - 3 2 2 4 | 4 3 3 - 4 5 |",
+    "b6 - b6 - b6 b6 | b6 5 4 - b3 - | b3 - 4 - - - | 4 - - -",
+    "4 5 | 6 - 5 4 4 6 | 5 - 1' - - - | 4 - 3 2 2 4 | 4 3 3 - 4 5 |",
+    "b6 - b6 - b6 b6 | b6 5 4 - - b3 | b3 - 4 - - - | 4 - - -",
+    "0 4 | 4 - - - 4 3 | 3 - - - 0 4 | 4 - - - - - | 4 - - - - - | 4 - - - - - |",
+    "|",
+    "0 0 0 0 4 5 | 6 - 5 4 4 6 | 5 - 1' - - - | 4 - 3 2 2 4 | 4 3 3 - 4 5 |",
+    "b6 - b6 - b6 b6 | b6 5 4 - b3 - | b3 - 4 - - - | 4 - - -",
+    "4 5 | 6 - 5 4 4 6 | 5 - 1' - - - | 4 - 3 2 2 4 | 4 3 3 - 4 5 |",
+    "b6 - b6 - b6 b6 | b6 5 4 - - b3 | b3 - 4 - - - | 4 - - -",
+    "1' - | 7 - 6 - - - | 6 - - - 0 6 | 6 - - - 6 #5 | #5 - - - - - | #5 - - - - - |",
+    "#5 - 6 - 7 6 | 6 - - - - - | 6 - - - - - | 6 - - - - - |",
+    "3 - - - - - | 3 - - - - - | 3 - - - - - | 3 - - - - - | | |"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "you-are-beautiful",
+  "slug": "you-are-beautiful",
+  "title": "You Are Beautiful",
+  "description": "You Are Beautiful melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "alignedLyrics": [
+    "My life is brilliant _ _",
+    "My life is brilliant _ _ My love is pure _ I saw an angel _ _",
+    "Of that I'm sure _ She smiled at me on the subway _ She was",
+    "with another _ _ man But I _ won't lose no sleep on that _ 'Cause I've",
+    "_ got a plan You're beautiful _ _ _ You're beautiful _ _ _",
+    "You're beautiful _ _ _ it's true _ I saw _ your _ face in a",
+    "crowded _ _ place And I don't know _ what _ to _ do _ 'Cause _ I'll",
+    "_ never _ be _ with you _",
+    "Yeah she caught _ my eye _ As we walked on by _ She could",
+    "see from my face _ that I was flying _ high _ And I _ don't think that I'll _",
+    "see her _ again _ But we shared a moment _ that will last _ till the end"
+  ],
+  "extraLyrics": [
+    "I will never be with you"
+  ],
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/WKsQl1vp4.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song WKsQl1vp4 on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = bE",
+    "tempo": 100,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 63,
+  "notation": [
+    "0 0 3 - 5 - 3 5 5 1 - - 0 0 0 0 | |",
+    "0 0 3 - 5 - 3 5 5 1 - - 0 0 0 0 | 0 0 3 - 5 - 3 5 5 - - - 0 0 0 0 | 0 0 3 - 5 - 3 5 5 1 - - 0 0 0 0 |",
+    "0 0 3 - 5 3 5 - 5 - - - 3 - 5 - | 5 5 5 3 5 - 1 - - - - - 0 0 5, 5, |",
+    "5 3 5 3 5 - - - 0 0 0 0 0 0 5, 5 | 5 - 5 - 1 - 1 - 5 5 - 1 1 - 3 5 |",
+    "5 - 5 - 3 5 - - 0 0 0 0 0 0 0 0 | 0 0 1' - 5' 3' - 1' 1' - - - 0 0 0 0 | 0 0 1' - 5' 3' - 1' 1' - - - 0 0 0 0 |",
+    "0 0 1' - 5' 3' - 3' 3' - 5' - - - 1' - | 1' - - - 0 0 0 0 0 0 0 0 0 0 1' 5' | 5' 3' - - 3' 1' - - 0 0 0 0 0 0 1' 1' |",
+    "5' 3' - 1' 1' - - - - - - - 0 0 0 0 | 0 0 0 0 0 0 6 7 | 1' - 3' - 2' - 2' - 2' - 7 - 6 - 6 - | 6 - - - 0 0 0 0 0 0 0 0 6 7 - 1' |",
+    "1' - 3' - 2' - 2' - 2' - 7 - - - 1' - | 1' - - - - - - - 0 0 0 0 0 0 0 0 | |",
+    "0 0 0 0 0 0 0 0 0 0 1' - 1' 5' - - | 5' - 5' - - - 1' - 1' - - - 0 0 1' 1' | 5' - 5' - - - 1' - 1' - - - 0 0 1' 1' |",
+    "1' - 2' - 2' - 1' - 1' 6 1' 6 0 0 0 0 | 0 0 0 0 3' 3' - - 5' - 1' - 1' - 1' - | 1' - 2' - - - 1' - 5 5 - - 5 - - - |",
+    "1' - 2' - 1' - 5 - 5 - 5 - - - - - | 1' - 1' - 1' - 2' - 1' - 1' - 1' - 5' - | 5' - 5' - 5' - 1' - - - - - 0 0 0 0 |"
+  ]
+}
