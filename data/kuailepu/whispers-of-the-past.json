@@ -1,0 +1,39 @@
+{
+  "id": "whispers-of-the-past",
+  "slug": "whispers-of-the-past",
+  "title": "Whispers of the Past",
+  "description": "Whispers of the Past melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/x9kwm19wD.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song x9kwm19wD on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = G",
+    "tempo": 100,
+    "meter": "6/8"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 67,
+  "notation": [
+    "1 6, 6, - - 1 7, - 6, - 5, - | 6, - - - - - 6, - 6, - 7, - |",
+    "1 - 3 - 3 - 7, - 6, - - 5, | 6, - - - - - 6, - - - - -",
+    "|",
+    "1 - 3 - 3 - 7, - 6, - - 5, | 6, - - - - -",
+    "6, - 6, - 7, - | 1 6, 6, - - 3 7, - 5, - 7, - | 1 7, 6, - - - 6, - - - - -",
+    "|",
+    "1 - 3 - 3 - 7, - 3 - 3 - | 1 - 3 - 5 - #4 - 3 - 2 - | 1 6, 6, - - 3 2 - 7, - 5, - |",
+    "6, - - - - - 6, - - - - - | 1 - - - 3 - 7, - - - - - | 7, - - - - -",
+    "0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 - 2 - | 3 6, 6, - - 3 2 - - - 2 7, | 1 7, 6, - - - 6, - 6, - 7, - | 1 - 3 - 3 - 7, - 3 - 3 - | 1 - 3 - 5 - #4 - 3 - 2 - |",
+    "1 - 3 - 3 - 7, - - 1 7, 5, | 6, - - - - - 6 - - - - -",
+    "|",
+    "1 - 3 - 3 - 7, - - - 5 - | 6 - - - - - 6 - - - - - | 6 - - - - - 6 - - - - -",
+    "| | |"
+  ]
+}

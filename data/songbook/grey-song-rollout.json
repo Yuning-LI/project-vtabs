@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-07-11",
+  "updatedOn": "2026-07-12",
   "notes": "Internal-only tracker for the grey-song rollout lane. This file improves visibility into imported grey songs, but it is not the public truth layer.",
   "entries": [
     {
@@ -4701,6 +4701,156 @@
       "group": "song",
       "addedOn": "2026-07-03",
       "sourceUrl": "https://www.kuaiyuepu.com/jianpu/WKsQl1vp4.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "septette-for-the-dead-princess",
+      "title": "Septette for the Dead Princess",
+      "status": "live",
+      "batch": "stock-2026-07-03-26",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/CdVEp1Tgy.html",
+      "notes": "The local stock runtime was refreshed from the current Kuailepu detail page after the original snapshot lacked public instrument entries. SEO and aliases were prepared locally; compare remains waived under the earlier operator instruction."
+    },
+    {
+      "slug": "saikai",
+      "title": "Saikai",
+      "status": "live",
+      "batch": "stock-2026-07-03-26",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/f8ZKw1qMw.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "schlaflied",
+      "title": "Schlaflied",
+      "status": "live",
+      "batch": "stock-2026-07-03-26",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/EhxKp1TN2.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "sista-tryckaren",
+      "title": "Sista Tryckaren",
+      "status": "live",
+      "batch": "stock-2026-07-03-26",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/Suzoq1AFp.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "salve-terrae-magicae",
+      "title": "Salve, Terrae Magicae",
+      "status": "live",
+      "batch": "stock-2026-07-03-25",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/Awxag1LcS.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "sacred-play-secret-place",
+      "title": "Sacred Play Secret Place",
+      "status": "live",
+      "batch": "stock-2026-07-03-25",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/l4jgv1Rfc.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "saddle-of-my-heart",
+      "title": "Saddle of My Heart",
+      "status": "live",
+      "batch": "stock-2026-07-03-25",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/xRYOp1iMg.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "shouri",
+      "title": "Shouri",
+      "status": "live",
+      "batch": "stock-2026-07-03-25",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/2OJtm1Xg4.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "the-two-shepherds",
+      "title": "The Two Shepherds",
+      "status": "live",
+      "batch": "stock-2026-07-03-28",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/WZ5qm1Mt6.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "whispers-of-the-past",
+      "title": "Whispers of the Past",
+      "status": "live",
+      "batch": "stock-2026-07-03-28",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/x9kwm19wD.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "when-i-find-peace-of-mind",
+      "title": "When I Find Peace of Mind",
+      "status": "live",
+      "batch": "stock-2026-07-03-29",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/o281n1RSM.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "when-the-morning-light-shines-in",
+      "title": "When the Morning Light Shines In",
+      "status": "live",
+      "batch": "stock-2026-07-03-29",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/qfg0h17sE.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "young-for-you",
+      "title": "Young for You",
+      "status": "live",
+      "batch": "stock-2026-07-03-29",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/LcmAo1g5f.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "you-don-t-have-to-change",
+      "title": "You Don't Have to Change",
+      "status": "live",
+      "batch": "stock-2026-07-03-29",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/BG4fg1AMQ.html",
+      "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "sundaland-of-mind",
+      "title": "Sundaland of Mind",
+      "status": "live",
+      "batch": "stock-2026-07-03-24",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/owvZi14jj.html",
       "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
     }
   ]

@@ -1,0 +1,54 @@
+{
+  "id": "young-for-you",
+  "slug": "young-for-you",
+  "title": "Young for You",
+  "description": "Young for You melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "alignedLyrics": [
+    "Sun _ day's coming I wanna _ drive my car _ To your apartment",
+    "_ _ with present _ like a star _ Forecaster _ _ said the wea thers may be",
+    "rainy hard But _ I know the sun will shine for us _ Oh",
+    "la _ zy seagull fly me from the dark _ I dress my",
+    "jeans and feed my mon key banana _ _ _ Then I think",
+    "my age how old, skyline _ _ how far or We _ need each other _ in California",
+    "_ _ _ _ _ You show me your body _ _ before _ night comes down I",
+    "touch your face and promise _ to stay ever young _ On",
+    "this ivory _ beach we _ kissed so long It",
+    "seems that the passion's ne ver gone _ You",
+    "sing me your melody _ and I feel so please _ I want you to want me _",
+    "to keep your dream Together _ _ we'll run wild _ by a",
+    "summer symphony _ _ _ This is what we enjoyed _ not a fantasy _ _"
+  ],
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/LcmAo1g5f.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song LcmAo1g5f on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = G",
+    "tempo": 120,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 67,
+  "notation": [
+    "1' - 3 - 3 - - - 3 - 3 - 2 - 1 - 5 - 1 - - - 2 - 2 - 2 - 2 - 1 - |",
+    "1 - - - 1' - - - 1' - - - 6 - 5 - | 6 - 5 - - - 5 - 5 - 5 - 5 - 3 - | 6 - - - 6 - - - 6 - 6 - 5 - 3 - |",
+    "5 - 5 - - - 3 - 3 - 3 - 2 - 1 - | 2 - - - 6 - - - 6 - 6 - - - 5 - | 5 - - - - - - - 0 0 0 0 0 0 1' - |",
+    "1' - 3 - 3 - - - 3 - - - 2 - 1 - | 5 - 1 - - - 2 - 2 - 2 - 2 - 1 - |",
+    "1 - - - 1' - - - 1' - 1' - 6 - 5 - | 6 - 5 - - - 5 - 5 - 5 - 5 - 3 - |",
+    "6 - - - 1' - - - 6 - 5 - - - 5 - | 5 - - - 6 - - - 5 - 3 - 3 - 4 - | 4 - 3 - 4 - 3 - 4 - 5 - - - 5 - |",
+    "5 - 5 - 5 - 6 - 7 - - - 0 0 3 - | 3' - 2' - 1' - 1' - - - 3 - 3 - 3 - | 3' - 2' - 1' - 2' - - - - - 0 0 1' - |",
+    "1' - 1' - 6 - 1' - - - 3 - 3 - 3 - | 6 - 5 - 3 - 5 - - - - - 0 0 5 - |",
+    "6 - 1' - 6 - 6 - - - 5 - 5 - - - | 3' - - - 2' - - - 1' - - - - - 1' - |",
+    "1' - 1' - 6 - 5 - 3 - 3 - - - 2 - | 2 - - - - - - - 0 0 0 0 0 0 3 - |",
+    "3' - 2' - 1' - 1' - - - 3 - 3 - 3 - | 3' - 2' - 1' - 2' - - - - - 0 0 1' - | 1' - 1' - 6 - 1' - - - 3 - 3 - - - |",
+    "6 - 5 - 3 - 5 - - - - - 0 0 5 - | 6 - 1' - 6 - 6 - - - 5 - 5 - 5 5 |",
+    "5 - 3 - 3' - 2' - 1' - - - - - - - | 1' - - - 7 - - - 6 - 5 - - - 6 - | 6 - 5 - - - 3 - 3 - 2 - - - - - | 1 - - - - - - - - - - - - - - - |"
+  ]
+}
