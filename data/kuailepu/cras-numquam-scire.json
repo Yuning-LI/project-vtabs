@@ -1,0 +1,44 @@
+{
+  "id": "cras-numquam-scire",
+  "slug": "cras-numquam-scire",
+  "title": "Cras Numquam Scire",
+  "description": "Cras Numquam Scire melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "alignedLyrics": [
+    "Lune _ oqui cr pos _ tatumn. _ _ Homu _ aude cr dis _ Soenan. _ _ Cure _",
+    "Tint le vid _ siesta. _ Mimo _ scap ler nox grad. Astr _ scrilb cr pos _ arcan. _ _ Homu _ scire cr dis _",
+    "Abesn. _ _ Infor _ Sintac le tabu _ vern. _ Gigan _ Leinau le nascour. _ _",
+    "Cas _ lie imam plati _ nor _ main. Tempo _ le imam celer _",
+    "or mint. Nihil _ dis scio log _ rina _ nis. Colle _ Sintac mi Sina _ cander plutien _",
+    "Igo _ clama re nihil _ minus. _ _ Dis _ sciren _ ex _ Soenan. _ _ Conti _",
+    "affir _ mia _ Celest. _ Nova _",
+    "Sol ie rad _ four."
+  ],
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/Qvy0k1HZG.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song Qvy0k1HZG on 2026-07-04."
+  },
+  "meta": {
+    "key": "1 = C",
+    "tempo": 100,
+    "meter": "3/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-04",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 60,
+  "notation": [
+    "2 4 | | 5 - - 6 #6 1' | 6 4 2 - 2 4 | 5 - - 6 #6 4' | 3' 1' 2' - #6 2' |",
+    "2' - - #2' 1' #6 | 2' - 5 - 5 6 | #6 - 2' - 6 - | #6 - - - 2 4 | 5 - - 6 #6 1' | 6 4 2 - 2 4 | 5 - - 6 #6 4' |",
+    "3' 1' 2' - #6 2' | 2' - - #2' 1' #6 | 2' - 5 - 5 6 | #6 - - 2' 1' 6 | 5 - - - - - |",
+    "0 0 0 0 #6 2' | 4' - 2' - #6 2' | 1' 6 4 - 5 6 | #6 - 5 - 6 #6 |",
+    "6 - 2' - #6 2' | 4' - 2' - #6 2' | 3' 2' 1' - 5 6 | #6 - - - 2' - | 1' 6 4 - - 2 | 5 - - - - - |",
+    "0 0 0 0 2 4 | 5 - - 6 #6 1' | 6 4 2 - 2 4 | 5 - - 6 #6 4' | 3' 1' 2' - #6 2' |",
+    "2' - - #2' 1' #6 | 2' - 5 - 5 6",
+    "| #6 - - 2' 1' 6 | 5 - - - - - | | |"
+  ]
+}

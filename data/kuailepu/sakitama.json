@@ -1,0 +1,30 @@
+{
+  "id": "sakitama",
+  "slug": "sakitama",
+  "title": "Sakitama",
+  "description": "Sakitama melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/YN7ch1gql.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song YN7ch1gql on 2026-07-04."
+  },
+  "meta": {
+    "key": "1 = G",
+    "tempo": 90,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-04",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 67,
+  "notation": [
+    "2' 3' - - | 2' - - - - - 6 - 6 - - - 2' 3' - - | 2' - - - - - 5 - 5 - - - 2 3 - - | 2 - - - - - 5 - 6 - - - - - - - | 0 0 5 - 6 - - - 5 - 6 -",
+    "2' 3' - - | 2' - - - - - 6 - 6 - - - 2' 3' - - | 2' - - - - - 5' - 5' - - - 3' - - - | 6' - - - - - - - - - - - - - - - | 0 0 #5 - 6 - - - #5 - 6 - #5 - - - |",
+    "0 0 3 - 6 - 3 - 6 - - - 3 - - - | 7 - - - 6 - - - 7 - - - 1' - - - | 0 0 3 - 6 - 3 - 6 - - - 3 - - - | 2' - - - 1' - - - 7 - - - - - 5 - |",
+    "0 0 3 - 6 - 3 - 6 - - - 3 - - - | 7 - - - 6 - - - 7 - - - 1' - - - | 0 0 1' - 2' - 3' - 6 - - - 3' - - - | 2' - - - 5 - - - 6 - - - 7 - - - | 6 - 0 0 0 0 0 0 0 0 0 0 0 0 0 0 |"
+  ]
+}

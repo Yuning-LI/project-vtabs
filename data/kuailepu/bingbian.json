@@ -1,0 +1,38 @@
+{
+  "id": "bingbian",
+  "slug": "bingbian",
+  "title": "Bingbian",
+  "description": "Bingbian melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "alignedLyrics": [
+    "有 天 我",
+    "醒 来 看 到 我 的 身 边 没 有 你 _ 在 我 的 右 边 是 你 曾 今 喜 欢 的 玩 具 可 当 我",
+    "站 起 身 来 在 房 间 里 寻 找 你 留 下 的 只 有 带 着 你 味 道 的 一 封 信 _ 就 在",
+    "昨 天 还 一 起 看 我 们 的 照 片 可 现 在 让 我 感 觉 像 烂 剧 里 的 主 演 为 什 么",
+    "这 种 事 情 会 发 生 在 我 身 边 是 不 是 老 天 没 能 看 到 对 你 的 疯 癫 _"
+  ],
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/pEDde1S2f.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song pEDde1S2f on 2026-07-04."
+  },
+  "meta": {
+    "key": "1 = E",
+    "tempo": 80,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-04",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 64,
+  "notation": [
+    "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 - - 5 - - 5 - - |",
+    "1' - - 1' - - 1' - - 1' - - 1' - - 5 - - 5 - - 3 - - 5 - - 6 - - 5 - - 6 - - 0 0 0 5 - - 4 - - 3 - - | 3 - - 3 - - 3 - - 3 - - 3 - - 3 - - 3 - - 4 - - 3 - - - 2 - - - 2 - - - 0 0 0 5 - - 5 - - 5 - - |",
+    "7 - - 1' - - 1' - - 1' - - 1' - - 5 - - 5 - - 3 - - 5 - - 6 - - 6 - - - - - 0 0 0 5 - - 4 - - 3 - - | 3 - - 3 - - 3 - - 3 - - 3 - - 3 - - 3 - - 4 - - 3 - - 2 - - - - - 2 - - 2 - - - - - 3 - - 2 - - |",
+    "1 - - 6, - - 1 - - 6, - - 1 - - 6, - - 1 - - 6, - - 2 - - 3 - - 3 - - - - - 0 0 0 3 - - 2 - - 1 - - | 2 - - 1 - - 1 - - 6, - - 1 - - 6, - - 1 - - 6, - - 1 - - 2 - - 2 - - - - - 0 0 0 3 - - 2 - - 1 - - |",
+    "2 - - 1 - - 1 - - 6, - - 1 - - 6, - - 1 - - 6, - - 2 - - 3 - - 3 - - - - - 0 0 0 3 - - 2 - - 1 - - | 2 - - 1 - - 1 - - 6, - - 1 - - 6, - - 1 - - 6, - - 1 - - 2 - - 2 - - - - - 2 - - - - - 0 0 0 0 0 0 | | |"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "taliyah-the-stoneweaver",
+  "slug": "taliyah-the-stoneweaver",
+  "title": "Taliyah, the Stoneweaver",
+  "description": "Taliyah, the Stoneweaver melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/cP3Tl1i1E.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song cP3Tl1i1E on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = A",
+    "tempo": 100,
+    "meter": "3/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 69,
+  "notation": [
+    "0 0 6 5 - 1' | 7 - - - - - | 0 0 6 5 - 1' | 6 - - - - - | 0 0 6 5 - 1' | 7 - 6 - 5 6 |",
+    "3 - - - 5 - | 3 - - - - - | 0 0 6 5 - 2' | 3' - - - - - | 0 3' #4' 5' 3' 2' | 3' - - - - - |",
+    "1' - - 7 7 2' | 1' - 7 - 5 - | 5 - 6 - - - | 6 - - - - - |",
+    "3 - - - 5 - | 4 - - - - - | 0 0 6 5 - 1' | 2' - - - - - |",
+    "0 0 0 0 0 6 | 3' - - - - - | 3' - - - 0 6 | 3' - - 2' 2' 1' | 7 1' 2' - 0 6 |",
+    "3' - - 5' 5' - | 3' - - - 0 2' | #1' - - - 1' 2' | 3' 6 - - 0 6 | 3' - - - - - | 3' - - -",
+    "2' 1' | 7 - - 6 6 - | 5 - 6 5 - 1' | 7 - - - - - | 0 0 6 5 - 1' | 6 - - -",
+    "0 6 | 3' - - - - - | 3' - - - 0 6 | 3' - - 2' 2' 1' | 7 1' 2' - 0 6 |",
+    "3' - - 5' 5' - | 3' - 2' - 1' 7 | 6 - - - 6 7 | 1' 6 - - 0 6 |",
+    "3' - - - - - | 3' - - - 2' 1' | 7 - - 6 6 - | 5 - 6 5 - 1' | 7 - 6 - 5 6 |",
+    "6 - - - 5 - | 6 - - - - - | | |"
+  ]
+}
