@@ -1,0 +1,77 @@
+{
+  "id": "when-you-re-gone",
+  "slug": "when-you-re-gone",
+  "title": "When You're Gone",
+  "description": "When You're Gone melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "alignedLyrics": [
+    "I",
+    "always need ed _ _ time _ on my own _ _ I never thought I'd _",
+    "need you _ there _ when I cried _ And the",
+    "days feel _ like _ years when _ I'm alone _ And the bed where you lie",
+    "_ Is made up on _ your side _ _ _ _ When you walk away _ _ I count the",
+    "steps that you take _ Do you see how much _ I need _ you right now?",
+    "_ When you're gone _ The pieces _ _ of _ my heart",
+    "_ are _ missing _ you When you're gone _ The face _ I came _ to know",
+    "_ is missing _ _ too When you're gone _ The words _ I need _ to hear _ to always",
+    "_ get me through _ the day _ And _ make it ok _",
+    "I miss you _",
+    "I miss you _ We were made for each _ _ other _ I keep for ev",
+    "_ er _ Yeah _ _ I know we were _ If All I ever",
+    "_ wanted _ was _ for _ you to know Everything _ I do",
+    "I give my heart and soul _ I can hardly _ _ breathe _",
+    "I need to _ feel you _ here with _ me _ _ _ _ When you're",
+    "gone The pieces _ of _ _ my heart _ are _ missing _ _ you When you're",
+    "gone The face I came _ to know _ is missing _ _ too When you're gone",
+    "_ The words _ I need _ to hear _ to always get me _ through _ the day",
+    "_ _ _ _ And _ make it OK _ I miss _ you _"
+  ],
+  "extraLyrics": [
+    "I never felt _ this _ _ way _ before _ _ _",
+    "Everything _ that I do _ _",
+    "reminds _ me of _ you _",
+    "And the clothes you left _",
+    "are _ lying on the floor _",
+    "And they smell just like you _",
+    "I love the things that you do"
+  ],
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/q3LPi1jof.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song q3LPi1jof on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = G",
+    "tempo": 100,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 67,
+  "notation": [
+    "0 0 0 3 |",
+    "5 - 3 5 5 - 5 5 5 - 6 - 7 - 1' - | 1' - - - 1' - - 5 3' - 2' - 1' - 6 - |",
+    "6 - - - - - 6 6 3' - 2' 1' 2' - 2' - | 2' - - - - - - - - - - - 0 0 3 4 |",
+    "5 - 3 - 4 - 5 - 5 - 6 7 7 - 1' 1' | 6 - - - - - 6 6 3' - 2' - 1' - 6 - |",
+    "6 - - - 0 6 6 - 3' - 2' 1' 2' - 2' - | 2' - 1' 7 7 - - - - - - - 0 0 3 - | 4 - 4 - 1' - 1' - 1' - 1' - 6 - 3 - |",
+    "3 - 3 - 2' - 1' - 1' - - - 0 0 1' 2' | 3' - 4' 3' 3' - 4' 3' 3' - 2' - 2' - 2' - |",
+    "2' - - - - - - - 0 0 1' - 4' - 3' - | 3' - - - - - 5 3' 3' 3' - 3' 3' 3' - 3' |",
+    "2' 2' 1' - 2' 1' 2' - 0 0 1' - 4' - 3' - | 3' - - - 0 0 5 3' 3' 3' - 3' 3' - 3' 3' |",
+    "2' - 2' 1' 2' 1' 2' - 0 0 1' - 4' - 3' - | 3' - 4' 3' 3' - 4' 3' 3' - 4' 3' 3' - 3' 3' |",
+    "3' - 2' - 2' - 1' - 7 - - - 1' - 1' - | 1' - - - 0 0 5 - 5 - 5 - 3' - 2' - | 2' - - - - - - -",
+    "0 0 1' - 7 - 1' - | 1' - - - - - - - - - - - - - - - |",
+    "0 0 7 - 7 - 7 - | 7 - - - 7 - 7 - 7 - 7 - 2' - 2' - | 1' - 1' - 1' - - - 1' - 1' - 2' - 2' - |",
+    "1' - 1' - 1' - - - 3' - 3' - 3' - 2' - | 2' - - - - - - - 3' - 4' 3' 3' 2' 3' 2' |",
+    "3' 2' 3' 2' 3' 2' 3' 2' 3' - 2' 3' 3' - 2' 3' |",
+    "3' 2' 3' 2' 3' 2' 3' 3' 3' - 2' 3' 3' - 2' 3' |",
+    "3' 3' 3' 3' 3' 2' - 1' 1' 5' - 5' | 5' - - - 5' 3' 6' - 5' - - - 1' - 4' - |",
+    "3' - - - - - 5' 3' 3' 3' - 3' 3' 3' - 3' | 2' - 2' 1' 2' 1' 2' - 0 0 1' - 4' - 3' - |",
+    "3' - - - - - 5' 3' 3' 3' - 3' 3' - 3' 3' | 2' - 2' - 2' 1' 2' - 0 0 1' - 4' - 3' - |",
+    "3' - 4' 3' 3' - 4' 3' 3' - 4' 3' 3' - - 5' | 3' - 3' - 5' 3' 1' - 1' - - - 2' - 1' - |",
+    "1' 5 6 - 6 - - 5 5 - 5 - 3' - 2' - | 2' - - - - - - - 0 0 1' - 7 - - - | 7 - 1' - 1' - - - - - - - - - - - | | |"
+  ]
+}

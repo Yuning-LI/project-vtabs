@@ -1,0 +1,34 @@
+{
+  "id": "sen-gelmez-oldun-gone",
+  "slug": "sen-gelmez-oldun-gone",
+  "title": "Sen Gelmez Oldun (Gone)",
+  "description": "Sen Gelmez Oldun (Gone) melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/B8S6f1dfv.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song B8S6f1dfv on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = E",
+    "tempo": 40,
+    "meter": "2/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 64,
+  "notation": [
+    "0 0 3 - | 1' - 6 - 1' - - - | 1' - - - 0 0 2' 1' | 1' 7 7 6 7 - - - | 7 - - - 0 0 3 - |",
+    "7 - #5 - 6 - - - 7 - - - | 7 - - - - - - - | 6 - - 6 #5 - 7 - | 6 - - - - - - - |",
+    "0 0 3 - | 1' - 6 - 1' - - - | 1' - 7 1' 2' - - 1' | 1' 7 7 6 7 - - - | 7 - - - 0 0 3 - |",
+    "7 - #5 - 6 - - - 7 - - - | 7 - - - 6 - - 6 | #5 - 7 - 6 - - - | 6 - - - - - - - |",
+    "0 0 3' 4' 4' 3' 3' 2' | 3' 2' 2' 1' 2' 1' 1' 7 | 3' - - - - - - - | 0 0 2' 3' 3' 2' 2' 1' |",
+    "2' 1' 1' 7 1' 7 7 6 | 2' - - - - - - - | 0 0 1' 1' 3' - 1' - | 6 - 7 - 2' - 7 - |",
+    "#5 - 6 - 1' 6 7 #5 | 6 - - - - - - - | 6 - - 3' 2' - 1' - | 2' - 1' 1' 3' - 1' - |",
+    "6 - 7 - 2' - 7 - | #5 - 6 6 1' 6 7 #5 | 6 - - - - - - - | | |"
+  ]
+}

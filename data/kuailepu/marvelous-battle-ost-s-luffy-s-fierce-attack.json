@@ -1,0 +1,37 @@
+{
+  "id": "marvelous-battle-ost-s-luffy-s-fierce-attack",
+  "slug": "marvelous-battle-ost-s-luffy-s-fierce-attack",
+  "title": "Luffy's Fierce Attack",
+  "description": "Luffy's Fierce Attack melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/m6Fyf1sK2.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song m6Fyf1sK2 on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = F",
+    "tempo": 100,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 65,
+  "notation": [
+    "6, - 7, - 1 - 5, - 3 - 2 3 6, - - - | 6, - 7, - 1 - 5, - 3 - 2 3 6, - - - | 5, - 6, - 7, - 5, - 2 - 1 2 7, - - - |",
+    "1 - - - 2 - - - 3 - 2 1 7, - - -",
+    "|",
+    "6, - - - 6, - - - 5, 6, 6, - - - - -",
+    "|",
+    "0 0 6, 7, 1 - - - 0 0 7, 1 2 - - - | 0 0 1 2 3 - 5 - 4 - 3 - 2 - 3 - | 1 - - - - - - - 0 0 7, 1",
+    "2 - 7, - | 1 - - - 6, - - - 7, 5, 5, - - - - - | 0 0 6, 7, 1 - - - 0 0 7, 1 2 - - - |",
+    "0 0 1 2 3 - 5 - 4 - 3 - 2 - 3 - | 1 - - - - - - - 0 0 7 1' 2' - 7 - | 1' - - - 6 - - - 7 6 6 - - - 5 - |",
+    "6 - - - - - - - - - - - - - - - |",
+    "6 - - - - - - - - - - - 6 - 1' - | 6 - - - - - - - - - - - 6 - 1' - | 2' - - - 7 - - - - - - - 6 - - - | 5 - - - - - 5 - 3 - - - - - - - |",
+    "6 - - - - - - - - - - - 6 - 1' - | 6 - - - - - - - - - - - 6 - 1' - | 7 - - - 5 - - - - - - - 2 - - - | 3 - - - - - - - 5 6 6 - - - 0 0 | | |"
+  ]
+}

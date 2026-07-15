@@ -1,0 +1,41 @@
+{
+  "id": "neeko-the-curious-chameleon",
+  "slug": "neeko-the-curious-chameleon",
+  "title": "Neeko, the Curious Chameleon",
+  "description": "Neeko, the Curious Chameleon melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/sWaTl1TjH.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song sWaTl1TjH on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = B",
+    "tempo": 100,
+    "meter": "4/4"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 71,
+  "notation": [
+    "0 0 5 - 5 - 4 3 | 5 - - - - - - - 0 0 5 - 5 - 4 3 | 2 - - - - - - - 0 0 5 - 5 - 4 3 | #5 - - n5 1 - - - - - - - 4 - b3 2 |",
+    "b7, - - 1 1 - - - 0 0 5 - 5 - 4 3 | 5 - - - - - - - 0 0 5 - 5 - 4 3 | 2 - - 1 2 3 2 - 0 0 5 - 5 - 4 3 | #5 - - n5 1 - - -",
+    "5 - - 4 b3 - 4 - | b7, - - - - - - -",
+    "0 0 3 - 5 - - 6 | - - - - 0 0 3 - 5 - - 6 | 1 - - - 2 - - - 0 0 1 - 5 - - 4 | 3 - 4 - 4 - - - 0 0 1 - 5 - - 4 |",
+    "3 6 5 - - - - - 0 0 3 - 5 - - 6 | 3 - - - - - - - 0 0 3 - 7 - - 6 | 1 - - - 2 - - - 0 0 1 - 5 - - 4 | 3 4 4 - - - - - 0 0 1 - 5 - - 4 |",
+    "3 6 5 - - - - - 1' - - - 2' - - - | 2' - - - - - - -",
+    "0 0 5 - 5 - 4 3 | 5 - - - - - - - 0 0 5 - 5 - 4 3 | 2 - - - - - - - 0 0 5 - 5 - 4 3 | #5 - - n5 1 - - - - - - - 4 - b3 2 |",
+    "b7, - - 1 1 - - - 0 0 5 - 5 - 4 3 | 5 - - - - - - - 0 0 5 - 5 - 4 3 | 2 - - 1 2 3 2 - 0 0 5 - 5 - 4 3 | #5 - - n5 1 - - -",
+    "5 - - 4 b3 - 4 - | b7, - - - - - - -",
+    "0 0 3 - 5 - - 6 | 3 - - - - - - - 0 0 3 - 5 - - 6 | 1 - - - 2 - - - 0 0 1 - 5 - - 4 | 3 - 4 - 4 - - - 0 0 1 - 5 - - 4 | 3 6 5 - - - - -",
+    "0 0 3 - 5 - - 6 | 3 - - 2 #1 2 3 - 0 0 3 - 7 - - 1' | 1 - - - 2 - - - 0 0 1 - 5 - - 4 | 3 4 4 - - - - - 0 0 1 - 5 - - 4 |",
+    "3 6 5 - - - - - 1' - - - 2' - - - | 2' - - - 3' - - - - - - - - - - - |",
+    "0 0 3 - 5 - - 7 | 6 - - - - - - - 0 0 3 - 5 - - 7 | 6 - - - - - - - 0 0 3 - 5 - - 7 | 1' - - 7 6 - - - 0 0 3 - 5 - - 7 | 6 - - - - - - -",
+    "0 0 3 - 5 - - 6 | 6 - - - - - - - 0 0 3 - 5 - - 7 | 6 - - - - - - - 0 0 3 - 5 - - 7 | 1' - - 7 6 - - - 0 0 3 - 5 - - 7 | 6 - - - - - - -",
+    "0 0 7 - 5 - - 6 | 6 - - - - - - - - - - - - - - - | | |"
+  ]
+}
