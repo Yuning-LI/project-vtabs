@@ -72,54 +72,25 @@
         [
           {
             "instrument": "o6",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o6",
-            "fingering": "G4",
+            "fingering": "G5",
             "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o6",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o6",
-            "fingering": "C5",
-            "fingeringName": "C调指法",
-            "tonalityName": "AC",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o6",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
+            "tonalityName": "AF",
+            "match": 1
+          },
           {
             "instrument": "o6",
             "fingering": "F5",
             "fingeringName": "F调指法",
             "tonalityName": "AG",
+            "match": 1
+          }
+        ],
+        [
+          {
+            "instrument": "o6",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "",
             "match": 2
           }
         ],
@@ -129,7 +100,14 @@
             "fingering": "G5",
             "fingeringName": "G调指法",
             "tonalityName": "AF",
-            "match": 2
+            "match": 1
+          },
+          {
+            "instrument": "o6",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 1
           }
         ]
       ],
@@ -137,55 +115,24 @@
         [
           {
             "instrument": "o6",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o6",
-            "fingering": "G4",
+            "fingering": "G5",
             "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
+            "tonalityName": "AF",
+            "match": 1
+          },
           {
             "instrument": "o6",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o6",
-            "fingering": "C5",
+            "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "AC",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o6",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
             "tonalityName": "",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "o6",
-            "fingering": "F5",
-            "fingeringName": "F调指法",
-            "tonalityName": "AG",
-            "match": 2
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 1
           }
         ],
         [
@@ -194,7 +141,67 @@
             "fingering": "G5",
             "fingeringName": "G调指法",
             "tonalityName": "AF",
+            "match": 1
+          },
+          {
+            "instrument": "o6",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "",
             "match": 2
+          },
+          {
+            "instrument": "o6",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 1
+          }
+        ],
+        [
+          {
+            "instrument": "o6",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 1
+          },
+          {
+            "instrument": "o6",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "",
+            "match": 2
+          },
+          {
+            "instrument": "o6",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 1
+          }
+        ],
+        [
+          {
+            "instrument": "o6",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 1
+          },
+          {
+            "instrument": "o6",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "",
+            "match": 2
+          },
+          {
+            "instrument": "o6",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 1
           }
         ]
       ],
@@ -212,58 +219,11 @@
         [
           {
             "instrument": "o12",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "SG",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o12",
-            "fingering": "G4",
-            "fingeringName": "G调指法",
-            "tonalityName": "SF",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o12",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o12",
-            "fingering": "C5",
-            "fingeringName": "C调指法",
-            "tonalityName": "AC",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o12",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o12",
             "fingering": "F5",
             "fingeringName": "F调指法",
             "tonalityName": "AG",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "o12",
             "fingering": "G5",
@@ -275,18 +235,39 @@
         [
           {
             "instrument": "o12",
-            "fingering": "bB5",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "BC",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G6",
+            "fingeringName": "G调指法",
+            "tonalityName": "BF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F6",
+            "fingeringName": "F调指法",
+            "tonalityName": "BG",
             "match": 2
           }
         ],
         [
           {
             "instrument": "o12",
-            "fingering": "C6",
-            "fingeringName": "C调指法",
-            "tonalityName": "BC",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
             "match": 2
           }
         ]
@@ -295,49 +276,156 @@
         [
           {
             "instrument": "o12",
-            "fingering": "F4",
+            "fingering": "F5",
             "fingeringName": "F调指法",
-            "tonalityName": "SG",
+            "tonalityName": "AG",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "o12",
-            "fingering": "G4",
-            "fingeringName": "G调指法",
-            "tonalityName": "SF",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o12",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "o12",
-            "fingering": "C5",
+            "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "AC",
+            "tonalityName": "BC",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
             "match": 2
           }
         ],
         [
           {
             "instrument": "o12",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "BC",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
             "match": 2
           }
         ],
         [
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G6",
+            "fingeringName": "G调指法",
+            "tonalityName": "BF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G6",
+            "fingeringName": "G调指法",
+            "tonalityName": "BF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F6",
+            "fingeringName": "F调指法",
+            "tonalityName": "BG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F6",
+            "fingeringName": "F调指法",
+            "tonalityName": "BG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "BC",
+            "match": 2
+          },
           {
             "instrument": "o12",
             "fingering": "F5",
@@ -353,23 +441,111 @@
             "fingeringName": "G调指法",
             "tonalityName": "AF",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "o12",
-            "fingering": "bB5",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "BC",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
             "match": 2
           }
         ],
         [
           {
             "instrument": "o12",
-            "fingering": "C6",
-            "fingeringName": "C调指法",
-            "tonalityName": "BC",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G6",
+            "fingeringName": "G调指法",
+            "tonalityName": "BF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G6",
+            "fingeringName": "G调指法",
+            "tonalityName": "BF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F6",
+            "fingeringName": "F调指法",
+            "tonalityName": "BG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F5",
+            "fingeringName": "F调指法",
+            "tonalityName": "AG",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "F6",
+            "fingeringName": "F调指法",
+            "tonalityName": "BG",
+            "match": 2
+          },
+          {
+            "instrument": "o12",
+            "fingering": "G5",
+            "fingeringName": "G调指法",
+            "tonalityName": "AF",
             "match": 2
           }
         ]
@@ -388,72 +564,9 @@
         [
           {
             "instrument": "r8b",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "G4",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "C5",
+            "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "F5",
-            "fingeringName": "F调指法",
-            "tonalityName": "Soprano",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "G5",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "bB5",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
+            "tonalityName": "Tenor",
             "match": 2
           }
         ],
@@ -462,34 +575,30 @@
             "instrument": "r8b",
             "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "Alto",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "D6",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "F6",
-            "fingeringName": "F调指法",
             "tonalityName": "Tenor",
             "match": 2
-          }
-        ],
-        [
+          },
+          {
+            "instrument": "r8b",
+            "fingering": "C7",
+            "fingeringName": "C调指法",
+            "tonalityName": "GreatBass",
+            "match": 2
+          },
           {
             "instrument": "r8b",
             "fingering": "G6",
             "fingeringName": "G调指法",
-            "tonalityName": "",
+            "tonalityName": "Bass",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "r8b",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
             "match": 2
           }
         ]
@@ -498,72 +607,23 @@
         [
           {
             "instrument": "r8b",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "G4",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "C5",
+            "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "",
+            "tonalityName": "Tenor",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "r8b",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "r8b",
-            "fingering": "F5",
-            "fingeringName": "F调指法",
-            "tonalityName": "Soprano",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "G5",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8b",
-            "fingering": "bB5",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
             "match": 2
           }
         ],
@@ -572,24 +632,20 @@
             "instrument": "r8b",
             "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "Alto",
+            "tonalityName": "Tenor",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "r8b",
-            "fingering": "D6",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
+            "fingering": "C7",
+            "fingeringName": "C调指法",
+            "tonalityName": "GreatBass",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "r8b",
-            "fingering": "F6",
-            "fingeringName": "F调指法",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
             "tonalityName": "Tenor",
             "match": 2
           }
@@ -597,9 +653,23 @@
         [
           {
             "instrument": "r8b",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
+            "match": 2
+          },
+          {
+            "instrument": "r8b",
             "fingering": "G6",
             "fingeringName": "G调指法",
-            "tonalityName": "",
+            "tonalityName": "Bass",
+            "match": 2
+          },
+          {
+            "instrument": "r8b",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
             "match": 2
           }
         ]
@@ -622,72 +692,9 @@
         [
           {
             "instrument": "r8g",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "G4",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "C5",
+            "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "F5",
-            "fingeringName": "F调指法",
-            "tonalityName": "Soprano",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "G5",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "bB5",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
+            "tonalityName": "Tenor",
             "match": 2
           }
         ],
@@ -696,34 +703,30 @@
             "instrument": "r8g",
             "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "Alto",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "D6",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "F6",
-            "fingeringName": "F调指法",
             "tonalityName": "Tenor",
             "match": 2
-          }
-        ],
-        [
+          },
+          {
+            "instrument": "r8g",
+            "fingering": "C7",
+            "fingeringName": "C调指法",
+            "tonalityName": "GreatBass",
+            "match": 2
+          },
           {
             "instrument": "r8g",
             "fingering": "G6",
             "fingeringName": "G调指法",
-            "tonalityName": "",
+            "tonalityName": "Bass",
+            "match": 2
+          }
+        ],
+        [
+          {
+            "instrument": "r8g",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
             "match": 2
           }
         ]
@@ -732,72 +735,23 @@
         [
           {
             "instrument": "r8g",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "G4",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "C5",
+            "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "",
+            "tonalityName": "Tenor",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "r8g",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "r8g",
-            "fingering": "F5",
-            "fingeringName": "F调指法",
-            "tonalityName": "Soprano",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "G5",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "r8g",
-            "fingering": "bB5",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
             "match": 2
           }
         ],
@@ -806,24 +760,20 @@
             "instrument": "r8g",
             "fingering": "C6",
             "fingeringName": "C调指法",
-            "tonalityName": "Alto",
+            "tonalityName": "Tenor",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "r8g",
-            "fingering": "D6",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
+            "fingering": "C7",
+            "fingeringName": "C调指法",
+            "tonalityName": "GreatBass",
             "match": 2
-          }
-        ],
-        [
+          },
           {
             "instrument": "r8g",
-            "fingering": "F6",
-            "fingeringName": "F调指法",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
             "tonalityName": "Tenor",
             "match": 2
           }
@@ -831,9 +781,23 @@
         [
           {
             "instrument": "r8g",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
+            "match": 2
+          },
+          {
+            "instrument": "r8g",
             "fingering": "G6",
             "fingeringName": "G调指法",
-            "tonalityName": "",
+            "tonalityName": "Bass",
+            "match": 2
+          },
+          {
+            "instrument": "r8g",
+            "fingering": "C6",
+            "fingeringName": "C调指法",
+            "tonalityName": "Tenor",
             "match": 2
           }
         ]
@@ -856,161 +820,8 @@
         [
           {
             "instrument": "w6",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "G4",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bA4",
-            "fingeringName": "bA调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bE4",
-            "fingeringName": "bE调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "D4",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "C5",
-            "fingeringName": "C调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bB3",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bE5",
-            "fingeringName": "bE调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "G3",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "F5",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "F3",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "G5",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bA5",
-            "fingeringName": "bA调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bB5",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "C3",
-            "fingeringName": "C调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
             "fingering": "C6",
-            "fingeringName": "C调指法",
+            "fingeringName": "full pressed:bass1(C fingering)",
             "tonalityName": "",
             "match": 2
           }
@@ -1020,161 +831,8 @@
         [
           {
             "instrument": "w6",
-            "fingering": "F4",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "G4",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bA4",
-            "fingeringName": "bA调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bE4",
-            "fingeringName": "bE调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "D4",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bB4",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "C5",
-            "fingeringName": "C调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bB3",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "D5",
-            "fingeringName": "D调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bE5",
-            "fingeringName": "bE调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "G3",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "F5",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "F3",
-            "fingeringName": "F调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "G5",
-            "fingeringName": "G调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bA5",
-            "fingeringName": "bA调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "bB5",
-            "fingeringName": "bB调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
-            "fingering": "C3",
-            "fingeringName": "C调指法",
-            "tonalityName": "",
-            "match": 2
-          }
-        ],
-        [
-          {
-            "instrument": "w6",
             "fingering": "C6",
-            "fingeringName": "C调指法",
+            "fingeringName": "full pressed:bass1(C fingering)",
             "tonalityName": "",
             "match": 2
           }
