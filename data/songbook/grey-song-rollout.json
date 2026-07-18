@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-07-17",
+  "updatedOn": "2026-07-18",
   "notes": "Internal-only tracker for the grey-song rollout lane. This file improves visibility into imported grey songs, but it is not the public truth layer.",
   "entries": [
     {
@@ -5202,6 +5202,106 @@
       "addedOn": "2026-07-04",
       "sourceUrl": "https://www.kuaiyuepu.com/jianpu/Zpvhm1p6D.html",
       "notes": "Prepared locally with English SEO profile and aliases. Promotion came from the publish-ready grey stock pool after the operator-approved compare skip workflow."
+    },
+    {
+      "slug": "kaypim",
+      "title": "Kaypim",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/Hhblf1LHr.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "kohb",
+      "title": "Kohb",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/HYvfl1E5t.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "kareria-hill",
+      "title": "Kareria hill",
+      "status": "live",
+      "batch": "stock-2026-07-03-19",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/9r0vg1wSs.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "legend-night-beach",
+      "title": "LEGEND -NIGHT BEACH",
+      "status": "live",
+      "batch": "stock-2026-07-03-20",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/yEZGf1Mxp.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "morther-nature",
+      "title": "Morther Nature",
+      "status": "live",
+      "batch": "stock-2026-07-03-22",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/ryako1XaW.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "purimuy",
+      "title": "Purimuy",
+      "status": "live",
+      "batch": "stock-2026-07-03-23",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/M5Rdf1754.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "people-around-the-world-is-one",
+      "title": "People around the world is one",
+      "status": "live",
+      "batch": "stock-2026-07-03-23",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/Rgi0d12Fq.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "princess-ddesting",
+      "title": "Princess Ddesting",
+      "status": "live",
+      "batch": "stock-2026-07-03-23",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/nAZoq1cBs.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "phia-sau-mot-co-gai",
+      "title": "Phía Sau Một Cô Gái",
+      "status": "live",
+      "batch": "stock-2026-07-03-23",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/vEi1h15sX.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
+    },
+    {
+      "slug": "qarwa-yaku",
+      "title": "Qarwa Yaku",
+      "status": "live",
+      "batch": "stock-2026-07-03-23",
+      "group": "song",
+      "addedOn": "2026-07-03",
+      "sourceUrl": "https://www.kuaiyuepu.com/jianpu/1X2nf1eRm.html",
+      "notes": "Prepared locally with SEO profile, aliases, FAQ draft, and learn/hub suggestions. Kuailepu compare was intentionally skipped for this batch by operator instruction; later publication should only need tracked-layer promotion and standard build validation. Promoted to the public catalog on 2026-07-18 after tracked-layer validation."
     }
   ]
 }

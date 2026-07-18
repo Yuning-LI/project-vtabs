@@ -1,0 +1,32 @@
+{
+  "id": "princess-ddesting",
+  "slug": "princess-ddesting",
+  "title": "Princess Ddesting",
+  "description": "Princess Ddesting melody reference prepared from an authorized runtime detail page and normalized into the current lightweight ocarina-tab renderer.",
+  "published": false,
+  "source": {
+    "title": "Authorized runtime detail snapshot",
+    "url": "https://www.kuaiyuepu.com/jianpu/nAZoq1cBs.html",
+    "rights": "Imported from an authorized runtime detail page as notation review material. Publish only after rights review.",
+    "note": "Raw context captured from authorized runtime song nAZoq1cBs on 2026-07-03."
+  },
+  "meta": {
+    "key": "1 = G",
+    "tempo": 100,
+    "meter": "6/8"
+  },
+  "review": {
+    "status": "pending",
+    "checkedOn": "2026-07-03",
+    "note": "Imported from an authorized runtime detail page and normalized into the current lightweight renderer. Manual melody review is still required before publication."
+  },
+  "tonicMidi": 67,
+  "notation": [
+    "6, 7, | 1 - - - 7, 1 2 - - - 1 2 | 3 - - - - - 3 - - - 3 4 | 5 - - - 4 3 2 - - - 3 2 | 1 - - - - - 1 - - - 6, 7, |",
+    "1 - - - 7, 1 2 - - - 1 2 | 3 - - - - - 3 - - - 3 4 | 5 - - - 4 3 2 - - - 3 2 | 1 - - - - - 1 - - -",
+    "6 7 | 1' - - - 7 6 5 - - - 3 4 | 5 - - 2' 2' - 1' - - - 6 7 | 1' - - - 2 6 5 - - - 3 4 | 5 - - - - - 5 - - -",
+    "6 7 | 1' - - - 7 6 5 - - - 3 4 | 5 - - 2' 2' - 1' - - - 6 7 | 1' - - - 2 6 5 - - - 3 4 | 5 - - - - - 5 - - -",
+    "0 5, | 1 - - - 7, 1 2 - - - 1 2 | 3 - - - - - 3 - - - 3 4 | 5 - - - 4 3 2 - - - 3 2 | 1 - - - - - 1 - - -",
+    "6, 7, | 1 - - - 7, 1 2 - - - 1 2 | 3 - - - - - 3 - - - 3 4 | 5 - - - 3 4 5 - - 2' 2' - | 1' - - - - - 1' - - - - - | | |"
+  ]
+}
