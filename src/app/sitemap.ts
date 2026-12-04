@@ -22,6 +22,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date()
     },
     {
+      url: `${siteUrl}/privacy`,
+      lastModified: new Date()
+    },
+    {
       url: `${siteUrl}/resources`,
       lastModified: new Date()
     },

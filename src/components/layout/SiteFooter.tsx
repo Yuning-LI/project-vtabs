@@ -29,6 +29,9 @@ export function SiteFooter() {
           <Link href="/copyright" className="underline-offset-4 hover:underline">
             Copyright
           </Link>
+          <Link href="/privacy" className="underline-offset-4 hover:underline">
+            Privacy
+          </Link>
           <span>Recorder, ocarina, and tin whistle learning library.</span>
         </div>
         <p className="max-w-4xl leading-6">
