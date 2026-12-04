@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   verification: {
     google: googleSiteVerification,
     other: {
+      'google-adsense-account': 'ca-pub-9092678270311662',
       'p:domain_verify': 'f96d1058665f0cbbf2452a0a5fa3fc57'
     }
   },
